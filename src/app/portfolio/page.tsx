@@ -2,17 +2,23 @@ import type { Metadata } from "next";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { ProjectGrid } from "@/components/portfolio/ProjectGrid";
+import { getProjects } from "@/services/portfolio.service";
 import type { Project } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Portfolio",
   description:
     "Case studies and products built by Mawj — AI platforms, mobile apps, web systems, and more.",
+  twitter: {
+    card: "summary_large_image",
+    title: "Portfolio | Mawj",
+    description:
+      "Case studies and products built by Mawj — AI platforms, mobile apps, web systems, and more.",
+  },
 };
 
-// Hardcoded portfolio data from projects-data.json
-// This will be replaced with Supabase queries once the CMS is connected
-const PROJECTS: Project[] = [
+// Hardcoded fallback data — used when Supabase is unavailable or returns empty
+const FALLBACK_PROJECTS: Project[] = [
   {
     id: "VfbrLjOFT6ZBVzmH1fec",
     slug: "snowlex",
@@ -207,7 +213,15 @@ const PROJECTS: Project[] = [
   },
 ];
 
-export default function PortfolioPage() {
+export default async function PortfolioPage() {
+  let projects: Project[] = FALLBACK_PROJECTS;
+  try {
+    const dbProjects = await getProjects();
+    if (dbProjects.length > 0) projects = dbProjects;
+  } catch {
+    // Fallback to hardcoded data
+  }
+
   return (
     <div className="py-24 px-6 md:px-12">
       <div className="max-w-[1200px] mx-auto">
@@ -217,7 +231,7 @@ export default function PortfolioPage() {
           Case studies from client work and products we&apos;ve built ourselves.
         </p>
 
-        <ProjectGrid projects={PROJECTS} />
+        <ProjectGrid projects={projects} />
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ProjectCard } from "./ProjectCard";
 import { TypeFilter } from "./TypeFilter";
+import { useLocale } from "@/lib/locale-context";
 import type { Project } from "@/lib/types";
 
 interface ProjectGridProps {
@@ -12,6 +13,7 @@ interface ProjectGridProps {
 
 export function ProjectGrid({ projects }: ProjectGridProps) {
   const [filter, setFilter] = useState<"all" | "case-study" | "product">("all");
+  const { t } = useLocale();
 
   const filtered =
     filter === "all"
@@ -43,7 +45,9 @@ export function ProjectGrid({ projects }: ProjectGridProps) {
 
       {filtered.length === 0 && (
         <div className="text-center py-16">
-          <p className="text-mawj-text-secondary">No projects in this category yet.</p>
+          <p className="text-mawj-text-secondary">
+            {t("No projects in this category yet.", "لا توجد مشاريع في هذه الفئة بعد.")}
+          </p>
         </div>
       )}
     </div>

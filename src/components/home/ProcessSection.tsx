@@ -50,7 +50,7 @@ export function ProcessSection() {
           >
             <div className="relative w-full aspect-[4/5] max-w-[420px] rounded-2xl overflow-hidden border border-mawj-dark-border bg-mawj-dark-surface">
               <Image
-                src="/images/hero/founder-photo.png"
+                src="/coffee_cup.png"
                 alt="Our process"
                 fill
                 className="object-cover"

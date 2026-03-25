@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
+import { useLocale } from "@/lib/locale-context";
 import type { BlogPost } from "@/lib/types";
 
 interface PostCardProps {
@@ -11,11 +12,16 @@ interface PostCardProps {
 }
 
 export function PostCard({ post }: PostCardProps) {
-  const date = new Date(post.published_at).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
+  const { t, locale } = useLocale();
+
+  const date = new Date(post.published_at).toLocaleDateString(
+    locale === "ar" ? "ar-SA" : "en-US",
+    {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    }
+  );
 
   return (
     <Link href={`/blog/${post.slug}`}>
@@ -35,7 +41,7 @@ export function PostCard({ post }: PostCardProps) {
           <span className="text-xs text-mawj-gray">{date}</span>
           {post.reading_time && (
             <span className="text-xs text-mawj-gray">
-              {post.reading_time} min read
+              {post.reading_time} {t("min read", "د قراءة")}
             </span>
           )}
         </div>

@@ -66,6 +66,8 @@ export function Navbar() {
             </a>
           ))}
         </div>
+
+        <Button href="/contact">{t("Get in Touch", "تواصل معنا")}</Button>
       </div>
 
       {/* Mobile hamburger */}

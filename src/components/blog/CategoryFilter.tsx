@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/locale-context";
+
 interface CategoryFilterProps {
   categories: string[];
   active: string;
@@ -11,6 +13,8 @@ export function CategoryFilter({
   active,
   onChange,
 }: CategoryFilterProps) {
+  const { t } = useLocale();
+
   return (
     <div className="flex flex-wrap gap-2">
       <button
@@ -21,7 +25,7 @@ export function CategoryFilter({
             : "bg-mawj-dark-surface text-mawj-text-secondary border border-mawj-dark-border hover:border-mawj-purple hover:text-mawj-purple"
         }`}
       >
-        All
+        {t("All", "الكل")}
       </button>
       {categories.map((cat) => (
         <button

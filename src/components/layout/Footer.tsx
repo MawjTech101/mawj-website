@@ -1,7 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import { NAV_ITEMS, SOCIAL_LINKS, CONTACT_INFO, SITE_CONFIG } from "@/lib/constants";
+import { useLocale } from "@/lib/locale-context";
 
 export function Footer() {
+  const { t } = useLocale();
+
   return (
     <footer className="border-t border-mawj-dark-border bg-mawj-black">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12 py-16">
@@ -17,14 +22,14 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-sm text-mawj-text-secondary leading-relaxed">
-              {SITE_CONFIG.tagline}
+              {t(SITE_CONFIG.tagline, SITE_CONFIG.taglineAr)}
             </p>
           </div>
 
           {/* Navigation */}
           <div>
             <h4 className="font-display font-semibold text-sm text-white mb-4 uppercase tracking-wider">
-              Navigate
+              {t("Navigate", "التنقل")}
             </h4>
             <ul className="space-y-3">
               {NAV_ITEMS.map((item) => (
@@ -33,7 +38,7 @@ export function Footer() {
                     href={item.href}
                     className="text-sm text-mawj-text-secondary hover:text-mawj-purple transition-colors"
                   >
-                    {item.label}
+                    {t(item.label, item.labelAr)}
                   </Link>
                 </li>
               ))}
@@ -43,7 +48,7 @@ export function Footer() {
           {/* Contact */}
           <div>
             <h4 className="font-display font-semibold text-sm text-white mb-4 uppercase tracking-wider">
-              Contact
+              {t("Contact", "تواصل")}
             </h4>
             <ul className="space-y-3 text-sm text-mawj-text-secondary">
               <li>
@@ -64,14 +69,14 @@ export function Footer() {
                   WhatsApp
                 </a>
               </li>
-              <li>{CONTACT_INFO.location}</li>
+              <li>{t(CONTACT_INFO.location, CONTACT_INFO.locationAr)}</li>
             </ul>
           </div>
 
           {/* Social */}
           <div>
             <h4 className="font-display font-semibold text-sm text-white mb-4 uppercase tracking-wider">
-              Follow Us
+              {t("Follow Us", "تابعنا")}
             </h4>
             <div className="flex gap-4">
               <SocialIcon href={SOCIAL_LINKS.instagram} label="Instagram">
@@ -93,10 +98,10 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-12 pt-8 border-t border-mawj-dark-border flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-mawj-gray">
-            &copy; {new Date().getFullYear()} Mawj. All rights reserved.
+            &copy; {new Date().getFullYear()} Mawj. {t("All rights reserved.", "جميع الحقوق محفوظة.")}
           </p>
           <p className="text-xs text-mawj-gray font-mono">
-            {SITE_CONFIG.tagline}
+            {t(SITE_CONFIG.tagline, SITE_CONFIG.taglineAr)}
           </p>
         </div>
       </div>

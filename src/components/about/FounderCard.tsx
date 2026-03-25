@@ -4,24 +4,37 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
+import { useLocale } from "@/lib/locale-context";
 
 interface FounderCardProps {
   name: string;
+  nameAr?: string;
   title: string;
+  titleAr?: string;
   bio: string;
+  bioAr?: string;
   expertise: string[];
+  expertiseAr?: string[];
   photo?: string;
   index: number;
 }
 
 export function FounderCard({
   name,
+  nameAr,
   title,
+  titleAr,
   bio,
+  bioAr,
   expertise,
+  expertiseAr,
   photo,
   index,
 }: FounderCardProps) {
+  const { t } = useLocale();
+
+  const displayExpertise = expertiseAr ? expertise.map((skill, i) => t(skill, expertiseAr[i])) : expertise;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -44,13 +57,13 @@ export function FounderCard({
             </span>
           </div>
         )}
-        <h3 className="font-display font-bold text-xl mb-1">{name}</h3>
-        <p className="text-sm text-mawj-purple font-medium mb-4">{title}</p>
+        <h3 className="font-display font-bold text-xl mb-1">{t(name, nameAr)}</h3>
+        <p className="text-sm text-mawj-purple font-medium mb-4">{t(title, titleAr)}</p>
         <p className="text-sm text-mawj-text-secondary leading-relaxed mb-6">
-          {bio}
+          {t(bio, bioAr)}
         </p>
         <div className="flex flex-wrap justify-center gap-2">
-          {expertise.map((skill) => (
+          {displayExpertise.map((skill) => (
             <Badge key={skill}>{skill}</Badge>
           ))}
         </div>

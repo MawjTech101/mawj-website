@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/locale-context";
+
 type FilterValue = "all" | "case-study" | "product";
 
 interface TypeFilterProps {
@@ -7,13 +9,15 @@ interface TypeFilterProps {
   onChange: (value: FilterValue) => void;
 }
 
-const FILTERS: { label: string; value: FilterValue }[] = [
-  { label: "All", value: "all" },
-  { label: "Case Studies", value: "case-study" },
-  { label: "Our Products", value: "product" },
-];
-
 export function TypeFilter({ active, onChange }: TypeFilterProps) {
+  const { t } = useLocale();
+
+  const FILTERS: { label: string; value: FilterValue }[] = [
+    { label: t("All", "الكل"), value: "all" },
+    { label: t("Case Studies", "دراسات حالة"), value: "case-study" },
+    { label: t("Our Products", "منتجاتنا"), value: "product" },
+  ];
+
   return (
     <div className="flex gap-2">
       {FILTERS.map((filter) => (

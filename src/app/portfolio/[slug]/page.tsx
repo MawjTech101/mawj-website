@@ -5,14 +5,38 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Button } from "@/components/ui/Button";
+import { JsonLd } from "@/components/seo/JsonLd";
 import type { Project } from "@/lib/types";
+import {
+  getProjectBySlug as getProjectFromDB,
+  getProjects,
+} from "@/services/portfolio.service";
 
-// Same data as portfolio listing — will be replaced with Supabase
-import { getProjectBySlug, getAllProjects } from "@/lib/portfolio-data";
+// Local fallback data
+import {
+  getProjectBySlug as getLocalProjectBySlug,
+  getAllProjects as getLocalProjects,
+} from "@/lib/portfolio-data";
 
 export async function generateStaticParams() {
-  const projects = getAllProjects();
+  try {
+    const dbProjects = await getProjects();
+    if (dbProjects.length > 0) return dbProjects.map((p) => ({ slug: p.slug }));
+  } catch {
+    // Fallback to local data
+  }
+  const projects = getLocalProjects();
   return projects.map((p) => ({ slug: p.slug }));
+}
+
+async function resolveProject(slug: string): Promise<Project | null> {
+  try {
+    const dbProject = await getProjectFromDB(slug);
+    if (dbProject) return dbProject;
+  } catch {
+    // Fallback to local data
+  }
+  return getLocalProjectBySlug(slug) ?? null;
 }
 
 export async function generateMetadata({
@@ -21,7 +45,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await resolveProject(slug);
   if (!project) return { title: "Project Not Found" };
 
   return {
@@ -32,6 +56,11 @@ export async function generateMetadata({
       description: project.short_description,
       images: project.thumbnail ? [project.thumbnail] : [],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} | Mawj`,
+      description: project.short_description,
+    },
   };
 }
 
@@ -41,12 +70,30 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await resolveProject(slug);
 
   if (!project) notFound();
 
   return (
     <div className="py-24 px-6 md:px-12">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: project.title,
+          description: project.short_description,
+          ...(project.thumbnail
+            ? { image: `https://mawjtech.com${project.thumbnail}` }
+            : {}),
+          url: `https://mawjtech.com/portfolio/${project.slug}`,
+          author: {
+            "@type": "Organization",
+            name: "Mawj",
+          },
+          dateCreated: project.created_at,
+          keywords: project.tech_stack.join(", "),
+        }}
+      />
       <div className="max-w-[900px] mx-auto">
         {/* Header */}
         <div className="mb-12">
@@ -150,6 +197,20 @@ export default async function ProjectDetailPage({
             <SectionLabel>Impact</SectionLabel>
             <div className="text-mawj-text-secondary leading-relaxed whitespace-pre-line">
               {project.impact}
+            </div>
+          </section>
+        )}
+
+        {/* Gallery */}
+        {project.images && project.images.length > 0 && (
+          <section className="mb-12">
+            <SectionLabel>Gallery</SectionLabel>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {project.images.map((img, i) => (
+                <div key={i} className="relative aspect-video rounded-xl overflow-hidden bg-mawj-dark-surface border border-mawj-dark-border">
+                  <Image src={img} alt={`${project.title} screenshot ${i + 1}`} fill className="object-cover" />
+                </div>
+              ))}
             </div>
           </section>
         )}

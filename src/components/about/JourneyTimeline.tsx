@@ -1,12 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useLocale } from "@/lib/locale-context";
 
 interface Milestone {
   year: string;
   title: string;
+  titleAr?: string;
   description: string;
+  descriptionAr?: string;
   sector: string;
+  sectorAr?: string;
 }
 
 interface JourneyTimelineProps {
@@ -14,10 +18,12 @@ interface JourneyTimelineProps {
 }
 
 export function JourneyTimeline({ milestones }: JourneyTimelineProps) {
+  const { t } = useLocale();
+
   if (milestones.length === 0) {
     return (
       <div className="text-center py-16">
-        <p className="text-mawj-text-secondary">Coming soon.</p>
+        <p className="text-mawj-text-secondary">{t("Coming soon.", "قريبًا.")}</p>
       </div>
     );
   }
@@ -49,13 +55,13 @@ export function JourneyTimeline({ milestones }: JourneyTimelineProps) {
               }`}
             >
               <span className="font-mono text-xs text-mawj-purple uppercase tracking-wider">
-                {milestone.year} &middot; {milestone.sector}
+                {milestone.year} &middot; {t(milestone.sector, milestone.sectorAr)}
               </span>
               <h3 className="font-display font-semibold text-lg mt-1 mb-2">
-                {milestone.title}
+                {t(milestone.title, milestone.titleAr)}
               </h3>
               <p className="text-sm text-mawj-text-secondary leading-relaxed">
-                {milestone.description}
+                {t(milestone.description, milestone.descriptionAr)}
               </p>
             </div>
           </motion.div>

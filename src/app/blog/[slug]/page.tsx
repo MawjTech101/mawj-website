@@ -4,9 +4,15 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { MarkdownRenderer } from "@/components/blog/MarkdownRenderer";
+import {
+  getPostBySlug as getPostFromDB,
+  getPosts,
+} from "@/services/blog.service";
 import type { BlogPost } from "@/lib/types";
 
-// Same seed data — will be replaced with Supabase
+// Hardcoded fallback data — used when Supabase is unavailable or returns empty
 const SEED_POSTS: BlogPost[] = [
   {
     id: "seed-1",
@@ -42,11 +48,27 @@ const SEED_POSTS: BlogPost[] = [
   },
 ];
 
-function getPostBySlug(slug: string): BlogPost | undefined {
+function getLocalPostBySlug(slug: string): BlogPost | undefined {
   return SEED_POSTS.find((p) => p.slug === slug);
 }
 
+async function resolvePost(slug: string): Promise<BlogPost | null> {
+  try {
+    const dbPost = await getPostFromDB(slug);
+    if (dbPost) return dbPost;
+  } catch {
+    // Fallback to local data
+  }
+  return getLocalPostBySlug(slug) ?? null;
+}
+
 export async function generateStaticParams() {
+  try {
+    const dbPosts = await getPosts();
+    if (dbPosts.length > 0) return dbPosts.map((p) => ({ slug: p.slug }));
+  } catch {
+    // Fallback to local data
+  }
   return SEED_POSTS.map((p) => ({ slug: p.slug }));
 }
 
@@ -56,7 +78,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await resolvePost(slug);
   if (!post) return { title: "Post Not Found" };
 
   return {
@@ -69,6 +91,11 @@ export async function generateMetadata({
       publishedTime: post.published_at,
       authors: [post.author],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: `${post.title} | Mawj`,
+      description: post.excerpt,
+    },
   };
 }
 
@@ -78,7 +105,7 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await resolvePost(slug);
 
   if (!post) notFound();
 
@@ -88,57 +115,29 @@ export default async function BlogPostPage({
     day: "numeric",
   });
 
-  // Simple markdown-to-sections renderer
-  const sections = post.content.split("\n\n").map((block, i) => {
-    if (block.startsWith("## ")) {
-      return (
-        <h2
-          key={i}
-          className="font-display font-bold text-2xl mt-10 mb-4"
-        >
-          {block.replace("## ", "")}
-        </h2>
-      );
-    }
-    if (block.startsWith("# ")) {
-      return null; // Skip h1, we show title separately
-    }
-    if (block.startsWith("- ")) {
-      const items = block.split("\n").map((line) => line.replace(/^- /, ""));
-      return (
-        <ul key={i} className="list-disc list-inside space-y-1 mb-4 text-mawj-text-secondary">
-          {items.map((item, j) => (
-            <li key={j}>{item}</li>
-          ))}
-        </ul>
-      );
-    }
-    if (block.match(/^\d+\./)) {
-      const items = block.split("\n").map((line) => line.replace(/^\d+\.\s*/, ""));
-      return (
-        <ol key={i} className="list-decimal list-inside space-y-2 mb-4 text-mawj-text-secondary">
-          {items.map((item, j) => (
-            <li key={j} dangerouslySetInnerHTML={{ __html: item.replace(/\*\*(.*?)\*\*/g, "<strong class='text-white'>$1</strong>") }} />
-          ))}
-        </ol>
-      );
-    }
-    return (
-      <p
-        key={i}
-        className="text-mawj-text-secondary leading-relaxed mb-4"
-        dangerouslySetInnerHTML={{
-          __html: block.replace(
-            /\*\*(.*?)\*\*/g,
-            "<strong class='text-white'>$1</strong>"
-          ),
-        }}
-      />
-    );
-  });
-
   return (
     <div className="py-24 px-6 md:px-12">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: post.title,
+          description: post.excerpt,
+          author: {
+            "@type": "Person",
+            name: post.author,
+          },
+          datePublished: post.published_at,
+          ...(post.featured_image
+            ? { image: `https://mawjtech.com${post.featured_image}` }
+            : {}),
+          publisher: {
+            "@type": "Organization",
+            name: "Mawj",
+            url: "https://mawjtech.com",
+          },
+        }}
+      />
       <article className="max-w-[720px] mx-auto">
         <Link
           href="/blog"
@@ -180,7 +179,9 @@ export default async function BlogPostPage({
         )}
 
         {/* Content */}
-        <div className="prose-mawj">{sections}</div>
+        <div className="prose-mawj">
+          <MarkdownRenderer content={post.content} />
+        </div>
 
         {/* Tags */}
         {post.tags.length > 0 && (

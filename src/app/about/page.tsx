@@ -3,15 +3,33 @@ import { FounderCard } from "@/components/about/FounderCard";
 import { JourneyTimeline } from "@/components/about/JourneyTimeline";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { getFounders, getJourneyMilestones } from "@/services/about.service";
 
 export const metadata: Metadata = {
   title: "About",
   description:
     "Meet the founders of Mawj — Mohammad Soqar and Sham Alahmad. Our journey through healthcare tech, legal tech, AI, and beyond.",
+  twitter: {
+    card: "summary_large_image",
+    title: "About | Mawj",
+    description:
+      "Meet the founders of Mawj — Mohammad Soqar and Sham Alahmad. Our journey through healthcare tech, legal tech, AI, and beyond.",
+  },
 };
 
-// [PLACEHOLDER] — Mohammad to provide bios
-const FOUNDERS = [
+// Hardcoded fallback data — used when Supabase is unavailable or returns empty
+interface FounderData {
+  name: string;
+  nameAr?: string;
+  title: string;
+  titleAr?: string;
+  bio: string;
+  bioAr?: string;
+  expertise: string[];
+  photo?: string;
+}
+
+const FALLBACK_FOUNDERS: FounderData[] = [
   {
     name: "Mohammad Soqar",
     title: "Co-Founder & Lead Engineer",
@@ -34,15 +52,50 @@ const FOUNDERS = [
   },
 ];
 
-// [PLACEHOLDER] — Mohammad to provide journey milestones
-const JOURNEY_MILESTONES: {
+// Hardcoded fallback — empty until milestones are added to CMS
+const FALLBACK_MILESTONES: {
   year: string;
   title: string;
   description: string;
   sector: string;
 }[] = [];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  let founders: FounderData[] = FALLBACK_FOUNDERS;
+  let milestones = FALLBACK_MILESTONES;
+
+  try {
+    const dbFounders = await getFounders();
+    if (dbFounders.length > 0) {
+      founders = dbFounders.map((f) => ({
+        name: f.name,
+        nameAr: f.name_ar,
+        title: f.title,
+        titleAr: f.title_ar,
+        bio: f.bio,
+        bioAr: f.bio_ar,
+        expertise: f.expertise,
+        photo: f.photo,
+      }));
+    }
+  } catch {
+    // Fallback to hardcoded data
+  }
+
+  try {
+    const dbMilestones = await getJourneyMilestones();
+    if (dbMilestones.length > 0) {
+      milestones = dbMilestones.map((m) => ({
+        year: m.year,
+        title: m.title,
+        description: m.description,
+        sector: m.sector,
+      }));
+    }
+  } catch {
+    // Fallback to hardcoded data
+  }
+
   return (
     <div className="py-24 px-6 md:px-12">
       <div className="max-w-[1200px] mx-auto">
@@ -56,7 +109,7 @@ export default function AboutPage() {
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-[800px]">
-            {FOUNDERS.map((founder, i) => (
+            {founders.map((founder, i) => (
               <FounderCard key={founder.name} {...founder} index={i} />
             ))}
           </div>
@@ -71,7 +124,7 @@ export default function AboutPage() {
             that led to Mawj.
           </p>
 
-          <JourneyTimeline milestones={JOURNEY_MILESTONES} />
+          <JourneyTimeline milestones={milestones} />
         </section>
       </div>
     </div>

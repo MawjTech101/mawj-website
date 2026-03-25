@@ -3,6 +3,7 @@ import { Space_Grotesk, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { LocaleProvider } from "@/lib/locale-context";
+import { JsonLd } from "@/components/seo/JsonLd";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -58,6 +59,17 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${ibmPlexSansArabic.variable}`}
     >
       <body className="min-h-screen flex flex-col antialiased">
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "Mawj",
+            url: "https://mawjtech.com",
+            logo: "https://mawjtech.com/logo.svg",
+            description: "Software engineering and AI company",
+            sameAs: [],
+          }}
+        />
         <LocaleProvider>
           <Navbar />
           <main className="flex-1">{children}</main>

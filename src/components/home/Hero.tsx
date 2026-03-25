@@ -30,7 +30,7 @@ export function Hero() {
               {t("Software Engineering & AI", "هندسة البرمجيات والذكاء الاصطناعي")}
             </span>
 
-            {/* [PLACEHOLDER] — Mohammad and Sham to write */}
+            {/* TODO: Consider fetching hero text from CMS once content is finalized */}
             <h1 className="font-display font-bold text-[clamp(36px,6vw,64px)] leading-[1.05] tracking-tight mb-6">
               <span className="text-mawj-purple">
                 {t("Ride the Wave", "اركب الموجة")}
@@ -39,7 +39,7 @@ export function Hero() {
               {t("of Innovation.", "نحو الابتكار.")}
             </h1>
 
-            {/* [PLACEHOLDER] — Mohammad and Sham to write */}
+            {/* TODO: Consider fetching hero subtitle from CMS once content is finalized */}
             <p className="text-lg text-mawj-text-secondary max-w-[480px] mb-10 leading-relaxed">
               {t(
                 "At Mawj, we take your idea from concept to launch — delivering seamless platforms that scale with purpose.",

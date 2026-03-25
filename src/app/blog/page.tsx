@@ -2,15 +2,22 @@ import type { Metadata } from "next";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { PostGrid } from "@/components/blog/PostGrid";
+import { getPosts } from "@/services/blog.service";
 import type { BlogPost } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Blog",
   description:
     "Technical insights, behind-the-scenes engineering, and industry commentary from Mawj.",
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog | Mawj",
+    description:
+      "Technical insights, behind-the-scenes engineering, and industry commentary from Mawj.",
+  },
 };
 
-// Seed posts for demo — will come from Supabase CMS
+// Hardcoded fallback data — used when Supabase is unavailable or returns empty
 const SEED_POSTS: BlogPost[] = [
   {
     id: "seed-1",
@@ -46,7 +53,15 @@ const SEED_POSTS: BlogPost[] = [
   },
 ];
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  let posts: BlogPost[] = SEED_POSTS;
+  try {
+    const dbPosts = await getPosts();
+    if (dbPosts.length > 0) posts = dbPosts;
+  } catch {
+    // Fallback to hardcoded data
+  }
+
   return (
     <div className="py-24 px-6 md:px-12">
       <div className="max-w-[1200px] mx-auto">
@@ -57,7 +72,7 @@ export default function BlogPage() {
           the Mawj team.
         </p>
 
-        <PostGrid posts={SEED_POSTS} />
+        <PostGrid posts={posts} />
       </div>
     </div>
   );

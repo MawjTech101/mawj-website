@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
+import { useLocale } from "@/lib/locale-context";
 import type { Project } from "@/lib/types";
 
 interface ProjectCardProps {
@@ -11,6 +12,8 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  const { t } = useLocale();
+
   return (
     <Link href={`/portfolio/${project.slug}`}>
       <Card className="h-full group">
@@ -27,8 +30,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <div className="flex items-center gap-2 mb-3">
           <Badge variant="purple">
             {project.project_type === "case-study"
-              ? "Case Study"
-              : "Our Product"}
+              ? t("Case Study", "دراسة حالة")
+              : t("Our Product", "منتجنا")}
           </Badge>
           {project.categories.slice(0, 2).map((cat) => (
             <Badge key={cat}>{cat}</Badge>

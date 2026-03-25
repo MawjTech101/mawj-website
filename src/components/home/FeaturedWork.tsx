@@ -9,7 +9,8 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Button } from "@/components/ui/Button";
 import { useLocale } from "@/lib/locale-context";
 
-// [PLACEHOLDER] — Mohammad and Sham to choose which projects to feature
+// Intentionally hardcoded — featured projects are curated for the homepage
+// and don't need to come from the CMS. Update this list manually.
 const FEATURED_PROJECTS = [
   {
     slug: "snowlex",
