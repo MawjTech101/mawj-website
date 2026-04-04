@@ -8,7 +8,7 @@ export function CtaBlock() {
   const { t } = useLocale();
 
   return (
-    <section className="py-28 px-6 md:px-12 relative overflow-hidden">
+    <section className="py-20 px-6 md:px-12 relative overflow-hidden">
       {/* Purple glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-mawj-purple/8 blur-[100px] pointer-events-none" />
 

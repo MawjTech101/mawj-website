@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { AboutHero } from "@/components/about/AboutHero";
+import { MissionSection } from "@/components/about/MissionSection";
 import { FounderCard } from "@/components/about/FounderCard";
 import { JourneyTimeline } from "@/components/about/JourneyTimeline";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 import { getFounders, getJourneyMilestones } from "@/services/about.service";
 
 export const metadata: Metadata = {
@@ -32,8 +32,11 @@ interface FounderData {
 const FALLBACK_FOUNDERS: FounderData[] = [
   {
     name: "Mohammad Soqar",
+    nameAr: "محمد صقر",
     title: "Co-Founder & Lead Engineer",
+    titleAr: "شريك مؤسس ومهندس رئيسي",
     bio: "Full-stack developer, mobile developer, AI engineer, automation specialist, and UI/UX designer. Mohammad is the technical vision behind Mawj.",
+    bioAr: "مطور متكامل، مطور تطبيقات جوال، مهندس ذكاء اصطناعي، متخصص في الأتمتة، ومصمم واجهات. محمد هو الرؤية التقنية وراء موج.",
     expertise: [
       "Full-Stack",
       "Mobile",
@@ -41,14 +44,17 @@ const FALLBACK_FOUNDERS: FounderData[] = [
       "Automation",
       "UI/UX",
     ],
-    photo: undefined, // [PLACEHOLDER]
+    photo: undefined,
   },
   {
     name: "Sham Alahmad",
+    nameAr: "شام الأحمد",
     title: "Co-Founder & AI Engineer",
+    titleAr: "شريكة مؤسسة ومهندسة ذكاء اصطناعي",
     bio: "Computer engineer and AI engineer. Sham ensures AI is a foundational capability at Mawj, not just a feature.",
+    bioAr: "مهندسة حاسوب ومهندسة ذكاء اصطناعي. شام تضمن أن الذكاء الاصطناعي قدرة أساسية في موج، وليس مجرد ميزة.",
     expertise: ["AI/ML", "Computer Engineering", "Data Science", "NLP"],
-    photo: undefined, // [PLACEHOLDER]
+    photo: undefined,
   },
 ];
 
@@ -56,8 +62,11 @@ const FALLBACK_FOUNDERS: FounderData[] = [
 const FALLBACK_MILESTONES: {
   year: string;
   title: string;
+  titleAr?: string;
   description: string;
+  descriptionAr?: string;
   sector: string;
+  sectorAr?: string;
 }[] = [];
 
 export default async function AboutPage() {
@@ -97,36 +106,66 @@ export default async function AboutPage() {
   }
 
   return (
-    <div className="py-24 px-6 md:px-12">
-      <div className="max-w-[1200px] mx-auto">
-        {/* Founders */}
-        <section className="mb-24">
-          <SectionLabel>Who We Are</SectionLabel>
-          <SectionTitle>The Founders</SectionTitle>
-          <p className="text-mawj-text-secondary max-w-[600px] mb-12 leading-relaxed">
-            Two engineers with complementary skills, building intelligent
-            software across industries.
-          </p>
+    <div>
+      {/* Hero */}
+      <AboutHero />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-[800px]">
+      {/* Mission pillars -- open layout, no cards */}
+      <MissionSection />
+
+      {/* Thin divider */}
+      <div className="max-w-[1100px] mx-auto px-6 md:px-12">
+        <div className="h-px bg-gradient-to-r from-transparent via-mawj-dark-border/40 to-transparent" />
+      </div>
+
+      {/* Founders -- open flowing layout */}
+      <section className="py-32 px-6 md:px-12">
+        <div className="max-w-[1100px] mx-auto">
+          <div className="mb-20">
+            <span className="font-mono text-xs font-medium text-mawj-purple uppercase tracking-[0.2em] mb-6 block">
+              Who We Are
+            </span>
+            <h2 className="font-display font-bold text-[clamp(32px,5vw,52px)] leading-[1.1] mb-5">
+              The Founders
+            </h2>
+            <p className="text-mawj-text-secondary text-lg leading-relaxed max-w-[500px]">
+              Two engineers with complementary skills, building intelligent
+              software across industries.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-20 max-w-[900px]">
             {founders.map((founder, i) => (
               <FounderCard key={founder.name} {...founder} index={i} />
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Journey */}
-        <section>
-          <SectionLabel>Our Journey</SectionLabel>
-          <SectionTitle>Where We&apos;ve Been</SectionTitle>
-          <p className="text-mawj-text-secondary max-w-[600px] mb-12 leading-relaxed">
-            The sectors and industries we&apos;ve worked across — the experience
-            that led to Mawj.
-          </p>
+      {/* Thin divider */}
+      <div className="max-w-[1100px] mx-auto px-6 md:px-12">
+        <div className="h-px bg-gradient-to-r from-transparent via-mawj-dark-border/40 to-transparent" />
+      </div>
+
+      {/* Journey */}
+      <section className="py-32 px-6 md:px-12">
+        <div className="max-w-[1100px] mx-auto">
+          <div className="mb-20">
+            <span className="font-mono text-xs font-medium text-mawj-purple uppercase tracking-[0.2em] mb-6 block">
+              Our Journey
+            </span>
+            <h2 className="font-display font-bold text-[clamp(32px,5vw,52px)] leading-[1.1] mb-5">
+              Where We&apos;ve Been
+            </h2>
+            <p className="text-mawj-text-secondary text-lg leading-relaxed max-w-[500px]">
+              The sectors and industries we&apos;ve worked across — the experience
+              that led to Mawj.
+            </p>
+          </div>
 
           <JourneyTimeline milestones={milestones} />
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

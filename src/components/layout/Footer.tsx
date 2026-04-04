@@ -8,35 +8,39 @@ export function Footer() {
   const { t } = useLocale();
 
   return (
-    <footer className="border-t border-mawj-dark-border bg-mawj-black">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
+    <footer className="relative border-t border-mawj-dark-border bg-mawj-black">
+      {/* Purple glow line at top */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-mawj-purple/40 to-transparent" />
+      <div className="absolute top-0 left-1/4 right-1/4 h-[1px] blur-sm bg-mawj-purple/20" />
+
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12 py-20">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-16">
           {/* Brand */}
           <div className="md:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <span className="font-display font-bold text-2xl text-white">
+            <Link href="/" className="flex items-center gap-2 mb-5 group">
+              <span className="font-display font-bold text-2xl text-white group-hover:text-mawj-purple transition-colors duration-200">
                 {SITE_CONFIG.name}
               </span>
               <span className="font-arabic text-lg text-mawj-text-secondary">
                 {SITE_CONFIG.nameAr}
               </span>
             </Link>
-            <p className="text-sm text-mawj-text-secondary leading-relaxed">
+            <p className="text-sm text-mawj-text-secondary/80 leading-relaxed max-w-[260px]">
               {t(SITE_CONFIG.tagline, SITE_CONFIG.taglineAr)}
             </p>
           </div>
 
           {/* Navigation */}
           <div>
-            <h4 className="font-display font-semibold text-sm text-white mb-4 uppercase tracking-wider">
+            <h4 className="font-display font-semibold text-xs text-white/50 mb-5 uppercase tracking-[0.15em]">
               {t("Navigate", "التنقل")}
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-3.5">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-mawj-text-secondary hover:text-mawj-purple transition-colors"
+                    className="text-sm text-mawj-text-secondary hover:text-white hover:translate-x-0.5 transition-all duration-200 inline-block"
                   >
                     {t(item.label, item.labelAr)}
                   </Link>
@@ -47,14 +51,14 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-display font-semibold text-sm text-white mb-4 uppercase tracking-wider">
+            <h4 className="font-display font-semibold text-xs text-white/50 mb-5 uppercase tracking-[0.15em]">
               {t("Contact", "تواصل")}
             </h4>
-            <ul className="space-y-3 text-sm text-mawj-text-secondary">
+            <ul className="space-y-3.5 text-sm text-mawj-text-secondary">
               <li>
                 <a
                   href={`mailto:${CONTACT_INFO.email}`}
-                  className="hover:text-mawj-purple transition-colors"
+                  className="hover:text-white transition-colors duration-200"
                 >
                   {CONTACT_INFO.email}
                 </a>
@@ -64,21 +68,21 @@ export function Footer() {
                   href={`https://wa.me/${CONTACT_INFO.whatsapp.replace(/\+/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-mawj-purple transition-colors"
+                  className="hover:text-white transition-colors duration-200"
                 >
                   WhatsApp
                 </a>
               </li>
-              <li>{t(CONTACT_INFO.location, CONTACT_INFO.locationAr)}</li>
+              <li className="text-mawj-text-secondary/70">{t(CONTACT_INFO.location, CONTACT_INFO.locationAr)}</li>
             </ul>
           </div>
 
           {/* Social */}
           <div>
-            <h4 className="font-display font-semibold text-sm text-white mb-4 uppercase tracking-wider">
+            <h4 className="font-display font-semibold text-xs text-white/50 mb-5 uppercase tracking-[0.15em]">
               {t("Follow Us", "تابعنا")}
             </h4>
-            <div className="flex gap-4">
+            <div className="flex gap-3">
               <SocialIcon href={SOCIAL_LINKS.instagram} label="Instagram">
                 <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5A4.25 4.25 0 0 0 20.5 16.25v-8.5A4.25 4.25 0 0 0 16.25 3.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-2.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" />
               </SocialIcon>
@@ -96,11 +100,11 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-8 border-t border-mawj-dark-border flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-mawj-gray">
+        <div className="mt-16 pt-8 border-t border-white/[0.06] flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-xs text-mawj-gray/70">
             &copy; {new Date().getFullYear()} Mawj. {t("All rights reserved.", "جميع الحقوق محفوظة.")}
           </p>
-          <p className="text-xs text-mawj-gray font-mono">
+          <p className="text-xs text-mawj-gray/50 font-mono tracking-wide">
             {t(SITE_CONFIG.tagline, SITE_CONFIG.taglineAr)}
           </p>
         </div>
@@ -124,7 +128,7 @@ function SocialIcon({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="w-10 h-10 flex items-center justify-center rounded-lg border border-mawj-dark-border text-mawj-text-secondary hover:border-mawj-purple hover:text-mawj-purple transition-all duration-150"
+      className="w-10 h-10 flex items-center justify-center rounded-lg border border-white/[0.08] text-mawj-text-secondary hover:border-mawj-purple/50 hover:text-mawj-purple hover:bg-mawj-purple/[0.06] hover:scale-105 transition-all duration-200"
     >
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
         {children}

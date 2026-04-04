@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { SectionTitle } from "@/components/ui/SectionTitle";
+import { PortfolioHero } from "@/components/portfolio/PortfolioHero";
 import { ProjectGrid } from "@/components/portfolio/ProjectGrid";
 import { getProjects } from "@/services/portfolio.service";
 import type { Project } from "@/lib/types";
@@ -122,7 +121,14 @@ const FALLBACK_PROJECTS: Project[] = [
     images: [],
     logo: "",
     color: "#2a9de5",
-    tech_stack: ["Flutter", "Next.js", "ESP32", "BLE", "Biomedical Sensors", "AI Reporting"],
+    tech_stack: [
+      "Flutter",
+      "Next.js",
+      "ESP32",
+      "BLE",
+      "Biomedical Sensors",
+      "AI Reporting",
+    ],
     categories: ["Mobile", "Web", "UI/UX", "AI"],
     project_type: "case-study",
     project_link: "",
@@ -223,14 +229,10 @@ export default async function PortfolioPage() {
   }
 
   return (
-    <div className="py-24 px-6 md:px-12">
-      <div className="max-w-[1200px] mx-auto">
-        <SectionLabel>Our Work</SectionLabel>
-        <SectionTitle>Portfolio</SectionTitle>
-        <p className="text-mawj-text-secondary max-w-[600px] mb-12 leading-relaxed">
-          Case studies from client work and products we&apos;ve built ourselves.
-        </p>
+    <div>
+      <PortfolioHero projectCount={projects.length} />
 
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12 pb-32 pt-16">
         <ProjectGrid projects={projects} />
       </div>
     </div>

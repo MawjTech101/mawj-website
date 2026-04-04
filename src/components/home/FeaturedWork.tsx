@@ -57,7 +57,7 @@ export function FeaturedWork() {
   const { t } = useLocale();
 
   return (
-    <section className="py-28 px-6 md:px-12 relative bg-mawj-black/50">
+    <section className="py-20 px-6 md:px-12 relative bg-mawj-black/50">
       <div className="max-w-[1200px] mx-auto">
         <div className="text-center mb-16">
           <SectionLabel>{t("Portfolio", "أعمالنا")}</SectionLabel>

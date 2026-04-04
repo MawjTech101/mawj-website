@@ -22,50 +22,87 @@ export function JourneyTimeline({ milestones }: JourneyTimelineProps) {
 
   if (milestones.length === 0) {
     return (
-      <div className="text-center py-16">
-        <p className="text-mawj-text-secondary">{t("Coming soon.", "قريبًا.")}</p>
-      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="text-center py-20"
+      >
+        <div className="text-mawj-purple mb-5">
+          <svg className="w-8 h-8 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+          </svg>
+        </div>
+        <p className="text-mawj-text-secondary text-base">
+          {t("Our timeline is being crafted. Check back soon.", "جدولنا الزمني قيد الإعداد. تابعنا قريباً.")}
+        </p>
+      </motion.div>
     );
   }
 
   return (
-    <div className="relative">
-      {/* Timeline line */}
-      <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-mawj-dark-border" />
+    <div className="relative max-w-[800px] mx-auto">
+      {/* Vertical timeline line */}
+      <div className="absolute left-6 md:left-1/2 md:-translate-x-px top-0 bottom-0 w-px bg-gradient-to-b from-mawj-purple/30 via-mawj-purple/10 to-transparent" />
 
-      <div className="space-y-12">
-        {milestones.map((milestone, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1, duration: 0.5 }}
-            className={`relative flex flex-col md:flex-row items-start gap-8 ${
-              i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-            }`}
-          >
-            {/* Dot */}
-            <div className="absolute left-4 md:left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-mawj-purple border-2 border-mawj-dark z-10 mt-2" />
+      <div className="space-y-16">
+        {milestones.map((milestone, i) => {
+          const isLeft = i % 2 === 0;
 
-            {/* Content */}
-            <div
-              className={`ml-12 md:ml-0 md:w-1/2 ${
-                i % 2 === 0 ? "md:pr-12 md:text-right" : "md:pl-12"
+          return (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ delay: i * 0.1, duration: 0.6, ease: "easeOut" }}
+              className={`relative flex items-start ${
+                isLeft ? "md:flex-row" : "md:flex-row-reverse"
               }`}
             >
-              <span className="font-mono text-xs text-mawj-purple uppercase tracking-wider">
-                {milestone.year} &middot; {t(milestone.sector, milestone.sectorAr)}
-              </span>
-              <h3 className="font-display font-semibold text-lg mt-1 mb-2">
-                {t(milestone.title, milestone.titleAr)}
-              </h3>
-              <p className="text-sm text-mawj-text-secondary leading-relaxed">
-                {t(milestone.description, milestone.descriptionAr)}
-              </p>
-            </div>
-          </motion.div>
-        ))}
+              {/* Timeline node */}
+              <div className="absolute left-6 md:left-1/2 -translate-x-1/2 z-10 flex flex-col items-center">
+                <div className="w-3 h-3 rounded-full bg-mawj-purple mt-2" />
+              </div>
+
+              {/* Spacer for mobile */}
+              <div className="w-14 md:hidden flex-shrink-0" />
+
+              {/* Content -- open, no card */}
+              <div
+                className={`flex-1 md:w-[calc(50%-2.5rem)] ${
+                  isLeft
+                    ? "md:pr-12 md:text-right"
+                    : "md:pl-12 md:text-left"
+                }`}
+              >
+                <div
+                  className={`flex items-center gap-3 mb-3 ${
+                    isLeft ? "md:justify-end" : "md:justify-start"
+                  }`}
+                >
+                  <span className="font-mono text-sm font-semibold text-mawj-purple tracking-wider">
+                    {milestone.year}
+                  </span>
+                  <span className="text-xs text-mawj-text-secondary/50 uppercase tracking-wider">
+                    {t(milestone.sector, milestone.sectorAr)}
+                  </span>
+                </div>
+
+                <h3 className="font-display font-bold text-xl mb-2">
+                  {t(milestone.title, milestone.titleAr)}
+                </h3>
+                <p className="text-mawj-text-secondary leading-relaxed">
+                  {t(milestone.description, milestone.descriptionAr)}
+                </p>
+              </div>
+
+              {/* Empty spacer for desktop */}
+              <div className="hidden md:block md:w-[calc(50%-2.5rem)]" />
+            </motion.div>
+          );
+        })}
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-type ButtonVariant = "primary" | "ghost";
+type ButtonVariant = "primary" | "secondary" | "ghost";
 
 interface ButtonProps {
   children: React.ReactNode;
@@ -13,9 +13,11 @@ interface ButtonProps {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-mawj-purple text-white hover:bg-mawj-purple-hover hover:shadow-purple hover:-translate-y-0.5",
+    "bg-mawj-purple text-white hover:bg-mawj-purple-hover hover:shadow-purple hover:-translate-y-[1px]",
+  secondary:
+    "bg-mawj-dark-surface text-white border border-mawj-dark-border hover:border-mawj-gray hover:-translate-y-[1px] hover:shadow-md",
   ghost:
-    "bg-transparent text-mawj-purple border border-mawj-purple hover:bg-mawj-purple-light",
+    "bg-transparent text-mawj-purple border border-mawj-purple hover:bg-mawj-purple-light hover:-translate-y-[1px]",
 };
 
 export function Button({

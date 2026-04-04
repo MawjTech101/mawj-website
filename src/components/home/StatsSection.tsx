@@ -1,77 +1,106 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { SectionLabel } from "@/components/ui/SectionLabel";
+import { Button } from "@/components/ui/Button";
 import { useLocale } from "@/lib/locale-context";
+
+const STATS = [
+  {
+    label: "Avg. delivery time",
+    labelAr: "متوسط وقت التسليم",
+    value: "6\u201310",
+    valueAr: "6\u201310",
+    sub: "weeks",
+    subAr: "أسابيع",
+  },
+  {
+    label: "Systems in production",
+    labelAr: "أنظمة في الإنتاج",
+    value: "4+",
+    valueAr: "4+",
+  },
+  {
+    label: "Engineers who built it all",
+    labelAr: "مهندسين بنوا كل شيء",
+    value: "2",
+    valueAr: "2",
+  },
+];
 
 export function StatsSection() {
   const { t } = useLocale();
 
-  const STATS = [
-    {
-      label: t("Avg. MVP time", "متوسط وقت MVP"),
-      value: t("6–10 weeks", "٦–١٠ أسابيع"),
-    },
-    {
-      label: t("Bugs caught pre-release", "الأخطاء المكتشفة قبل الإطلاق"),
-      value: "92%",
-      sub: t("QA capture", "فحص الجودة"),
-    },
-    {
-      label: t("NPS (post-launch)", "رضا العملاء"),
-      value: "9.3/10",
-    },
-  ];
-
   return (
-    <section className="py-20 px-6 md:px-12 bg-mawj-black/50">
-      <div className="max-w-[1000px] mx-auto">
-        <div className="text-center mb-12">
-          <SectionLabel>{t("Results", "النتائج")}</SectionLabel>
-        </div>
+    <section className="py-32 md:py-40 px-6 md:px-12 lg:px-20">
+      <div className="max-w-[1400px] mx-auto">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-24"
+        >
+          <p className="text-sm font-mono text-mawj-purple uppercase tracking-[0.2em] mb-6">
+            {t("Results", "النتائج")}
+          </p>
+          <p className="text-white/50 text-xl max-w-[600px] mx-auto">
+            {t(
+              "From idea to release, we ship faster without compromising quality.",
+              "من الفكرة إلى الإطلاق، نشحن أسرع دون التنازل عن الجودة."
+            )}
+          </p>
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {/* Stats row - big bold numbers, separated by thin vertical lines */}
+        <div className="flex flex-col md:flex-row items-center justify-center mb-24">
           {STATS.map((stat, i) => (
             <motion.div
-              key={i}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              key={stat.label}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.4 }}
+              transition={{ delay: i * 0.15, duration: 0.5 }}
+              className="flex items-center"
             >
-              <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-mawj-purple/20 via-mawj-purple/10 to-mawj-dark-surface border border-mawj-purple/20 p-8 text-center">
-                {/* Glow */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[200px] h-[100px] bg-mawj-purple/10 blur-[40px] -z-0" />
-
-                <p className="text-sm text-mawj-text-secondary mb-3 relative z-10">
-                  {stat.label}
+              {/* Stat content - open, no card */}
+              <div className="text-center px-10 md:px-16 py-8 md:py-0">
+                <p className="text-xs text-white/40 font-mono uppercase tracking-[0.15em] mb-5">
+                  {t(stat.label, stat.labelAr)}
                 </p>
-                <p className="font-display font-bold text-4xl md:text-5xl text-mawj-purple relative z-10">
-                  {stat.value}
+                <p className="font-display font-bold text-5xl md:text-6xl lg:text-7xl text-mawj-purple leading-none">
+                  {t(stat.value, stat.valueAr)}
                 </p>
                 {stat.sub && (
-                  <p className="text-sm text-mawj-text-secondary mt-2 font-medium relative z-10">
-                    {stat.sub}
+                  <p className="text-sm text-white/40 mt-4 font-medium">
+                    {t(stat.sub, stat.subAr)}
                   </p>
                 )}
               </div>
+
+              {/* Thin vertical divider between stats (not after last) */}
+              {i < STATS.length - 1 && (
+                <div className="hidden md:block w-px h-24 bg-white/10 flex-shrink-0" />
+              )}
+              {/* Horizontal divider on mobile */}
+              {i < STATS.length - 1 && (
+                <div className="block md:hidden w-20 h-px bg-white/10 my-2" />
+              )}
             </motion.div>
           ))}
         </div>
 
+        {/* CTA */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-          className="text-center mt-12"
+          transition={{ delay: 0.4, duration: 0.5 }}
+          className="text-center"
         >
-          <p className="font-display font-bold text-xl md:text-2xl">
-            {t(
-              "From idea to release, we ship faster without compromising quality.",
-              "من الفكرة إلى الإطلاق، نشحن أسرع دون المساومة على الجودة."
-            )}
-          </p>
+          <Button href="/contact">
+            {t("Schedule a Call", "احجز مكالمة")}
+          </Button>
         </motion.div>
       </div>
     </section>

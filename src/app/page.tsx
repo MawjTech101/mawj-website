@@ -1,23 +1,25 @@
+"use client";
+
 import { Hero } from "@/components/home/Hero";
+import { TrustStrip } from "@/components/home/TrustStrip";
 import { ServicesPreview } from "@/components/home/ServicesPreview";
-import { FeaturedWork } from "@/components/home/FeaturedWork";
+import { ProjectShowcase } from "@/components/home/ProjectShowcase";
 import { ProcessSection } from "@/components/home/ProcessSection";
+import { Testimonial } from "@/components/home/Testimonial";
 import { ValueProps } from "@/components/home/ValueProps";
 import { StatsSection } from "@/components/home/StatsSection";
-import { FoundersMention } from "@/components/home/FoundersMention";
-import { CtaBlock } from "@/components/home/CtaBlock";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
+      <TrustStrip />
       <ServicesPreview />
-      <FeaturedWork />
+      <ProjectShowcase />
+      <Testimonial />
       <ProcessSection />
       <ValueProps />
       <StatsSection />
-      <FoundersMention />
-      <CtaBlock />
     </>
   );
 }

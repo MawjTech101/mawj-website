@@ -2,8 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
 import { useLocale } from "@/lib/locale-context";
 import type { Project } from "@/lib/types";
 
@@ -15,43 +13,92 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const { t } = useLocale();
 
   return (
-    <Link href={`/portfolio/${project.slug}`}>
-      <Card className="h-full group">
-        <div className="relative w-full aspect-video rounded-lg overflow-hidden mb-4 bg-mawj-dark-border">
-          {project.thumbnail && (
+    <Link href={`/portfolio/${project.slug}`} className="block group h-full">
+      <div className="relative h-full overflow-hidden transition-all duration-300">
+        {/* Image -- minimal container with very thin border */}
+        <div className="relative w-full aspect-[16/10] overflow-hidden rounded-lg border border-white/[0.06] mb-5">
+          {project.thumbnail ? (
             <Image
               src={project.thumbnail}
-              alt={project.title}
+              alt={t(project.title, project.title_ar || project.title)}
               fill
-              className="object-cover group-hover:scale-105 transition-transform duration-300"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
+          ) : (
+            <div className="absolute inset-0 bg-mawj-dark-surface/50 flex items-center justify-center">
+              <span className="text-mawj-gray text-sm font-mono">
+                {t("No preview", "بدون معاينة")}
+              </span>
+            </div>
           )}
+
+          {/* Type badge overlay */}
+          <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3">
+            <span
+              className="inline-flex items-center px-2.5 py-1 text-[11px] font-semibold tracking-wide rounded-md backdrop-blur-md"
+              style={{
+                background: `${project.color || "#9D10FF"}15`,
+                color: project.color || "#9D10FF",
+              }}
+            >
+              {project.project_type === "case-study"
+                ? t("Case Study", "دراسة حالة")
+                : t("Product", "منتج")}
+            </span>
+          </div>
+
+          {/* Color accent line at bottom of image */}
+          <div
+            className="absolute bottom-0 left-0 right-0 h-[2px] opacity-60"
+            style={{ background: project.color || "#9D10FF" }}
+          />
         </div>
-        <div className="flex items-center gap-2 mb-3">
-          <Badge variant="purple">
-            {project.project_type === "case-study"
-              ? t("Case Study", "دراسة حالة")
-              : t("Our Product", "منتجنا")}
-          </Badge>
-          {project.categories.slice(0, 2).map((cat) => (
-            <Badge key={cat}>{cat}</Badge>
-          ))}
+
+        {/* Content -- flows openly, no card */}
+        <div className="flex flex-col flex-1">
+          {/* Categories */}
+          <div className="flex items-center gap-3 mb-3">
+            {project.categories.slice(0, 3).map((cat) => (
+              <span
+                key={cat}
+                className="text-xs font-mono text-mawj-gray"
+              >
+                {cat}
+              </span>
+            ))}
+          </div>
+
+          {/* Title */}
+          <h3 className="font-display font-bold text-xl mb-3 leading-snug group-hover:text-mawj-purple transition-colors duration-200">
+            {t(project.title, project.title_ar || project.title)}
+          </h3>
+
+          {/* Description */}
+          <p className="text-sm text-mawj-text-secondary leading-relaxed mb-5 line-clamp-2">
+            {t(
+              project.short_description,
+              project.short_description_ar || project.short_description
+            )}
+          </p>
+
+          {/* Tech stack -- simple inline text */}
+          <div className="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-4 border-t border-white/[0.06]">
+            {project.tech_stack.slice(0, 4).map((tech) => (
+              <span
+                key={tech}
+                className="text-xs font-mono text-mawj-text-secondary/50"
+              >
+                {tech}
+              </span>
+            ))}
+            {project.tech_stack.length > 4 && (
+              <span className="text-xs font-mono text-mawj-gray">
+                +{project.tech_stack.length - 4}
+              </span>
+            )}
+          </div>
         </div>
-        <h3 className="font-display font-semibold text-lg mb-2">
-          {project.title}
-        </h3>
-        <p className="text-sm text-mawj-text-secondary leading-relaxed mb-4 line-clamp-2">
-          {project.short_description}
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {project.tech_stack.slice(0, 4).map((tech) => (
-            <Badge key={tech}>{tech}</Badge>
-          ))}
-          {project.tech_stack.length > 4 && (
-            <Badge>+{project.tech_stack.length - 4}</Badge>
-          )}
-        </div>
-      </Card>
+      </div>
     </Link>
   );
 }

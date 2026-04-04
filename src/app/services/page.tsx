@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { SectionTitle } from "@/components/ui/SectionTitle";
-import { ServiceSection } from "@/components/services/ServiceSection";
+import { ServicesContent } from "@/components/services/ServicesContent";
 import { getServices } from "@/services/services.service";
 
 export const metadata: Metadata = {
@@ -16,11 +14,12 @@ export const metadata: Metadata = {
   },
 };
 
-// Hardcoded fallback data — used when Supabase is unavailable or returns empty
+// Hardcoded fallback data -- used when Supabase is unavailable or returns empty
 const FALLBACK_SERVICES = [
   {
     title: "Consulting & Freelancing",
-    description: "Coming soon — description to be provided.",
+    description:
+      "We embed senior engineers into your team to solve hard problems fast. Architecture reviews, AI strategy, code audits, and hands-on pairing -- whatever you need to move forward with confidence.",
     capabilities: [
       "Technical Architecture",
       "Code Review",
@@ -31,7 +30,8 @@ const FALLBACK_SERVICES = [
   },
   {
     title: "Custom Projects",
-    description: "Coming soon — description to be provided.",
+    description:
+      "End-to-end development for businesses that need bespoke digital systems. We handle everything from product design to cloud deployment -- web apps, mobile apps, AI/ML pipelines, and complex integrations.",
     capabilities: [
       "Web Applications",
       "Mobile Apps",
@@ -42,7 +42,8 @@ const FALLBACK_SERVICES = [
   },
   {
     title: "Products & SaaS",
-    description: "Coming soon — description to be provided.",
+    description:
+      "We design, build, and launch market-ready software products. From zero-to-one MVPs to scaling existing platforms -- our team covers product design, full-stack engineering, AI integration, and continuous deployment.",
     capabilities: [
       "Product Design",
       "Full-Stack Development",
@@ -60,7 +61,9 @@ export default async function ServicesPage() {
     if (dbServices.length > 0) {
       services = dbServices.map((s) => ({
         title: s.title,
+        title_ar: s.title_ar,
         description: s.description,
+        description_ar: s.description_ar,
         capabilities: s.capabilities,
       }));
     }
@@ -68,22 +71,5 @@ export default async function ServicesPage() {
     // Fallback to hardcoded data
   }
 
-  return (
-    <div className="py-24 px-6 md:px-12">
-      <div className="max-w-[1200px] mx-auto">
-        <SectionLabel>What We Do</SectionLabel>
-        <SectionTitle>Our Services</SectionTitle>
-        <p className="text-mawj-text-secondary max-w-[600px] mb-16 leading-relaxed">
-          From technical consulting to full product builds — we engineer
-          solutions that scale.
-        </p>
-
-        <div className="space-y-16">
-          {services.map((service, i) => (
-            <ServiceSection key={service.title} {...service} index={i} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+  return <ServicesContent services={services} />;
 }
