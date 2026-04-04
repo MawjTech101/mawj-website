@@ -386,7 +386,7 @@ export default function AdminBlogPage() {
         <RichEditor
           key={lang}
           content={(form[contentKey] as string) ?? ""}
-          onChange={(md) => setField(contentKey, md)}
+          onChange={(html) => setField(contentKey, html)}
           placeholder={
             lang === "en"
               ? "Start writing your story..."
@@ -433,13 +433,11 @@ export default function AdminBlogPage() {
               />
             ) : null}
 
-            {/* Markdown content preview */}
+            {/* HTML content preview */}
             <div
-              className="prose-mawj-preview"
+              className="prose-mawj"
               dangerouslySetInnerHTML={{
-                __html: markdownToPreviewHtml(
-                  (form[contentKey] as string) ?? ""
-                ),
+                __html: (form[contentKey] as string) ?? "",
               }}
             />
 
@@ -511,110 +509,4 @@ export default function AdminBlogPage() {
       </div>
     </div>
   );
-}
-
-/* ── Markdown → preview HTML (for the Preview tab) ───── */
-
-function markdownToPreviewHtml(md: string): string {
-  if (!md) return "";
-
-  let html = md;
-
-  // Code blocks
-  html = html.replace(
-    /```(\w*)\n([\s\S]*?)```/g,
-    (_m, _lang, code) =>
-      `<pre style="background:#222;border:1px solid #333;border-radius:8px;padding:1rem;margin:1rem 0;overflow-x:auto"><code style="color:#e0e0e0;font-size:0.875rem">${escapeHtml(code.trim())}</code></pre>`
-  );
-
-  // Images
-  html = html.replace(
-    /!\[([^\]]*)\]\(([^)]+)\)/g,
-    '<img src="$2" alt="$1" style="max-width:100%;border-radius:8px;margin:1rem 0">'
-  );
-
-  // Headings
-  html = html.replace(
-    /^#### (.+)$/gm,
-    '<h4 style="font-size:1.1rem;font-weight:600;margin:1.25rem 0 0.5rem;color:#fff">$1</h4>'
-  );
-  html = html.replace(
-    /^### (.+)$/gm,
-    '<h3 style="font-size:1.25rem;font-weight:600;margin:1.5rem 0 0.5rem;color:#fff">$1</h3>'
-  );
-  html = html.replace(
-    /^## (.+)$/gm,
-    '<h2 style="font-size:1.5rem;font-weight:700;margin:2rem 0 0.75rem;color:#fff">$1</h2>'
-  );
-
-  // Blockquotes
-  html = html.replace(
-    /^> (.+)$/gm,
-    '<blockquote style="border-left:3px solid #9D10FF;padding-left:1rem;margin:1rem 0;color:#aaa;font-style:italic">$1</blockquote>'
-  );
-
-  // Horizontal rule
-  html = html.replace(
-    /^---$/gm,
-    '<hr style="border:none;border-top:1px solid #333;margin:1.5rem 0">'
-  );
-
-  // Bold + italic
-  html = html.replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>");
-  html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-  html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
-
-  // Inline code
-  html = html.replace(
-    /`([^`]+)`/g,
-    '<code style="background:#222;padding:0.15rem 0.4rem;border-radius:4px;font-size:0.875rem;color:#9D10FF">$1</code>'
-  );
-
-  // Links
-  html = html.replace(
-    /\[([^\]]+)\]\(([^)]+)\)/g,
-    '<a href="$2" style="color:#9D10FF;text-decoration:underline">$1</a>'
-  );
-
-  // Unordered lists
-  html = html.replace(/(?:^- .+\n?)+/gm, (match) => {
-    const items = match
-      .trim()
-      .split("\n")
-      .map((line) => `<li style="margin-bottom:0.25rem">${line.replace(/^- /, "")}</li>`);
-    return `<ul style="padding-left:1.5rem;margin:0.75rem 0;list-style:disc;color:#ddd">${items.join("")}</ul>`;
-  });
-
-  // Ordered lists
-  html = html.replace(/(?:^\d+\. .+\n?)+/gm, (match) => {
-    const items = match
-      .trim()
-      .split("\n")
-      .map(
-        (line) =>
-          `<li style="margin-bottom:0.25rem">${line.replace(/^\d+\. /, "")}</li>`
-      );
-    return `<ol style="padding-left:1.5rem;margin:0.75rem 0;list-style:decimal;color:#ddd">${items.join("")}</ol>`;
-  });
-
-  // Paragraphs
-  html = html
-    .split("\n\n")
-    .map((block) => {
-      const trimmed = block.trim();
-      if (!trimmed) return "";
-      if (/^<(h[1-4]|ul|ol|pre|blockquote|hr|img)/.test(trimmed))
-        return trimmed;
-      return `<p style="margin-bottom:0.75rem;color:#ddd;line-height:1.7">${trimmed.replace(/\n/g, "<br>")}</p>`;
-    })
-    .join("");
-
-  return html;
-}
-
-function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
 }

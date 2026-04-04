@@ -10,8 +10,10 @@ import { useEffect, useRef } from "react";
 import { uploadFile } from "@/lib/admin-helpers";
 
 interface RichEditorProps {
+  /** HTML content */
   content: string;
-  onChange: (markdown: string) => void;
+  /** Called with HTML string on every change */
+  onChange: (html: string) => void;
   placeholder?: string;
   /** Storage folder for inline images, e.g. "blogs/abc-123" */
   imageFolder?: string;
@@ -37,7 +39,7 @@ export function RichEditor({
       Placeholder.configure({ placeholder }),
     ],
     immediatelyRender: false,
-    content: markdownToHtml(content),
+    content,
     editorProps: {
       attributes: {
         class:
@@ -45,15 +47,14 @@ export function RichEditor({
       },
     },
     onUpdate: ({ editor }) => {
-      const md = htmlToMarkdown(editor.getHTML());
-      onChange(md);
+      onChange(editor.getHTML());
     },
   });
 
   // Sync external content changes (e.g. from URL import)
   useEffect(() => {
-    if (editor && content !== htmlToMarkdown(editor.getHTML())) {
-      editor.commands.setContent(markdownToHtml(content));
+    if (editor && content !== editor.getHTML()) {
+      editor.commands.setContent(content);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [content]);
@@ -265,180 +266,4 @@ function ToolbarBtn({
 
 function Divider() {
   return <div className="w-px h-5 bg-mawj-dark-border mx-1" />;
-}
-
-/* ── Markdown ↔ HTML conversion (lightweight) ────────── */
-
-function markdownToHtml(md: string): string {
-  if (!md) return "";
-
-  let html = md;
-
-  // Code blocks (must be before inline code)
-  html = html.replace(
-    /```(\w*)\n([\s\S]*?)```/g,
-    (_m, _lang, code) => `<pre><code>${escapeHtml(code.trim())}</code></pre>`
-  );
-
-  // Images
-  html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">');
-
-  // Headings
-  html = html.replace(/^#### (.+)$/gm, "<h4>$1</h4>");
-  html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
-  html = html.replace(/^## (.+)$/gm, "<h2>$1</h2>");
-  html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
-
-  // Blockquotes
-  html = html.replace(/^> (.+)$/gm, "<blockquote><p>$1</p></blockquote>");
-
-  // Horizontal rule
-  html = html.replace(/^---$/gm, "<hr>");
-
-  // Bold + italic
-  html = html.replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>");
-  html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-  html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
-
-  // Inline code
-  html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
-
-  // Links
-  html = html.replace(
-    /\[([^\]]+)\]\(([^)]+)\)/g,
-    '<a href="$2">$1</a>'
-  );
-
-  // Unordered lists
-  html = html.replace(
-    /(?:^- .+\n?)+/gm,
-    (match) => {
-      const items = match.trim().split("\n").map((line) => {
-        const text = line.replace(/^- /, "");
-        return `<li><p>${text}</p></li>`;
-      });
-      return `<ul>${items.join("")}</ul>`;
-    }
-  );
-
-  // Ordered lists
-  html = html.replace(
-    /(?:^\d+\. .+\n?)+/gm,
-    (match) => {
-      const items = match.trim().split("\n").map((line) => {
-        const text = line.replace(/^\d+\. /, "");
-        return `<li><p>${text}</p></li>`;
-      });
-      return `<ol>${items.join("")}</ol>`;
-    }
-  );
-
-  // Paragraphs: wrap remaining text blocks
-  html = html
-    .split("\n\n")
-    .map((block) => {
-      const trimmed = block.trim();
-      if (!trimmed) return "";
-      if (/^<(h[1-4]|ul|ol|pre|blockquote|hr|img)/.test(trimmed)) return trimmed;
-      return `<p>${trimmed.replace(/\n/g, "<br>")}</p>`;
-    })
-    .join("");
-
-  return html;
-}
-
-function htmlToMarkdown(html: string): string {
-  if (!html) return "";
-
-  let md = html;
-
-  // Code blocks
-  md = md.replace(
-    /<pre><code[^>]*>([\s\S]*?)<\/code><\/pre>/gi,
-    (_m, code) => `\`\`\`\n${unescapeHtml(code.trim())}\n\`\`\``
-  );
-
-  // Headings
-  md = md.replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, "# $1");
-  md = md.replace(/<h2[^>]*>([\s\S]*?)<\/h2>/gi, "## $1");
-  md = md.replace(/<h3[^>]*>([\s\S]*?)<\/h3>/gi, "### $1");
-  md = md.replace(/<h4[^>]*>([\s\S]*?)<\/h4>/gi, "#### $1");
-
-  // Bold / italic / underline
-  md = md.replace(/<strong[^>]*>([\s\S]*?)<\/strong>/gi, "**$1**");
-  md = md.replace(/<em[^>]*>([\s\S]*?)<\/em>/gi, "*$1*");
-  md = md.replace(/<u[^>]*>([\s\S]*?)<\/u>/gi, "$1");
-
-  // Inline code
-  md = md.replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, "`$1`");
-
-  // Links
-  md = md.replace(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, "[$2]($1)");
-
-  // Images
-  md = md.replace(/<img[^>]+src="([^"]+)"[^>]*alt="([^"]*)"[^>]*>/gi, "![$2]($1)");
-  md = md.replace(/<img[^>]+src="([^"]+)"[^>]*>/gi, "![]($1)");
-
-  // Blockquotes
-  md = md.replace(
-    /<blockquote[^>]*>([\s\S]*?)<\/blockquote>/gi,
-    (_m, inner) => {
-      const text = inner.replace(/<\/?p[^>]*>/gi, "").trim();
-      return `> ${text}`;
-    }
-  );
-
-  // Lists
-  md = md.replace(/<ul[^>]*>([\s\S]*?)<\/ul>/gi, (_m, inner) => {
-    return inner
-      .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_l: string, text: string) => {
-        return `- ${text.replace(/<\/?p[^>]*>/gi, "").trim()}\n`;
-      })
-      .trim();
-  });
-  md = md.replace(/<ol[^>]*>([\s\S]*?)<\/ol>/gi, (_m, inner) => {
-    let i = 0;
-    return inner
-      .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_l: string, text: string) => {
-        i++;
-        return `${i}. ${text.replace(/<\/?p[^>]*>/gi, "").trim()}\n`;
-      })
-      .trim();
-  });
-
-  // Horizontal rule
-  md = md.replace(/<hr\s*\/?>/gi, "\n---\n");
-
-  // Paragraphs / line breaks
-  md = md.replace(/<br\s*\/?>/gi, "\n");
-  md = md.replace(/<\/p>/gi, "\n\n");
-  md = md.replace(/<p[^>]*>/gi, "");
-
-  // Remove remaining tags
-  md = md.replace(/<[^>]+>/g, "");
-
-  // Decode entities
-  md = unescapeHtml(md);
-
-  // Clean up whitespace
-  md = md.replace(/\n{3,}/g, "\n\n").trim();
-
-  return md;
-}
-
-function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-}
-
-function unescapeHtml(s: string): string {
-  return s
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&nbsp;/g, " ");
 }

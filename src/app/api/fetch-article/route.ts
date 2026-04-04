@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 /**
  * POST /api/fetch-article
- * Accepts { url: string } and returns parsed article data from a Medium (or similar) URL.
+ * Accepts { url: string } and returns parsed article data as clean HTML.
  */
 export async function POST(request: NextRequest) {
   try {
@@ -27,7 +27,6 @@ export async function POST(request: NextRequest) {
 
     const html = await res.text();
 
-    // Extract metadata from the HTML
     const title = extractMeta(html, "og:title") || extractTag(html, "title");
     const excerpt =
       extractMeta(html, "og:description") ||
@@ -35,8 +34,7 @@ export async function POST(request: NextRequest) {
     const author = extractMeta(html, "author") || "";
     const image = extractMeta(html, "og:image") || "";
 
-    // Extract the article body content
-    const content = extractArticleContent(html);
+    const content = extractArticleHtml(html);
 
     return NextResponse.json({ title, excerpt, author, image, content });
   } catch (err) {
@@ -48,7 +46,6 @@ export async function POST(request: NextRequest) {
 }
 
 function extractMeta(html: string, name: string): string {
-  // Try property= first (Open Graph), then name=
   const propertyRe = new RegExp(
     `<meta[^>]+property=["']${name}["'][^>]+content=["']([^"']+)["']`,
     "i"
@@ -57,7 +54,6 @@ function extractMeta(html: string, name: string): string {
     `<meta[^>]+name=["']${name}["'][^>]+content=["']([^"']+)["']`,
     "i"
   );
-  // Also try content before property/name
   const reversePropertyRe = new RegExp(
     `<meta[^>]+content=["']([^"']+)["'][^>]+property=["']${name}["']`,
     "i"
@@ -81,68 +77,51 @@ function extractTag(html: string, tag: string): string {
   return re.exec(html)?.[1]?.trim() || "";
 }
 
-function extractArticleContent(html: string): string {
-  // Try to find the article body in Medium's structure
-  // Medium wraps content in <article> tags
+/**
+ * Extract article content and return clean HTML
+ * (keeps only safe semantic tags).
+ */
+function extractArticleHtml(html: string): string {
   const articleMatch = /<article[^>]*>([\s\S]*?)<\/article>/i.exec(html);
-  const body = articleMatch?.[1] || html;
+  let body = articleMatch?.[1] || html;
 
-  // Convert HTML to simple markdown-like text
-  let text = body;
+  // Strip non-content elements
+  body = body.replace(/<script[\s\S]*?<\/script>/gi, "");
+  body = body.replace(/<style[\s\S]*?<\/style>/gi, "");
+  body = body.replace(/<nav[\s\S]*?<\/nav>/gi, "");
+  body = body.replace(/<footer[\s\S]*?<\/footer>/gi, "");
+  body = body.replace(/<header[\s\S]*?<\/header>/gi, "");
+  body = body.replace(/<button[\s\S]*?<\/button>/gi, "");
+  body = body.replace(/<svg[\s\S]*?<\/svg>/gi, "");
+  body = body.replace(/<figure[\s\S]*?<\/figure>/gi, "");
 
-  // Remove script/style tags
-  text = text.replace(/<script[\s\S]*?<\/script>/gi, "");
-  text = text.replace(/<style[\s\S]*?<\/style>/gi, "");
-  text = text.replace(/<nav[\s\S]*?<\/nav>/gi, "");
-
-  // Convert headings
-  text = text.replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, "\n# $1\n");
-  text = text.replace(/<h2[^>]*>([\s\S]*?)<\/h2>/gi, "\n## $1\n");
-  text = text.replace(/<h3[^>]*>([\s\S]*?)<\/h3>/gi, "\n### $1\n");
-  text = text.replace(/<h4[^>]*>([\s\S]*?)<\/h4>/gi, "\n#### $1\n");
-
-  // Convert formatting
-  text = text.replace(/<strong[^>]*>([\s\S]*?)<\/strong>/gi, "**$1**");
-  text = text.replace(/<b[^>]*>([\s\S]*?)<\/b>/gi, "**$1**");
-  text = text.replace(/<em[^>]*>([\s\S]*?)<\/em>/gi, "*$1*");
-  text = text.replace(/<i[^>]*>([\s\S]*?)<\/i>/gi, "*$1*");
-  text = text.replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, "`$1`");
-
-  // Convert blockquotes
-  text = text.replace(
-    /<blockquote[^>]*>([\s\S]*?)<\/blockquote>/gi,
-    "\n> $1\n"
+  // Strip class/style/id/data attributes but keep href and src
+  body = body.replace(
+    /\s+(class|style|id|data-[\w-]+|role|aria-[\w-]+)=["'][^"']*["']/gi,
+    ""
   );
 
-  // Convert list items
-  text = text.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, "- $1\n");
-  text = text.replace(/<\/?[ou]l[^>]*>/gi, "\n");
+  // Strip div/section/span wrappers but keep their content
+  body = body.replace(/<\/?(div|section|span|figure|figcaption|picture|source)[^>]*>/gi, "");
 
-  // Convert links
-  text = text.replace(
-    /<a[^>]+href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,
-    "[$2]($1)"
+  // Keep only allowed tags
+  // This regex removes tags NOT in the allowed list
+  body = body.replace(
+    /<\/?(?!p|h[1-4]|ul|ol|li|a|strong|b|em|i|u|code|pre|blockquote|br|hr|img)[a-z][a-z0-9]*[^>]*>/gi,
+    ""
   );
 
-  // Convert paragraphs and line breaks
-  text = text.replace(/<br\s*\/?>/gi, "\n");
-  text = text.replace(/<\/p>/gi, "\n\n");
-  text = text.replace(/<p[^>]*>/gi, "");
-
-  // Remove remaining HTML tags
-  text = text.replace(/<[^>]+>/g, "");
-
-  // Decode common HTML entities
-  text = text.replace(/&amp;/g, "&");
-  text = text.replace(/&lt;/g, "<");
-  text = text.replace(/&gt;/g, ">");
-  text = text.replace(/&quot;/g, '"');
-  text = text.replace(/&#39;/g, "'");
-  text = text.replace(/&nbsp;/g, " ");
+  // Normalize <b> to <strong>, <i> to <em>
+  body = body.replace(/<b(\s|>)/gi, "<strong$1");
+  body = body.replace(/<\/b>/gi, "</strong>");
+  body = body.replace(/<i(\s|>)/gi, "<em$1");
+  body = body.replace(/<\/i>/gi, "</em>");
 
   // Clean up whitespace
-  text = text.replace(/\n{3,}/g, "\n\n");
-  text = text.trim();
+  body = body.replace(/\n{3,}/g, "\n\n").trim();
 
-  return text;
+  // Remove empty paragraphs
+  body = body.replace(/<p>\s*<\/p>/gi, "");
+
+  return body;
 }
