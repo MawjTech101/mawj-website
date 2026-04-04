@@ -59,3 +59,38 @@ export async function fetchCount(table: string): Promise<number> {
   if (error) throw error;
   return count ?? 0;
 }
+
+/* ── Storage helpers ────────────────────────────────────── */
+
+const BUCKET = "mawj_storage";
+
+/**
+ * Upload a file to `mawj-storage/<path>`.
+ * Uses upsert so re-uploading the same name overwrites.
+ */
+export async function uploadFile(
+  path: string,
+  file: File
+): Promise<string> {
+  const { error } = await supabase.storage
+    .from(BUCKET)
+    .upload(path, file, { upsert: true });
+
+  if (error) throw error;
+
+  const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
+  return data.publicUrl;
+}
+
+/** Delete a file from `mawj-storage/<path>`. */
+export async function deleteFile(path: string): Promise<void> {
+  const { error } = await supabase.storage.from(BUCKET).remove([path]);
+  if (error) throw error;
+}
+
+/** List files inside `mawj-storage/<folder>`. */
+export async function listFiles(folder: string) {
+  const { data, error } = await supabase.storage.from(BUCKET).list(folder);
+  if (error) throw error;
+  return data ?? [];
+}
