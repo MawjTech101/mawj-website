@@ -44,7 +44,7 @@ const FALLBACK_FOUNDERS: FounderData[] = [
       "Automation",
       "UI/UX",
     ],
-    photo: "/images/team/mohammad-ahmad.jpg",
+    photo: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/team/mohammad-ahmad.jpg",
   },
   {
     name: "Sham Alahmad",
@@ -54,7 +54,7 @@ const FALLBACK_FOUNDERS: FounderData[] = [
     bio: "Computer engineer and AI engineer. Sham ensures AI is a foundational capability at Mawj, not just a feature.",
     bioAr: "مهندسة حاسوب ومهندسة ذكاء اصطناعي. شام تضمن أن الذكاء الاصطناعي قدرة أساسية في موج، وليس مجرد ميزة.",
     expertise: ["AI/ML", "Computer Engineering", "Data Science", "NLP"],
-    photo: "/images/team/sham-alahmad.jpg",
+    photo: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/team/sham-alahmad.jpeg",
   },
 ];
 

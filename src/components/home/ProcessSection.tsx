@@ -55,7 +55,7 @@ export function ProcessSection() {
           >
             <div className="relative w-full aspect-[4/5] max-w-[500px] overflow-hidden rounded-sm">
               <Image
-                src="https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/journey/founders-event.jpg"
+                src="https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/journey/founders-booth.jpeg"
                 alt={t("Founder", "المؤسس")}
                 fill
                 sizes="(max-width: 768px) 100vw, 500px"
