@@ -55,7 +55,7 @@ export function ProcessSection() {
           >
             <div className="relative w-full aspect-[4/5] max-w-[500px] overflow-hidden rounded-sm">
               <Image
-                src="/images/journey/WhatsApp Image 2026-04-05 at 15.38.53.jpeg"
+                src="https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/journey/founders-event.jpg"
                 alt={t("Founder", "المؤسس")}
                 fill
                 sizes="(max-width: 768px) 100vw, 500px"
