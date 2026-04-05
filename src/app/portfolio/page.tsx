@@ -114,7 +114,7 @@ const FALLBACK_PROJECTS: Project[] = [
     results: "",
     results_ar: "",
     impact:
-      "8th place winner at Technofest\nRanked 8 out of 13,000+ projects\nValidated in a national health innovation competition",
+      "8th place winner at Teknofest\nRanked 8 out of 13,000+ projects\nValidated in a national health innovation competition",
     impact_ar: "",
     thumbnail: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/rmt-logo.png",
     home_image: "",
@@ -166,7 +166,7 @@ const FALLBACK_PROJECTS: Project[] = [
       {
         title: "Validation & Competition",
         description:
-          "Achieved 8th place at Technofest out of 13,000+ projects.",
+          "Achieved 8th place at Teknofest out of 13,000+ projects.",
       },
     ],
     order: 3,

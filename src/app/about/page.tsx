@@ -69,19 +69,7 @@ const FALLBACK_MILESTONES: {
   image?: string;
 }[] = [
   {
-    year: "2025",
-    title: "Technofest — Health Technologies",
-    titleAr: "تكنوفست — تقنيات الصحة",
-    description:
-      "RMTS ranked 8th out of 13,000+ projects at Technofest in the Health Technologies category, validating the system in a national innovation competition.",
-    descriptionAr:
-      "حصل نظام RMTS على المركز الثامن من بين أكثر من 13,000 مشروع في تكنوفست في فئة تقنيات الصحة.",
-    sector: "Healthcare",
-    sectorAr: "الرعاية الصحية",
-    image: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/journey/teknofest.png",
-  },
-  {
-    year: "2025",
+    year: "2024",
     title: "snowLEX — AI Legal Research",
     titleAr: "سنوليكس — البحث القانوني بالذكاء الاصطناعي",
     description:
@@ -91,6 +79,18 @@ const FALLBACK_MILESTONES: {
     sector: "Legal Tech",
     sectorAr: "التقنية القانونية",
     image: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/snowlex/snowlex-logo.png",
+  },
+  {
+    year: "2025",
+    title: "RMTS in Teknofest — Health Technologies",
+    titleAr: "تكنوفست — تقنيات الصحة",
+    description:
+      "RMTS ranked 8th out of 13,000+ projects at Teknofest in the Health Technologies category, validating the system in a national innovation competition.",
+    descriptionAr:
+      "حصل نظام RMTS على المركز الثامن من بين أكثر من 13,000 مشروع في تكنوفست في فئة تقنيات الصحة.",
+    sector: "Healthcare",
+    sectorAr: "الرعاية الصحية",
+    image: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/journey/teknofest.png",
   },
   {
     year: "2026",

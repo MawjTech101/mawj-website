@@ -62,9 +62,9 @@ export function JourneyTimeline({ milestones }: JourneyTimelineProps) {
                 isLeft ? "md:flex-row" : "md:flex-row-reverse"
               }`}
             >
-              {/* Timeline node */}
+              {/* Timeline node — aligned with year */}
               <div className="absolute left-6 md:left-1/2 -translate-x-1/2 z-10 flex flex-col items-center">
-                <div className="w-3 h-3 rounded-full bg-mawj-purple mt-2" />
+                <div className="w-3 h-3 rounded-full bg-mawj-purple mt-1" />
               </div>
 
               {/* Spacer for mobile */}
@@ -72,10 +72,10 @@ export function JourneyTimeline({ milestones }: JourneyTimelineProps) {
 
               {/* Content -- open, no card */}
               <div
-                className={`flex-1 md:w-[calc(50%-2.5rem)] ${
+                className={`flex-1 ${
                   isLeft
-                    ? "md:pr-12 md:text-right"
-                    : "md:pl-12 md:text-left"
+                    ? "md:w-1/2 md:pr-10 md:text-right"
+                    : "md:w-1/2 md:pl-10 md:text-left"
                 }`}
               >
                 <div
@@ -99,7 +99,7 @@ export function JourneyTimeline({ milestones }: JourneyTimelineProps) {
                 </p>
 
                 {milestone.image && (
-                  <div className="mt-5 w-full max-w-[300px] aspect-square rounded-xl overflow-hidden bg-mawj-dark-surface border border-mawj-dark-border">
+                  <div className={`mt-5 w-full max-w-[300px] aspect-square rounded-xl overflow-hidden bg-mawj-dark-surface border border-mawj-dark-border ${isLeft ? "md:ml-auto" : ""}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={milestone.image}
@@ -111,7 +111,7 @@ export function JourneyTimeline({ milestones }: JourneyTimelineProps) {
               </div>
 
               {/* Empty spacer for desktop */}
-              <div className="hidden md:block md:w-[calc(50%-2.5rem)]" />
+              <div className="hidden md:block md:w-1/2" />
             </motion.div>
           );
         })}

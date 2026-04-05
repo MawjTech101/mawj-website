@@ -78,14 +78,14 @@ const PROJECTS: Project[] = [
     short_description:
       "A fully integrated wearable glove system for continuous rheumatoid arthritis monitoring, combining custom hardware, a mobile application, a doctor dashboard, and AI-assisted reporting, with an embedded vibration-based relief mechanism for flare-ups.",
     long_description:
-      "RMTS was built as an end-to-end health monitoring system centered around a wearable smart glove. The glove integrates motion and biomedical sensors to track hand movement, stiffness, and condition progression related to rheumatoid arthritis. Data is transmitted via Bluetooth Low Energy to a Flutter mobile application, where patients can view their condition in real time.\n\nA vibration-based relief system embedded inside the glove activates during detected flare-ups to help reduce discomfort.\n\nOn the clinical side, a dedicated web platform allows doctors to review patient history, monitor trends, manage appointments, and receive AI-generated medical reports based on collected sensor data.\n\nThe project was validated nationally after ranking 8th place at Technofest, competing against over 13,000 projects in the Health Technologies category.",
+      "RMTS was built as an end-to-end health monitoring system centered around a wearable smart glove. The glove integrates motion and biomedical sensors to track hand movement, stiffness, and condition progression related to rheumatoid arthritis. Data is transmitted via Bluetooth Low Energy to a Flutter mobile application, where patients can view their condition in real time.\n\nA vibration-based relief system embedded inside the glove activates during detected flare-ups to help reduce discomfort.\n\nOn the clinical side, a dedicated web platform allows doctors to review patient history, monitor trends, manage appointments, and receive AI-generated medical reports based on collected sensor data.\n\nThe project was validated nationally after ranking 8th place at Teknofest, competing against over 13,000 projects in the Health Technologies category.",
     challenge:
       "Rheumatoid arthritis symptoms fluctuate daily and are difficult to measure objectively outside clinical visits. Patients lack continuous monitoring tools, and doctors rely heavily on subjective descriptions. The challenge was to design a wearable system capable of tracking hand movement and condition changes accurately while also providing immediate relief during flare-ups.",
     features:
       "Wearable smart glove for rheumatoid arthritis monitoring\nMotion, flex, PPG, and pressure sensors\nVibration-based flare-up relief system\nESP32-based custom hardware\nBluetooth Low Energy communication\nAutomatic glove detection and pairing\nPatient mobile application\nDoctor web dashboard\nAppointment booking system\nAI-assisted medical reporting",
     results: "",
     impact:
-      "8th place winner at Technofest\nRanked 8 out of 13,000+ projects\nValidated in a national health innovation competition",
+      "8th place winner at Teknofest\nRanked 8 out of 13,000+ projects\nValidated in a national health innovation competition",
     thumbnail: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/rmt-logo.png",
     images: [
       "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/glove-display.jpg",
@@ -143,7 +143,7 @@ const PROJECTS: Project[] = [
       {
         title: "Validation & Competition",
         description:
-          "The fully integrated system achieved 8th place at Technofest out of 13,000+ projects in the Health Technologies category.",
+          "The fully integrated system achieved 8th place at Teknofest out of 13,000+ projects in the Health Technologies category.",
       },
     ],
     order: 3,

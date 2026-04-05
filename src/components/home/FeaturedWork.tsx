@@ -29,9 +29,9 @@ const FEATURED_PROJECTS = [
     slug: "rmts",
     title: "RMTS",
     description:
-      "Wearable smart glove system for rheumatoid arthritis monitoring. 8th at Technofest out of 13,000+ projects.",
+      "Wearable smart glove system for rheumatoid arthritis monitoring. 8th at Teknofest out of 13,000+ projects.",
     descriptionAr:
-      "نظام قفاز ذكي قابل للارتداء لمراقبة التهاب المفاصل الروماتويدي. المركز الثامن في Technofest من بين أكثر من 13,000 مشروع.",
+      "نظام قفاز ذكي قابل للارتداء لمراقبة التهاب المفاصل الروماتويدي. المركز الثامن في Teknofest من بين أكثر من 13,000 مشروع.",
     thumbnail: "/images/projects/rmts-thumb.png",
     techStack: ["Flutter", "ESP32", "BLE", "AI"],
     type: "Case Study" as const,
