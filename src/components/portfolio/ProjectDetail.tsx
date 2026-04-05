@@ -137,13 +137,13 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-            className="relative w-full aspect-video rounded-lg overflow-hidden mb-24 border border-white/[0.06]"
+            className={`relative w-full aspect-video rounded-lg overflow-hidden mb-24 border border-white/[0.06] ${project.slug === "rmts" ? "bg-white/90" : ""}`}
           >
             <Image
               src={project.thumbnail}
               alt={t(project.title, project.title_ar || project.title)}
               fill
-              className="object-cover"
+              className="object-contain p-10"
               priority
             />
             {/* Subtle color line at bottom */}
@@ -295,10 +295,10 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
         )}
 
         {/* Gallery */}
-        {project.images && project.images.length > 0 && (
+        {project.images && project.images.filter((img) => img !== project.thumbnail).length > 0 && (
           <SectionBlock label={t("Gallery", "المعرض")} delay={0.05}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {project.images.map((img, i) => (
+              {project.images.filter((img) => img !== project.thumbnail).map((img, i) => (
                 <motion.div
                   key={i}
                   initial={{ opacity: 0, y: 10 }}

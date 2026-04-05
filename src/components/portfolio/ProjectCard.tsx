@@ -16,13 +16,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
     <Link href={`/portfolio/${project.slug}`} className="block group h-full">
       <div className="relative h-full overflow-hidden transition-all duration-300">
         {/* Image -- minimal container with very thin border */}
-        <div className="relative w-full aspect-[16/10] overflow-hidden rounded-lg border border-white/[0.06] mb-5">
+        <div className={`relative w-full aspect-[16/10] overflow-hidden rounded-lg border border-white/[0.06] mb-5 ${project.slug === "rmts" ? "bg-white/90" : ""}`}>
           {project.thumbnail ? (
             <Image
               src={project.thumbnail}
               alt={t(project.title, project.title_ar || project.title)}
               fill
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className="object-contain transition-transform duration-500 group-hover:scale-105 p-6"
             />
           ) : (
             <div className="absolute inset-0 bg-mawj-dark-surface/50 flex items-center justify-center">

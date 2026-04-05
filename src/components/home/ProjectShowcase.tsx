@@ -6,7 +6,7 @@ import { useLocale } from "@/lib/locale-context";
 
 const PROJECTS = [
   {
-    name: "SnowLex",
+    name: "snowLEX",
     type: "Legal AI Platform",
     typeAr: "منصة ذكاء اصطناعي قانونية",
     status: "In Production",

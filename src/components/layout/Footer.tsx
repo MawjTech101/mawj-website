@@ -9,9 +9,9 @@ export function Footer() {
 
   return (
     <footer className="relative border-t border-mawj-dark-border bg-mawj-dark-surface">
-      {/* Purple glow line at top */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-mawj-purple/40 to-transparent" />
-      <div className="absolute top-0 left-1/4 right-1/4 h-[1px] blur-sm bg-mawj-purple/20" />
+      {/* Animated purple glow line at top — breathing wave */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-mawj-purple/40 to-transparent animate-[glow-wave_4s_ease-in-out_infinite]" />
+      <div className="absolute top-0 left-1/4 right-1/4 h-[1px] blur-sm bg-mawj-purple/20 animate-[glow-wave_4s_ease-in-out_infinite_0.5s]" />
 
       <div className="max-w-[1200px] mx-auto px-6 md:px-12 py-20">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-16">

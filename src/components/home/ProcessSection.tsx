@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { useLocale } from "@/lib/locale-context";
 
@@ -52,19 +53,14 @@ export function ProcessSection() {
             transition={{ duration: 0.7 }}
             className="relative"
           >
-            <div className="relative w-full aspect-[4/5] max-w-[500px]">
-              {/* Background gradient instead of boxed image */}
-              <div className="absolute inset-0 bg-gradient-to-br from-mawj-purple/10 via-mawj-purple/5 to-transparent rounded-sm" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="w-24 h-24 rounded-full bg-mawj-purple/10 mx-auto mb-4 flex items-center justify-center">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-10 h-10 text-mawj-purple/60">
-                      <path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </div>
-                  <p className="text-white/30 text-sm">{t("Founder Photo", "صورة المؤسس")}</p>
-                </div>
-              </div>
+            <div className="relative w-full aspect-[4/5] max-w-[500px] overflow-hidden rounded-sm">
+              <Image
+                src="/images/journey/WhatsApp Image 2026-04-05 at 15.38.53.jpeg"
+                alt={t("Founder", "المؤسس")}
+                fill
+                sizes="(max-width: 768px) 100vw, 500px"
+                className="object-cover"
+              />
               {/* Subtle left accent line */}
               <div className="absolute top-0 bottom-0 left-0 w-px bg-gradient-to-b from-mawj-purple/40 via-mawj-purple/10 to-transparent" />
             </div>

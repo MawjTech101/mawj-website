@@ -46,55 +46,54 @@ export function FounderCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.2, duration: 0.6, ease: "easeOut" }}
+      className="group"
     >
-      {/* Open layout -- no card wrapper */}
-      <div className="flex flex-col items-center md:items-start text-center md:text-left">
-        {/* Photo / Avatar */}
+      <div className="rounded-2xl border border-mawj-dark-border bg-mawj-dark-surface overflow-hidden hover:border-mawj-purple/30 transition-colors duration-300">
+        {/* Photo */}
         {photo ? (
-          <div className="relative w-28 h-28 rounded-full overflow-hidden mb-8 ring-2 ring-mawj-purple/20 ring-offset-4 ring-offset-[#1A1A1A]">
+          <div className="relative w-full aspect-[3/4] overflow-hidden">
             <Image
               src={photo}
               alt={name}
               fill
-              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 400px"
+              className="object-cover group-hover:scale-105 transition-transform duration-500"
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-mawj-dark-surface via-transparent to-transparent" />
           </div>
         ) : (
-          <div className="w-28 h-28 rounded-full bg-mawj-purple/10 flex items-center justify-center mb-8 ring-2 ring-mawj-purple/20 ring-offset-4 ring-offset-[#1A1A1A]">
-            <span className="text-3xl font-display font-bold text-mawj-purple">
+          <div className="w-full aspect-[3/4] bg-mawj-purple/5 flex items-center justify-center">
+            <span className="text-6xl font-display font-bold text-mawj-purple/40">
               {initials}
             </span>
           </div>
         )}
 
-        {/* Name */}
-        <h3 className="font-display font-bold text-2xl md:text-3xl leading-tight mb-2">
-          {t(name, nameAr)}
-        </h3>
+        {/* Info */}
+        <div className="px-6 pb-6 -mt-12 relative z-10">
+          <h3 className="font-display font-bold text-2xl leading-tight mb-1">
+            {t(name, nameAr)}
+          </h3>
 
-        {/* Title */}
-        <p className="text-mawj-purple font-medium text-sm tracking-wide uppercase mb-6">
-          {t(title, titleAr)}
-        </p>
+          <p className="text-mawj-purple font-medium text-xs tracking-wide uppercase mb-4">
+            {t(title, titleAr)}
+          </p>
 
-        {/* Bio */}
-        <p className="text-mawj-text-secondary leading-relaxed text-base mb-8 max-w-[380px]">
-          {t(bio, bioAr)}
-        </p>
+          <p className="text-mawj-text-secondary leading-relaxed text-sm mb-5">
+            {t(bio, bioAr)}
+          </p>
 
-        {/* Expertise -- simple text tags, no badge boxes */}
-        <div className="flex flex-wrap gap-x-4 gap-y-2 justify-center md:justify-start">
-          {displayExpertise.map((skill, i) => (
-            <span
-              key={skill}
-              className="text-sm text-mawj-text-secondary/70 font-mono"
-            >
-              {skill}
-              {i < displayExpertise.length - 1 && (
-                <span className="text-mawj-dark-border ml-4">/</span>
-              )}
-            </span>
-          ))}
+          {/* Expertise */}
+          <div className="flex flex-wrap gap-2">
+            {displayExpertise.map((skill) => (
+              <span
+                key={skill}
+                className="text-xs text-mawj-text-secondary/70 px-2.5 py-1 rounded-full border border-mawj-dark-border bg-mawj-dark"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </motion.div>

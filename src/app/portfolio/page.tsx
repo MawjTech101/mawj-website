@@ -21,13 +21,13 @@ const FALLBACK_PROJECTS: Project[] = [
   {
     id: "VfbrLjOFT6ZBVzmH1fec",
     slug: "snowlex",
-    title: "SnowLex — AI Legal Research Platform",
+    title: "snowLEX — AI Legal Research Platform",
     title_ar: "",
     short_description:
       "A legally reliable AI research platform combining large-scale vector search with a purpose-built legal dashboard for real-world legal workflows.",
     short_description_ar: "",
     long_description:
-      "SnowLex was built to solve two deeply connected problems in modern legal technology: the unreliability of generic AI in legal reasoning, and the lack of usable, modern interfaces for AI-powered legal research.\n\nThe platform enables lawyers and researchers to interact with AI through a structured dashboard: managing chats, uploading legal documents, reviewing citations, and navigating sources with full transparency.",
+      "snowLEX was built to solve two deeply connected problems in modern legal technology: the unreliability of generic AI in legal reasoning, and the lack of usable, modern interfaces for AI-powered legal research.\n\nThe platform enables lawyers and researchers to interact with AI through a structured dashboard: managing chats, uploading legal documents, reviewing citations, and navigating sources with full transparency.",
     long_description_ar: "",
     challenge:
       "The core challenge was engineering both intelligence and usability at scale. Over 1.5 million EU legal documents were statistically overpowering Finnish national statutes, causing incorrect prioritization in search results.",
@@ -40,7 +40,7 @@ const FALLBACK_PROJECTS: Project[] = [
     impact:
       "90% reduction in legal research time\n2M+ legal documents embedded and indexed\n100% citation-backed answers\nFull-featured legal research dashboard adopted for real workflows",
     impact_ar: "",
-    thumbnail: "/images/projects/snowlex-thumb.png",
+    thumbnail: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/snowlex/snowlex-logo.png",
     home_image: "",
     images: [],
     logo: "",
@@ -96,7 +96,7 @@ const FALLBACK_PROJECTS: Project[] = [
   {
     id: "5DIEHUp8ybBwzzPyjnTa",
     slug: "rmts",
-    title: "RMTS - Rheumatoid Arthritis Monitoring Technology System",
+    title: "RMTS — Rheumatoid Arthritis Monitoring Technology System",
     title_ar: "نظام مراقبة التهاب المفاصل الروماتويدي (RMTS)",
     short_description:
       "A fully integrated wearable glove system for continuous rheumatoid arthritis monitoring, combining custom hardware, a mobile application, a doctor dashboard, and AI-assisted reporting.",
@@ -116,7 +116,7 @@ const FALLBACK_PROJECTS: Project[] = [
     impact:
       "8th place winner at Technofest\nRanked 8 out of 13,000+ projects\nValidated in a national health innovation competition",
     impact_ar: "",
-    thumbnail: "/images/projects/rmts-thumb.png",
+    thumbnail: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/rmt-logo.png",
     home_image: "",
     images: [],
     logo: "",
@@ -195,7 +195,7 @@ const FALLBACK_PROJECTS: Project[] = [
     impact:
       "1000+ plant species identifiable\n50+ disease types detectable\nCross-platform (iOS & Android)\n<3s average identification time",
     impact_ar: "",
-    thumbnail: "/images/projects/plantai-thumb.png",
+    thumbnail: "",
     home_image: "",
     images: [],
     logo: "",
@@ -223,7 +223,14 @@ export default async function PortfolioPage() {
   let projects: Project[] = FALLBACK_PROJECTS;
   try {
     const dbProjects = await getProjects();
-    if (dbProjects.length > 0) projects = dbProjects;
+    if (dbProjects.length > 0) {
+      projects = dbProjects.map((p) => ({
+        ...p,
+        thumbnail: p.thumbnail && !p.thumbnail.includes("/images/projects/")
+          ? p.thumbnail
+          : FALLBACK_PROJECTS.find((fp) => fp.slug === p.slug)?.thumbnail || p.thumbnail,
+      }));
+    }
   } catch {
     // Fallback to hardcoded data
   }

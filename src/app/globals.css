@@ -57,6 +57,11 @@
   50% { transform: translateX(-25px); }
 }
 
+@keyframes glow-wave {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
 /* Base styles */
 @layer base {
   html {

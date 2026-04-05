@@ -58,7 +58,6 @@ const FALLBACK_FOUNDERS: FounderData[] = [
   },
 ];
 
-// Hardcoded fallback — empty until milestones are added to CMS
 const FALLBACK_MILESTONES: {
   year: string;
   title: string;
@@ -67,7 +66,45 @@ const FALLBACK_MILESTONES: {
   descriptionAr?: string;
   sector: string;
   sectorAr?: string;
-}[] = [];
+  image?: string;
+}[] = [
+  {
+    year: "2025",
+    title: "Technofest — Health Technologies",
+    titleAr: "تكنوفست — تقنيات الصحة",
+    description:
+      "RMTS ranked 8th out of 13,000+ projects at Technofest in the Health Technologies category, validating the system in a national innovation competition.",
+    descriptionAr:
+      "حصل نظام RMTS على المركز الثامن من بين أكثر من 13,000 مشروع في تكنوفست في فئة تقنيات الصحة.",
+    sector: "Healthcare",
+    sectorAr: "الرعاية الصحية",
+    image: "/images/journey/technofest-booth.jpg",
+  },
+  {
+    year: "2025",
+    title: "snowLEX — AI Legal Research",
+    titleAr: "سنوليكس — البحث القانوني بالذكاء الاصطناعي",
+    description:
+      "Built an AI-powered legal research platform indexing 2M+ Finnish and EU legal documents with zero-hallucination citation enforcement.",
+    descriptionAr:
+      "بناء منصة بحث قانوني بالذكاء الاصطناعي تفهرس أكثر من 2 مليون وثيقة قانونية فنلندية وأوروبية.",
+    sector: "Legal Tech",
+    sectorAr: "التقنية القانونية",
+    image: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/snowlex/snowlex-logo.png",
+  },
+  {
+    year: "2026",
+    title: "Mawj Founded",
+    titleAr: "تأسيس موج",
+    description:
+      "Mohammad and Sham founded Mawj to build intelligent software across industries, combining their experience in AI, healthcare, and legal tech.",
+    descriptionAr:
+      "أسس محمد وشام شركة موج لبناء برمجيات ذكية عبر الصناعات المختلفة.",
+    sector: "Company",
+    sectorAr: "شركة",
+    image: "/images/journey/founders-event.jpg",
+  },
+];
 
 export default async function AboutPage() {
   let founders: FounderData[] = FALLBACK_FOUNDERS;
@@ -76,7 +113,7 @@ export default async function AboutPage() {
   try {
     const dbFounders = await getFounders();
     if (dbFounders.length > 0) {
-      founders = dbFounders.map((f) => ({
+      founders = dbFounders.map((f, i) => ({
         name: f.name,
         nameAr: f.name_ar,
         title: f.title,
@@ -84,7 +121,7 @@ export default async function AboutPage() {
         bio: f.bio,
         bioAr: f.bio_ar,
         expertise: f.expertise,
-        photo: f.photo || FALLBACK_FOUNDERS.find((ff) => ff.name === f.name)?.photo,
+        photo: f.photo || FALLBACK_FOUNDERS[i]?.photo,
       }));
     }
   } catch {

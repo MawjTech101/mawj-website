@@ -14,7 +14,7 @@ import { useLocale } from "@/lib/locale-context";
 const FEATURED_PROJECTS = [
   {
     slug: "snowlex",
-    title: "SnowLex",
+    title: "snowLEX",
     description:
       "AI-powered legal research platform with 2M+ legal documents indexed and zero-hallucination citation enforcement.",
     descriptionAr:

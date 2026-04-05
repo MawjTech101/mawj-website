@@ -5,12 +5,12 @@ const PROJECTS: Project[] = [
   {
     id: "VfbrLjOFT6ZBVzmH1fec",
     slug: "snowlex",
-    title: "SnowLex — AI Legal Research Platform",
+    title: "snowLEX — AI Legal Research Platform",
     title_ar: "",
     short_description:
       "A legally reliable AI research platform combining large-scale vector search with a purpose-built legal dashboard for real-world legal workflows.",
     long_description:
-      "SnowLex was built to solve two deeply connected problems in modern legal technology: the unreliability of generic AI in legal reasoning, and the lack of usable, modern interfaces for AI-powered legal research.\n\nThe platform enables lawyers and researchers to interact with AI through a structured dashboard: managing chats, uploading legal documents, reviewing citations, and navigating sources with full transparency. Every UI decision was guided by legal usability principles — clarity, traceability, and trust.\n\nSnowLex treats law as structured knowledge, not just text. The system enforces citation grounding at every step, ensuring that AI responses are not only fast, but legally defensible.",
+      "snowLEX was built to solve two deeply connected problems in modern legal technology: the unreliability of generic AI in legal reasoning, and the lack of usable, modern interfaces for AI-powered legal research.\n\nThe platform enables lawyers and researchers to interact with AI through a structured dashboard: managing chats, uploading legal documents, reviewing citations, and navigating sources with full transparency. Every UI decision was guided by legal usability principles — clarity, traceability, and trust.\n\nsnowLEX treats law as structured knowledge, not just text. The system enforces citation grounding at every step, ensuring that AI responses are not only fast, but legally defensible.",
     challenge:
       "The core challenge was engineering both intelligence and usability at scale.\n\nOn the backend, over 1.5 million EU legal documents were statistically overpowering Finnish national statutes, causing incorrect prioritization in search results. On the frontend, most AI legal tools fail to offer interfaces suitable for professional legal work.\n\nThe challenge was to design a system that retrieves the right law (not just the closest text), guarantees traceable citations, and provides a dashboard lawyers can actually work with daily.",
     features:
@@ -18,7 +18,7 @@ const PROJECTS: Project[] = [
     results: "",
     impact:
       "90% reduction in legal research time\n2M+ legal documents embedded and indexed\n100% citation-backed answers (zero hallucination tolerance)\nFull-featured legal research dashboard adopted for real workflows",
-    thumbnail: "/images/projects/snowlex-thumb.png",
+    thumbnail: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/snowlex/snowlex-logo.png",
     images: [],
     color: "#14BFDB",
     tech_stack: [
@@ -73,7 +73,7 @@ const PROJECTS: Project[] = [
   {
     id: "5DIEHUp8ybBwzzPyjnTa",
     slug: "rmts",
-    title: "RMTS - Rheumatoid Arthritis Monitoring Technology System",
+    title: "RMTS — Rheumatoid Arthritis Monitoring Technology System",
     title_ar: "نظام مراقبة التهاب المفاصل الروماتويدي (RMTS)",
     short_description:
       "A fully integrated wearable glove system for continuous rheumatoid arthritis monitoring, combining custom hardware, a mobile application, a doctor dashboard, and AI-assisted reporting, with an embedded vibration-based relief mechanism for flare-ups.",
@@ -86,8 +86,17 @@ const PROJECTS: Project[] = [
     results: "",
     impact:
       "8th place winner at Technofest\nRanked 8 out of 13,000+ projects\nValidated in a national health innovation competition",
-    thumbnail: "/images/projects/rmts-thumb.png",
-    images: [],
+    thumbnail: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/rmt-logo.png",
+    images: [
+      "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/glove-display.jpg",
+      "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/glove-display-2.jpg",
+      "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/glove-closeup.jpg",
+      "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/glove-prototype.jpg",
+      "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/glove-workbench.jpg",
+      "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/rmts-diagram.jpg",
+      "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/hardware-box.jpg",
+      "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/booth-team.jpg",
+    ],
     color: "#2a9de5",
     tech_stack: [
       "Flutter",
@@ -156,7 +165,7 @@ const PROJECTS: Project[] = [
     results: "",
     impact:
       "1000+ plant species identifiable\n50+ disease types detectable\nCross-platform (iOS & Android)\n<3s average identification time\n2 theme modes (Dark/Light)",
-    thumbnail: "/images/projects/plantai-thumb.png",
+    thumbnail: "",
     images: [],
     color: "#1fbd00",
     tech_stack: [

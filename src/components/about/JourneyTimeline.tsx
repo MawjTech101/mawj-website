@@ -11,6 +11,7 @@ interface Milestone {
   descriptionAr?: string;
   sector: string;
   sectorAr?: string;
+  image?: string;
 }
 
 interface JourneyTimelineProps {
@@ -96,6 +97,17 @@ export function JourneyTimeline({ milestones }: JourneyTimelineProps) {
                 <p className="text-mawj-text-secondary leading-relaxed">
                   {t(milestone.description, milestone.descriptionAr)}
                 </p>
+
+                {milestone.image && (
+                  <div className="mt-5 w-full max-w-[300px] aspect-square rounded-xl overflow-hidden bg-mawj-dark-surface border border-mawj-dark-border">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={milestone.image}
+                      alt={milestone.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
               </div>
 
               {/* Empty spacer for desktop */}
