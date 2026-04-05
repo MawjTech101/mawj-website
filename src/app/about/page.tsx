@@ -44,7 +44,7 @@ const FALLBACK_FOUNDERS: FounderData[] = [
       "Automation",
       "UI/UX",
     ],
-    photo: undefined,
+    photo: "/images/team/mohammad-ahmad.jpg",
   },
   {
     name: "Sham Alahmad",
@@ -54,7 +54,7 @@ const FALLBACK_FOUNDERS: FounderData[] = [
     bio: "Computer engineer and AI engineer. Sham ensures AI is a foundational capability at Mawj, not just a feature.",
     bioAr: "مهندسة حاسوب ومهندسة ذكاء اصطناعي. شام تضمن أن الذكاء الاصطناعي قدرة أساسية في موج، وليس مجرد ميزة.",
     expertise: ["AI/ML", "Computer Engineering", "Data Science", "NLP"],
-    photo: undefined,
+    photo: "/images/team/sham-alahmad.jpg",
   },
 ];
 
@@ -84,7 +84,7 @@ export default async function AboutPage() {
         bio: f.bio,
         bioAr: f.bio_ar,
         expertise: f.expertise,
-        photo: f.photo,
+        photo: f.photo || FALLBACK_FOUNDERS.find((ff) => ff.name === f.name)?.photo,
       }));
     }
   } catch {

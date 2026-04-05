@@ -8,7 +8,7 @@ export function Footer() {
   const { t } = useLocale();
 
   return (
-    <footer className="relative border-t border-mawj-dark-border bg-mawj-black">
+    <footer className="relative border-t border-mawj-dark-border bg-mawj-dark-surface">
       {/* Purple glow line at top */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-mawj-purple/40 to-transparent" />
       <div className="absolute top-0 left-1/4 right-1/4 h-[1px] blur-sm bg-mawj-purple/20" />

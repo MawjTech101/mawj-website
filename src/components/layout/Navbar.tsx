@@ -17,7 +17,7 @@ export function Navbar() {
   return (
     <>
       {/* Floating centered pill navbar */}
-      <nav className="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-5 px-5 py-3.5 bg-[rgba(20,19,19,0.6)] backdrop-blur-xl backdrop-saturate-150 rounded-2xl border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+      <nav className="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-5 px-5 py-3.5 bg-[rgba(20,19,19,0.6)] backdrop-blur-xl backdrop-saturate-150 rounded-2xl border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.4)] max-w-[calc(100vw-2rem)] overflow-hidden">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-1.5 shrink-0">
           <Image
