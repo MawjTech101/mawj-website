@@ -78,7 +78,7 @@ const FALLBACK_MILESTONES: {
       "حصل نظام RMTS على المركز الثامن من بين أكثر من 13,000 مشروع في تكنوفست في فئة تقنيات الصحة.",
     sector: "Healthcare",
     sectorAr: "الرعاية الصحية",
-    image: "/images/journey/technofest-booth.jpg",
+    image: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/journey/teknofest.png",
   },
   {
     year: "2025",
@@ -102,7 +102,7 @@ const FALLBACK_MILESTONES: {
       "أسس محمد وشام شركة موج لبناء برمجيات ذكية عبر الصناعات المختلفة.",
     sector: "Company",
     sectorAr: "شركة",
-    image: "/images/journey/founders-event.jpg",
+    image: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/logo/mawj.png",
   },
 ];
 
