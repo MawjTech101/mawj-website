@@ -12,13 +12,13 @@ export function WaveSvg({ className = "" }: WaveSvgProps) {
     >
       <path
         d="M0,60 C200,120 400,0 600,60 C800,120 1000,0 1200,60 L1200,120 L0,120 Z"
-        fill="#9D10FF"
+        fill="#A855F7"
         opacity="0.1"
       />
       <path
         d="M0,80 C200,140 400,20 600,80 C800,140 1000,20 1200,80"
         fill="none"
-        stroke="#9D10FF"
+        stroke="#A855F7"
         strokeWidth="2"
         opacity="0.3"
       />

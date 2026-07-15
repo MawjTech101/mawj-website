@@ -32,9 +32,9 @@ const PROJECTS = [
     statLabel: "years in development",
     statLabelAr: "سنة تطوير",
     description:
-      "Complete medical platform — patient management, internal dashboards, and public website. Full-stack development, UI/UX design, architecture, and team management.",
+      "Complete medical platform: patient management, internal dashboards, and public website. Full-stack development, UI/UX design, architecture, and team management.",
     descriptionAr:
-      "منصة طبية متكاملة — إدارة مرضى، لوحات تحكم داخلية، وموقع إلكتروني. تطوير كامل، تصميم واجهات، هندسة معمارية، وإدارة فريق.",
+      "منصة طبية متكاملة: إدارة مرضى، لوحات تحكم داخلية، وموقع إلكتروني. تطوير كامل، تصميم واجهات، هندسة معمارية، وإدارة فريق.",
     tech: ["React", "Node.js", "PostgreSQL", "UI/UX"],
     slug: null,
     color: "#10B981",
@@ -72,6 +72,23 @@ const PROJECTS = [
     tech: ["Flutter", "Firebase", "Plant.id API"],
     slug: "plant-ai",
     color: "#1FBD00",
+  },
+  {
+    name: "Native",
+    type: "Nutrition App",
+    typeAr: "تطبيق تغذية",
+    status: "Early Access",
+    statusAr: "وصول مبكر",
+    stat: "Türkiye",
+    statLabel: "first launch market",
+    statLabelAr: "أول سوق للإطلاق",
+    description:
+      "A nutrition app built around the food that's actually sold where you live: local ingredients, honest portions, and diet plans in your own cuisine. Launching first in Türkiye.",
+    descriptionAr:
+      "تطبيق تغذية مبني حول الطعام المتوفر فعلاً حيث تعيش: مكونات محلية، حصص واقعية، وخطط غذائية من مطبخك. ينطلق أولاً في تركيا.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
+    slug: "native",
+    color: "#34D399",
   },
 ];
 

@@ -2,6 +2,7 @@ export const NAV_ITEMS = [
   { label: "Services", labelAr: "خدماتنا", href: "/services" },
   { label: "Portfolio", labelAr: "أعمالنا", href: "/portfolio" },
   { label: "About Us", labelAr: "من نحن", href: "/about" },
+  { label: "Agents", labelAr: "وكلاؤنا", href: "/agents" },
   { label: "Blog", labelAr: "المدونة", href: "/blog" },
   { label: "Contact", labelAr: "تواصل", href: "/contact" },
 ] as const;

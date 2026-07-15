@@ -11,8 +11,8 @@ const TRUST_NUMBERS = [
   },
   {
     value: "Top 8",
-    label: "Teknofest \u2014 13,000+ Teams",
-    labelAr: "تكنوفست \u2014 13,000+ فريق",
+    label: "Teknofest · 13,000+ Teams",
+    labelAr: "تكنوفست · 13,000+ فريق",
   },
   {
     value: "3+",

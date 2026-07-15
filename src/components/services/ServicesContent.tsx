@@ -134,8 +134,8 @@ export function ServicesContent({ services }: ServicesContentProps) {
 
             <p className="text-mawj-text-secondary text-lg md:text-xl leading-relaxed max-w-[560px]">
               {t(
-                "From technical consulting to full product builds \u2014 we bring senior-level engineering to every engagement.",
-                "من الاستشارات التقنية إلى بناء المنتجات الكاملة \u2014 نقدم هندسة عالية المستوى في كل مشروع."
+                "From technical consulting to full product builds, we bring senior-level engineering to every engagement.",
+                "من الاستشارات التقنية إلى بناء المنتجات الكاملة، نقدم هندسة عالية المستوى في كل مشروع."
               )}
             </p>
           </motion.div>
@@ -236,15 +236,19 @@ export function ServicesContent({ services }: ServicesContentProps) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-20">
             {[
               {
-                title: "Senior Engineers Only",
-                titleAr: "مهندسون كبار فقط",
-                desc: "Every team member brings 5+ years of production experience. No juniors learning on your dime.",
-                descAr: "كل عضو في الفريق يملك أكثر من 5 سنوات خبرة في الإنتاج. لا مبتدئين يتعلمون على حسابك.",
+                title: "AI at the Core",
+                titleAr: "الذكاء الاصطناعي في الصميم",
+                desc: "AI is how we build, not a feature we bolt on. From RAG platforms to our own agents, intelligence is baked into every system we ship.",
+                descAr: "الذكاء الاصطناعي هو طريقتنا في البناء، وليس ميزة إضافية. من منصات RAG إلى وكلائنا الخاصين، الذكاء مدمج في كل نظام نسلمه.",
                 icon: (
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7">
-                    <path d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 ),
+                idle: {
+                  animate: { scale: [1, 1.18, 1], rotate: [0, 10, -6, 0], opacity: [1, 0.7, 1] },
+                  transition: { duration: 2.6, repeat: Infinity, repeatDelay: 0.8, ease: "easeInOut" as const },
+                },
               },
               {
                 title: "Transparent Process",
@@ -257,6 +261,11 @@ export function ServicesContent({ services }: ServicesContentProps) {
                     <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 ),
+                idle: {
+                  // blink: stay open, then a quick close-and-open at the end of each cycle
+                  animate: { scaleY: [1, 1, 0.08, 1, 1] },
+                  transition: { duration: 3.2, times: [0, 0.86, 0.92, 0.97, 1], repeat: Infinity, ease: "easeInOut" as const },
+                },
               },
               {
                 title: "Ship Fast, Ship Right",
@@ -268,6 +277,11 @@ export function ServicesContent({ services }: ServicesContentProps) {
                     <path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 ),
+                idle: {
+                  // quick strike jolt at the end of each cycle
+                  animate: { y: [0, 0, -3, 2, 0], rotate: [0, 0, -8, 5, 0], opacity: [1, 1, 0.5, 1, 1] },
+                  transition: { duration: 2.8, times: [0, 0.7, 0.8, 0.9, 1], repeat: Infinity, ease: "easeInOut" as const },
+                },
               },
             ].map((item, i) => (
               <motion.div
@@ -278,7 +292,13 @@ export function ServicesContent({ services }: ServicesContentProps) {
                 transition={{ delay: i * 0.12, duration: 0.6 }}
               >
                 <div className="text-mawj-purple mb-6">
-                  {item.icon}
+                  <motion.span
+                    className="inline-block"
+                    animate={item.idle.animate}
+                    transition={item.idle.transition}
+                  >
+                    {item.icon}
+                  </motion.span>
                 </div>
                 <h4 className="font-display font-bold text-xl md:text-2xl mb-3">
                   {t(item.title, item.titleAr)}

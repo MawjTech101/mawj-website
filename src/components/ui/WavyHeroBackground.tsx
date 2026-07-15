@@ -134,8 +134,8 @@ export function WavyHeroBackground() {
 
         // --- Gradient: bright top-right → transparent bottom-left ---
         const gradient = ctx.createLinearGradient(w, 0, 0, h);
-        gradient.addColorStop(0, `rgba(157, 16, 255, ${opacity})`);
-        gradient.addColorStop(0.3, `rgba(157, 16, 255, ${opacity * 0.8})`);
+        gradient.addColorStop(0, `rgba(168, 85, 247, ${opacity})`);
+        gradient.addColorStop(0.3, `rgba(168, 85, 247, ${opacity * 0.8})`);
         gradient.addColorStop(0.6, `rgba(130, 25, 210, ${opacity * 0.4})`);
         gradient.addColorStop(0.85, `rgba(113, 48, 158, ${opacity * 0.1})`);
         gradient.addColorStop(1, `rgba(113, 48, 158, 0)`);

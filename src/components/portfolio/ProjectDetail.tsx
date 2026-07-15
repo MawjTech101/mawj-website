@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/Button";
 import { useLocale } from "@/lib/locale-context";
 import type { Project } from "@/lib/types";
 
+import { LOGO_CARD_BG } from "./ProjectCard";
+
 interface ProjectDetailProps {
   project: Project;
 }
@@ -61,7 +63,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
         {/* Background accent */}
         <div
           className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] rounded-full blur-[160px] pointer-events-none opacity-10"
-          style={{ background: project.color || "#9D10FF" }}
+          style={{ background: project.color || "#A855F7" }}
         />
 
         <div className="relative max-w-[1000px] mx-auto px-6 md:px-12">
@@ -85,7 +87,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
             <div className="flex items-center gap-4 mb-6 flex-wrap">
               <span
                 className="text-xs font-semibold uppercase tracking-wider"
-                style={{ color: project.color || "#9D10FF" }}
+                style={{ color: project.color || "#A855F7" }}
               >
                 {project.project_type === "case-study"
                   ? t("Case Study", "دراسة حالة")
@@ -137,19 +139,28 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-            className={`relative w-full aspect-video rounded-lg overflow-hidden mb-24 border border-white/[0.06] ${project.slug === "rmts" ? "bg-white/90" : ""}`}
+            className="relative w-full aspect-video rounded-lg overflow-hidden mb-24 border border-white/[0.06]"
+            style={
+              /\.png(\?.*)?$/i.test(project.thumbnail)
+                ? { background: LOGO_CARD_BG[project.slug] ?? "#ffffff" }
+                : undefined
+            }
           >
             <Image
               src={project.thumbnail}
               alt={t(project.title, project.title_ar || project.title)}
               fill
-              className="object-contain p-10"
+              className={
+                /\.png(\?.*)?$/i.test(project.thumbnail)
+                  ? "object-contain p-12"
+                  : "object-cover"
+              }
               priority
             />
             {/* Subtle color line at bottom */}
             <div
               className="absolute bottom-0 left-0 right-0 h-[2px]"
-              style={{ background: project.color || "#9D10FF" }}
+              style={{ background: project.color || "#A855F7" }}
             />
           </motion.div>
         )}
@@ -170,7 +181,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
             <div className="relative pl-8 rtl:pl-0 rtl:pr-8">
               <div
                 className="absolute top-0 left-0 rtl:left-auto rtl:right-0 w-[2px] h-full rounded-full"
-                style={{ background: project.color || "#9D10FF" }}
+                style={{ background: project.color || "#A855F7" }}
               />
               <p className="text-mawj-text-secondary leading-relaxed text-base md:text-lg max-w-[680px]">
                 {t(
@@ -197,7 +208,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                 >
                   <span
                     className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0"
-                    style={{ background: project.color || "#9D10FF" }}
+                    style={{ background: project.color || "#A855F7" }}
                   />
                   <span className="text-base text-mawj-text-secondary leading-relaxed">
                     {feature}
@@ -216,7 +227,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               <div
                 className="absolute left-[11px] rtl:left-auto rtl:right-[11px] top-0 bottom-0 w-px"
                 style={{
-                  background: `linear-gradient(to bottom, ${project.color || "#9D10FF"}30, transparent)`,
+                  background: `linear-gradient(to bottom, ${project.color || "#A855F7"}30, transparent)`,
                 }}
               />
 
@@ -234,11 +245,11 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                     <div className="relative flex-shrink-0 mt-1.5">
                       <div
                         className="w-[22px] h-[22px] rounded-full border-2 flex items-center justify-center"
-                        style={{ borderColor: project.color || "#9D10FF" }}
+                        style={{ borderColor: project.color || "#A855F7" }}
                       >
                         <div
                           className="w-2 h-2 rounded-full"
-                          style={{ background: project.color || "#9D10FF" }}
+                          style={{ background: project.color || "#A855F7" }}
                         />
                       </div>
                     </div>
@@ -247,7 +258,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                     <div className="flex-1">
                       <span
                         className="text-[11px] font-mono font-semibold uppercase tracking-wider mb-1.5 block"
-                        style={{ color: project.color || "#9D10FF" }}
+                        style={{ color: project.color || "#A855F7" }}
                       >
                         {t("Phase", "المرحلة")} {i + 1}
                       </span>
@@ -283,7 +294,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                 >
                   <div
                     className="absolute top-0 left-0 rtl:left-auto rtl:right-0 w-[2px] h-full rounded-full opacity-40"
-                    style={{ background: project.color || "#9D10FF" }}
+                    style={{ background: project.color || "#A855F7" }}
                   />
                   <p className="text-base text-mawj-text-secondary leading-relaxed">
                     {item}

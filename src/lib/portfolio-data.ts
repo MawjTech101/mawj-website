@@ -5,12 +5,12 @@ const PROJECTS: Project[] = [
   {
     id: "VfbrLjOFT6ZBVzmH1fec",
     slug: "snowlex",
-    title: "snowLEX — AI Legal Research Platform",
+    title: "snowLEX: AI Legal Research Platform",
     title_ar: "",
     short_description:
       "A legally reliable AI research platform combining large-scale vector search with a purpose-built legal dashboard for real-world legal workflows.",
     long_description:
-      "snowLEX was built to solve two deeply connected problems in modern legal technology: the unreliability of generic AI in legal reasoning, and the lack of usable, modern interfaces for AI-powered legal research.\n\nThe platform enables lawyers and researchers to interact with AI through a structured dashboard: managing chats, uploading legal documents, reviewing citations, and navigating sources with full transparency. Every UI decision was guided by legal usability principles — clarity, traceability, and trust.\n\nsnowLEX treats law as structured knowledge, not just text. The system enforces citation grounding at every step, ensuring that AI responses are not only fast, but legally defensible.",
+      "snowLEX was built to solve two deeply connected problems in modern legal technology: the unreliability of generic AI in legal reasoning, and the lack of usable, modern interfaces for AI-powered legal research.\n\nThe platform enables lawyers and researchers to interact with AI through a structured dashboard: managing chats, uploading legal documents, reviewing citations, and navigating sources with full transparency. Every UI decision was guided by legal usability principles: clarity, traceability, and trust.\n\nsnowLEX treats law as structured knowledge, not just text. The system enforces citation grounding at every step, ensuring that AI responses are not only fast, but legally defensible.",
     challenge:
       "The core challenge was engineering both intelligence and usability at scale.\n\nOn the backend, over 1.5 million EU legal documents were statistically overpowering Finnish national statutes, causing incorrect prioritization in search results. On the frontend, most AI legal tools fail to offer interfaces suitable for professional legal work.\n\nThe challenge was to design a system that retrieves the right law (not just the closest text), guarantees traceable citations, and provides a dashboard lawyers can actually work with daily.",
     features:
@@ -18,7 +18,7 @@ const PROJECTS: Project[] = [
     results: "",
     impact:
       "90% reduction in legal research time\n2M+ legal documents embedded and indexed\n100% citation-backed answers (zero hallucination tolerance)\nFull-featured legal research dashboard adopted for real workflows",
-    thumbnail: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/snowlex/snowlex-logo.png",
+    thumbnail: "/images/projects/snowlex-logo.png",
     images: [],
     color: "#14BFDB",
     tech_stack: [
@@ -73,7 +73,7 @@ const PROJECTS: Project[] = [
   {
     id: "5DIEHUp8ybBwzzPyjnTa",
     slug: "rmts",
-    title: "RMTS — Rheumatoid Arthritis Monitoring Technology System",
+    title: "RMTS: Rheumatoid Arthritis Monitoring Technology System",
     title_ar: "نظام مراقبة التهاب المفاصل الروماتويدي (RMTS)",
     short_description:
       "A fully integrated wearable glove system for continuous rheumatoid arthritis monitoring, combining custom hardware, a mobile application, a doctor dashboard, and AI-assisted reporting, with an embedded vibration-based relief mechanism for flare-ups.",
@@ -86,16 +86,12 @@ const PROJECTS: Project[] = [
     results: "",
     impact:
       "8th place winner at Teknofest\nRanked 8 out of 13,000+ projects\nValidated in a national health innovation competition",
-    thumbnail: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/rmt-logo.png",
+    thumbnail: "/images/projects/rmt-logo.png",
     images: [
-      "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/glove-display.jpg",
-      "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/glove-display-2.jpg",
-      "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/glove-closeup.jpg",
-      "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/glove-prototype.jpg",
-      "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/glove-workbench.jpg",
-      "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/rmts-diagram.jpg",
-      "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/hardware-box.jpg",
-      "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/booth-team.jpg",
+      "/images/projects/rmts/glove.jpeg",
+      "/images/projects/rmts/glove2.jpeg",
+      "/images/projects/rmts/glove_hand.jpeg",
+      "/images/projects/rmts/glove-cropped.jpeg",
     ],
     color: "#2a9de5",
     tech_stack: [
@@ -118,7 +114,7 @@ const PROJECTS: Project[] = [
       {
         title: "Hardware Exploration & Sensor Research",
         description:
-          "Extensive research to identify which sensors could realistically track rheumatoid arthritis indicators — motion sensors, flex sensors, PPG, pressure sensors, and vibration motors.",
+          "Extensive research to identify which sensors could realistically track rheumatoid arthritis indicators: motion sensors, flex sensors, PPG, pressure sensors, and vibration motors.",
       },
       {
         title: "Wearable Glove Engineering",
@@ -165,8 +161,8 @@ const PROJECTS: Project[] = [
     results: "",
     impact:
       "1000+ plant species identifiable\n50+ disease types detectable\nCross-platform (iOS & Android)\n<3s average identification time\n2 theme modes (Dark/Light)",
-    thumbnail: "",
-    images: [],
+    thumbnail: "/images/projects/plant-ai.jpeg",
+    images: ["/images/projects/plant-ai.jpeg"],
     color: "#1fbd00",
     tech_stack: [
       "Flutter",
@@ -184,6 +180,59 @@ const PROJECTS: Project[] = [
     journey: [],
     order: 4,
     created_at: "2026-01-27T21:54:57.350Z",
+  },
+  {
+    id: "native-nutrition-2026",
+    slug: "native",
+    title: "Native",
+    title_ar: "Native",
+    short_description:
+      "A nutrition app built around the food that's actually sold where you live: local ingredients, honest portions, and diet plans in your own cuisine. Launching first in Türkiye.",
+    long_description:
+      "Most nutrition apps are built around Western food databases, so everyday meals from other regions end up mislabeled or missing entirely. Native flips that: it is built around the food that is actually sold and cooked where you live.\n\nUsers tell Native where they are, and the app builds diet plans from local ingredients and dishes they can actually buy and cook. Portions reflect how food is really served locally, and meals can be logged in plain words instead of hunting through irrelevant database entries.\n\nNative is launching first in Türkiye, with an early access program open ahead of release.",
+    challenge:
+      "Nutrition tracking fails when the food database doesn't match the user's reality. The challenge is building a genuinely local food and portion model: regional ingredients, realistic serving sizes, and cuisine-aware meal plans, while keeping day-to-day logging effortless.",
+    features:
+      "Meal swaps that live where you live\nHonest local portions\nLog meals in plain words\nLocation-aware food database\nDiet plans built from your own cuisine\nEarly access program",
+    results: "",
+    impact: "Launching first in Türkiye\nEarly access program open",
+    thumbnail: "/images/projects/native-logo-v3.png",
+    images: [],
+    color: "#10B981",
+    tech_stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    categories: ["Web", "UI/UX"],
+    project_type: "product",
+    project_link: "",
+    journey: [],
+    order: 5,
+    created_at: "2026-07-07T00:00:00.000Z",
+  },
+  {
+    id: "robofx-erp-2026",
+    slug: "robofx",
+    title: "RoboFX ERP",
+    title_ar: "نظام RoboFX",
+    short_description:
+      "A custom ERP built on ERPNext and the Frappe framework for RoboFX, a hybrid production and engineering studio: branded workspace, approval workflows, and custom modules layered on top without ever touching ERPNext core, so it stays upgradeable.",
+    long_description:
+      "RoboFX needed an ERP that matched how a hybrid production and engineering studio actually runs, not a generic install. We built a Frappe app that layers RoboFX branding and business logic on top of ERPNext.\n\nThe guiding rule was simple: never edit ERPNext core. Everything, the branded workspace, custom modules, approval flows, and extra fields, is delivered through hooks, Custom Fields, Workflows, and custom DocTypes. Because nothing in the core is forked, ERPNext stays fully upgradeable while RoboFX gets a system shaped around its own processes.\n\nCustom fields are exported as version-controlled fixtures, so the whole configuration is reproducible and deployable rather than clicked together by hand.",
+    challenge:
+      "General-purpose ERPs rarely fit a specific business without either painful compromises or forking the core, which then blocks future upgrades. The challenge was to reshape ERPNext around RoboFX's real workflows, approvals, and modules while keeping the underlying platform untouched and upgradeable.",
+    features:
+      "Built on ERPNext and the Frappe framework\nZero edits to ERPNext core, fully upgrade-safe\nBranded Desk workspace (logo, favicon, splash, custom CSS/JS)\nCustom DocTypes for studio-specific records\nApproval workflows replacing manual multi-step tables\nCustom Fields exported as version-controlled fixtures\nHook-based customization, reproducible deployments",
+    results: "",
+    impact:
+      "ERPNext core kept 100% upgrade-safe\nStudio operations, approvals, and records in one system\nConfiguration version-controlled and reproducible",
+    thumbnail: "/images/projects/robofx-logo.png",
+    images: [],
+    color: "#E8622A",
+    tech_stack: ["ERPNext", "Frappe", "Python", "JavaScript"],
+    categories: ["Web", "ERP"],
+    project_type: "case-study",
+    project_link: "",
+    journey: [],
+    order: 6,
+    created_at: "2026-07-15T00:00:00.000Z",
   },
 ];
 

@@ -8,12 +8,12 @@ import { getFounders, getJourneyMilestones } from "@/services/about.service";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Meet the founders of Mawj — Mohammad Soqar and Sham Alahmad. Our journey through healthcare tech, legal tech, AI, and beyond.",
+    "Meet the founders of Mawj: Mohammad Soqar and Sham Alahmad. Our journey through healthcare tech, legal tech, AI, and beyond.",
   twitter: {
     card: "summary_large_image",
     title: "About | Mawj",
     description:
-      "Meet the founders of Mawj — Mohammad Soqar and Sham Alahmad. Our journey through healthcare tech, legal tech, AI, and beyond.",
+      "Meet the founders of Mawj: Mohammad Soqar and Sham Alahmad. Our journey through healthcare tech, legal tech, AI, and beyond.",
   },
 };
 
@@ -44,7 +44,7 @@ const FALLBACK_FOUNDERS: FounderData[] = [
       "Automation",
       "UI/UX",
     ],
-    photo: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/team/mohammad-ahmad.jpg",
+    photo: "/images/team/mohammad-ahmad.jpg",
   },
   {
     name: "Sham Alahmad",
@@ -54,7 +54,7 @@ const FALLBACK_FOUNDERS: FounderData[] = [
     bio: "Computer engineer and AI engineer. Sham ensures AI is a foundational capability at Mawj, not just a feature.",
     bioAr: "مهندسة حاسوب ومهندسة ذكاء اصطناعي. شام تضمن أن الذكاء الاصطناعي قدرة أساسية في موج، وليس مجرد ميزة.",
     expertise: ["AI/ML", "Computer Engineering", "Data Science", "NLP"],
-    photo: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/team/sham-alahmad.jpeg",
+    photo: "/images/team/sham-alahmad.jpeg",
   },
 ];
 
@@ -70,27 +70,27 @@ const FALLBACK_MILESTONES: {
 }[] = [
   {
     year: "2024",
-    title: "snowLEX — AI Legal Research",
-    titleAr: "سنوليكس — البحث القانوني بالذكاء الاصطناعي",
+    title: "snowLEX: AI Legal Research",
+    titleAr: "سنوليكس: البحث القانوني بالذكاء الاصطناعي",
     description:
       "Built an AI-powered legal research platform indexing 2M+ Finnish and EU legal documents with zero-hallucination citation enforcement.",
     descriptionAr:
       "بناء منصة بحث قانوني بالذكاء الاصطناعي تفهرس أكثر من 2 مليون وثيقة قانونية فنلندية وأوروبية.",
     sector: "Legal Tech",
     sectorAr: "التقنية القانونية",
-    image: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/snowlex/snowlex-logo.png",
+    image: "/images/projects/snowlex-logo.png",
   },
   {
     year: "2025",
-    title: "RMTS in Teknofest — Health Technologies",
-    titleAr: "تكنوفست — تقنيات الصحة",
+    title: "RMTS in Teknofest: Health Technologies",
+    titleAr: "تكنوفست: تقنيات الصحة",
     description:
       "RMTS ranked 8th out of 13,000+ projects at Teknofest in the Health Technologies category, validating the system in a national innovation competition.",
     descriptionAr:
       "حصل نظام RMTS على المركز الثامن من بين أكثر من 13,000 مشروع في تكنوفست في فئة تقنيات الصحة.",
     sector: "Healthcare",
     sectorAr: "الرعاية الصحية",
-    image: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/journey/teknofest.png",
+    image: "/images/journey/teknofest.png",
   },
   {
     year: "2026",
@@ -102,7 +102,7 @@ const FALLBACK_MILESTONES: {
       "أسس محمد وشام شركة موج لبناء برمجيات ذكية عبر الصناعات المختلفة.",
     sector: "Company",
     sectorAr: "شركة",
-    image: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/logo/mawj.png",
+    image: "/images/logo/mawj.png",
   },
 ];
 
@@ -195,7 +195,7 @@ export default async function AboutPage() {
               Where We&apos;ve Been
             </h2>
             <p className="text-mawj-text-secondary text-lg leading-relaxed max-w-[500px]">
-              The sectors and industries we&apos;ve worked across — the experience
+              The sectors and industries we&apos;ve worked across, and the experience
               that led to Mawj.
             </p>
           </div>

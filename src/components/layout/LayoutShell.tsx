@@ -3,6 +3,8 @@
 import { usePathname } from "next/navigation";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
+import { Splash } from "./Splash";
+import { AdamChat } from "@/components/adam/AdamChat";
 
 export function LayoutShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -14,9 +16,11 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <Splash />
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
+      <AdamChat />
     </>
   );
 }

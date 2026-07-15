@@ -19,7 +19,7 @@ const FALLBACK_SERVICES = [
   {
     title: "Consulting & Freelancing",
     description:
-      "We embed senior engineers into your team to solve hard problems fast. Architecture reviews, AI strategy, code audits, and hands-on pairing -- whatever you need to move forward with confidence.",
+      "We embed senior engineers into your team to solve hard problems fast: architecture reviews, AI strategy, code audits, and hands-on pairing. Every engineer on a Mawj engagement has 5+ years of production experience, so you get answers, not learning curves.",
     capabilities: [
       "Technical Architecture",
       "Code Review",
@@ -31,7 +31,7 @@ const FALLBACK_SERVICES = [
   {
     title: "Custom Projects",
     description:
-      "End-to-end development for businesses that need bespoke digital systems. We handle everything from product design to cloud deployment -- web apps, mobile apps, AI/ML pipelines, and complex integrations.",
+      "End-to-end development for businesses that need bespoke digital systems. We take your idea from concept to launch: web platforms, mobile apps, AI and ML pipelines, APIs, and the cloud infrastructure underneath.",
     capabilities: [
       "Web Applications",
       "Mobile Apps",
@@ -43,7 +43,7 @@ const FALLBACK_SERVICES = [
   {
     title: "Products & SaaS",
     description:
-      "We design, build, and launch market-ready software products. From zero-to-one MVPs to scaling existing platforms -- our team covers product design, full-stack engineering, AI integration, and continuous deployment.",
+      "We design, build, and launch market-ready software products, including our own. From zero-to-one MVPs to scaling platforms, we cover product design, full-stack engineering, and AI integration.",
     capabilities: [
       "Product Design",
       "Full-Stack Development",

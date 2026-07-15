@@ -7,12 +7,12 @@ import type { Project } from "@/lib/types";
 export const metadata: Metadata = {
   title: "Portfolio",
   description:
-    "Case studies and products built by Mawj — AI platforms, mobile apps, web systems, and more.",
+    "Case studies and products built by Mawj: AI platforms, mobile apps, web systems, and more.",
   twitter: {
     card: "summary_large_image",
     title: "Portfolio | Mawj",
     description:
-      "Case studies and products built by Mawj — AI platforms, mobile apps, web systems, and more.",
+      "Case studies and products built by Mawj: AI platforms, mobile apps, web systems, and more.",
   },
 };
 
@@ -21,7 +21,7 @@ const FALLBACK_PROJECTS: Project[] = [
   {
     id: "VfbrLjOFT6ZBVzmH1fec",
     slug: "snowlex",
-    title: "snowLEX — AI Legal Research Platform",
+    title: "snowLEX: AI Legal Research Platform",
     title_ar: "",
     short_description:
       "A legally reliable AI research platform combining large-scale vector search with a purpose-built legal dashboard for real-world legal workflows.",
@@ -40,7 +40,7 @@ const FALLBACK_PROJECTS: Project[] = [
     impact:
       "90% reduction in legal research time\n2M+ legal documents embedded and indexed\n100% citation-backed answers\nFull-featured legal research dashboard adopted for real workflows",
     impact_ar: "",
-    thumbnail: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/snowlex/snowlex-logo.png",
+    thumbnail: "/images/projects/snowlex-logo.png",
     home_image: "",
     images: [],
     logo: "",
@@ -96,7 +96,7 @@ const FALLBACK_PROJECTS: Project[] = [
   {
     id: "5DIEHUp8ybBwzzPyjnTa",
     slug: "rmts",
-    title: "RMTS — Rheumatoid Arthritis Monitoring Technology System",
+    title: "RMTS: Rheumatoid Arthritis Monitoring Technology System",
     title_ar: "نظام مراقبة التهاب المفاصل الروماتويدي (RMTS)",
     short_description:
       "A fully integrated wearable glove system for continuous rheumatoid arthritis monitoring, combining custom hardware, a mobile application, a doctor dashboard, and AI-assisted reporting.",
@@ -116,7 +116,7 @@ const FALLBACK_PROJECTS: Project[] = [
     impact:
       "8th place winner at Teknofest\nRanked 8 out of 13,000+ projects\nValidated in a national health innovation competition",
     impact_ar: "",
-    thumbnail: "https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/portfolio/rmts/rmt-logo.png",
+    thumbnail: "/images/projects/rmt-logo.png",
     home_image: "",
     images: [],
     logo: "",
@@ -195,7 +195,7 @@ const FALLBACK_PROJECTS: Project[] = [
     impact:
       "1000+ plant species identifiable\n50+ disease types detectable\nCross-platform (iOS & Android)\n<3s average identification time",
     impact_ar: "",
-    thumbnail: "",
+    thumbnail: "/images/projects/plant-ai.jpeg",
     home_image: "",
     images: [],
     logo: "",
@@ -216,6 +216,77 @@ const FALLBACK_PROJECTS: Project[] = [
     journey: [],
     order: 4,
     created_at: "2026-01-27T21:54:57.350Z",
+  },
+  {
+    id: "native-nutrition-2026",
+    slug: "native",
+    title: "Native",
+    title_ar: "Native",
+    short_description:
+      "A nutrition app built around the food that's actually sold where you live: local ingredients, honest portions, and diet plans in your own cuisine. Launching first in Türkiye.",
+    short_description_ar:
+      "تطبيق تغذية مبني حول الطعام المتوفر فعلاً حيث تعيش: مكونات محلية، حصص واقعية، وخطط غذائية من مطبخك أنت. ينطلق أولاً في تركيا.",
+    long_description:
+      "Most nutrition apps are built around Western food databases, so everyday meals from other regions end up mislabeled or missing entirely. Native flips that: it is built around the food that is actually sold and cooked where you live.\n\nUsers tell Native where they are, and the app builds diet plans from local ingredients and dishes they can actually buy and cook. Portions reflect how food is really served locally, and meals can be logged in plain words instead of hunting through irrelevant database entries.\n\nNative is launching first in Türkiye, with an early access program open ahead of release.",
+    long_description_ar: "",
+    challenge:
+      "Nutrition tracking fails when the food database doesn't match the user's reality. The challenge is building a genuinely local food and portion model: regional ingredients, realistic serving sizes, and cuisine-aware meal plans, while keeping day-to-day logging effortless.",
+    challenge_ar: "",
+    features:
+      "Meal swaps that live where you live\nHonest local portions\nLog meals in plain words\nLocation-aware food database\nDiet plans built from your own cuisine\nEarly access program",
+    features_ar: "",
+    results: "",
+    results_ar: "",
+    impact: "Launching first in Türkiye\nEarly access program open",
+    impact_ar: "",
+    thumbnail: "/images/projects/native-logo-v3.png",
+    home_image: "",
+    images: [],
+    logo: "",
+    color: "#10B981",
+    tech_stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    categories: ["Web", "UI/UX"],
+    project_type: "product",
+    project_link: "",
+    journey: [],
+    order: 5,
+    created_at: "2026-07-07T00:00:00.000Z",
+  },
+  {
+    id: "robofx-erp-2026",
+    slug: "robofx",
+    title: "RoboFX ERP",
+    title_ar: "نظام RoboFX",
+    short_description:
+      "A custom ERP built on ERPNext and the Frappe framework for RoboFX, a hybrid production and engineering studio: branded workspace, approval workflows, and custom modules layered on top without ever touching ERPNext core, so it stays upgradeable.",
+    short_description_ar:
+      "نظام تخطيط موارد مؤسسي مخصص مبني على ERPNext وإطار Frappe لاستوديو RoboFX للإنتاج والهندسة: مساحة عمل بهوية خاصة، سير عمل للموافقات، ووحدات مخصصة، دون المساس بنواة ERPNext لتبقى قابلة للتحديث.",
+    long_description:
+      "RoboFX needed an ERP that matched how a hybrid production and engineering studio actually runs, not a generic install. We built a Frappe app that layers RoboFX branding and business logic on top of ERPNext.\n\nThe guiding rule was simple: never edit ERPNext core. Everything, the branded workspace, custom modules, approval flows, and extra fields, is delivered through hooks, Custom Fields, Workflows, and custom DocTypes. Because nothing in the core is forked, ERPNext stays fully upgradeable while RoboFX gets a system shaped around its own processes.\n\nCustom fields are exported as version-controlled fixtures, so the whole configuration is reproducible and deployable rather than clicked together by hand.",
+    long_description_ar: "",
+    challenge:
+      "General-purpose ERPs rarely fit a specific business without either painful compromises or forking the core, which then blocks future upgrades. The challenge was to reshape ERPNext around RoboFX's real workflows, approvals, and modules while keeping the underlying platform untouched and upgradeable.",
+    challenge_ar: "",
+    features:
+      "Built on ERPNext and the Frappe framework\nZero edits to ERPNext core, fully upgrade-safe\nBranded Desk workspace (logo, favicon, splash, custom CSS/JS)\nCustom DocTypes for studio-specific records\nApproval workflows replacing manual multi-step tables\nCustom Fields exported as version-controlled fixtures\nHook-based customization, reproducible deployments",
+    features_ar: "",
+    results: "",
+    results_ar: "",
+    impact:
+      "ERPNext core kept 100% upgrade-safe\nStudio operations, approvals, and records in one system\nConfiguration version-controlled and reproducible",
+    impact_ar: "",
+    thumbnail: "/images/projects/robofx-logo.png",
+    home_image: "",
+    images: [],
+    logo: "",
+    color: "#E8622A",
+    tech_stack: ["ERPNext", "Frappe", "Python", "JavaScript"],
+    categories: ["Web", "ERP"],
+    project_type: "case-study",
+    project_link: "",
+    journey: [],
+    order: 6,
+    created_at: "2026-07-15T00:00:00.000Z",
   },
 ];
 

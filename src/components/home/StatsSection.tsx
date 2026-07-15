@@ -8,8 +8,8 @@ const STATS = [
   {
     label: "Avg. delivery time",
     labelAr: "متوسط وقت التسليم",
-    value: "6\u201310",
-    valueAr: "6\u201310",
+    value: "6-10",
+    valueAr: "6-10",
     sub: "weeks",
     subAr: "أسابيع",
   },
@@ -53,7 +53,7 @@ export function StatsSection() {
         </motion.div>
 
         {/* Stats row - big bold numbers, separated by thin vertical lines */}
-        <div className="flex flex-col md:flex-row items-center justify-center mb-24">
+        <div className="flex flex-col md:flex-row items-center md:items-start justify-center mb-24">
           {STATS.map((stat, i) => (
             <motion.div
               key={stat.label}
@@ -65,17 +65,15 @@ export function StatsSection() {
             >
               {/* Stat content - open, no card */}
               <div className="text-center px-10 md:px-16 py-8 md:py-0">
-                <p className="text-xs text-white/40 font-mono uppercase tracking-[0.15em] mb-5">
+                <p className="text-xs text-white/40 font-mono uppercase tracking-[0.15em] mb-5 md:min-h-[2.4em] flex items-end justify-center">
                   {t(stat.label, stat.labelAr)}
                 </p>
                 <p className="font-display font-bold text-5xl md:text-6xl lg:text-7xl text-mawj-purple leading-none">
                   {t(stat.value, stat.valueAr)}
                 </p>
-                {stat.sub && (
-                  <p className="text-sm text-white/40 mt-4 font-medium">
-                    {t(stat.sub, stat.subAr)}
-                  </p>
-                )}
+                <p className="text-sm text-white/40 mt-4 font-medium">
+                  {stat.sub ? t(stat.sub, stat.subAr) : " "}
+                </p>
               </div>
 
               {/* Thin vertical divider between stats (not after last) */}

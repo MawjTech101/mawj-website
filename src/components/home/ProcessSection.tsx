@@ -1,9 +1,126 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { useLocale } from "@/lib/locale-context";
+import { getProjects } from "@/services/portfolio.service";
+
+// Rotating photo album: moments from events and competitions, mixed with
+// project photos pulled from the projects database at runtime.
+interface AlbumSlide {
+  src: string;
+  caption: string;
+  captionAr: string;
+}
+
+// Projects that should not appear in the album
+const ALBUM_EXCLUDE: string[] = ["plant-ai"];
+
+const FOUNDER_SLIDES: AlbumSlide[] = [
+  { src: "/images/journey/founders-event.jpg", caption: "On the ground at tech events", captionAr: "في قلب الفعاليات التقنية" },
+  { src: "/images/journey/technofest-booth.jpg", caption: "Top 8 at Teknofest", captionAr: "ضمن أفضل 8 في تكنوفست" },
+];
+
+// Alternate founder moments with project shots
+function interleave(a: AlbumSlide[], b: AlbumSlide[]): AlbumSlide[] {
+  const out: AlbumSlide[] = [];
+  const max = Math.max(a.length, b.length);
+  for (let i = 0; i < max; i++) {
+    if (a[i]) out.push(a[i]);
+    if (b[i]) out.push(b[i]);
+  }
+  return out;
+}
+
+function PhotoAlbum() {
+  const { t } = useLocale();
+  const [slides, setSlides] = useState<AlbumSlide[]>(FOUNDER_SLIDES);
+  const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    // Only actual photos/screenshots work in the album; PNG logos are skipped
+    getProjects()
+      .then((projects) => {
+        const projectSlides = projects.flatMap((p) => {
+          if (ALBUM_EXCLUDE.includes(p.slug)) return [];
+          const candidates = [p.thumbnail, ...(p.images ?? [])].filter(Boolean);
+          const photo = candidates.find((src) => /\.(jpe?g|webp)(\?.*)?$/i.test(src));
+          if (!photo) return [];
+          const short = p.title.split(":")[0];
+          const shortAr = (p.title_ar || short).split(":")[0];
+          return [{ src: photo, caption: short, captionAr: shortAr }];
+        });
+        if (projectSlides.length > 0) {
+          setSlides(interleave(FOUNDER_SLIDES, projectSlides));
+        }
+      })
+      .catch(() => {
+        // DB unavailable: keep the founder slides
+      });
+  }, []);
+
+  useEffect(() => {
+    const id = setInterval(() => setIdx((i) => (i + 1) % slides.length), 4500);
+    return () => clearInterval(id);
+  }, [slides.length]);
+
+  const slide = slides[idx % slides.length];
+
+  return (
+    <div className="relative w-full aspect-[4/5] max-w-[500px] mx-auto lg:mx-0 overflow-hidden rounded-sm">
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={idx}
+          initial={{ opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="absolute inset-0"
+        >
+          <Image
+            src={slide.src}
+            alt={t(slide.caption, slide.captionAr)}
+            fill
+            sizes="(max-width: 768px) 100vw, 500px"
+            className="object-cover"
+          />
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Caption */}
+      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent px-5 pt-14 pb-4 pointer-events-none">
+        <AnimatePresence mode="wait">
+          <motion.p
+            key={idx}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+            className="text-white/85 text-sm font-medium"
+          >
+            {t(slide.caption, slide.captionAr)}
+          </motion.p>
+        </AnimatePresence>
+        {/* Dots */}
+        <div className="flex gap-1.5 mt-3">
+          {slides.map((_, i) => (
+            <span
+              key={i}
+              className={`h-1 rounded-full transition-all duration-500 ${
+                i === idx % slides.length ? "w-5 bg-mawj-purple" : "w-1.5 bg-white/30"
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Subtle left accent line */}
+      <div className="absolute top-0 bottom-0 left-0 w-px bg-gradient-to-b from-mawj-purple/40 via-mawj-purple/10 to-transparent" />
+    </div>
+  );
+}
 
 const STEPS = [
   {
@@ -42,9 +159,9 @@ export function ProcessSection() {
   const { t } = useLocale();
 
   return (
-    <section className="py-32 md:py-40 px-6 md:px-12 lg:px-20">
+    <section className="py-20 md:py-40 px-6 md:px-12 lg:px-20">
       <div className="max-w-[1400px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 lg:gap-32 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-32 items-start">
           {/* Left -- Photo area, full-bleed feel */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
@@ -53,17 +170,7 @@ export function ProcessSection() {
             transition={{ duration: 0.7 }}
             className="relative"
           >
-            <div className="relative w-full aspect-[4/5] max-w-[500px] overflow-hidden rounded-sm">
-              <Image
-                src="https://izoqmhazkczvyuokzafg.supabase.co/storage/v1/object/public/mawj_storage/images/journey/founders-booth.jpeg"
-                alt={t("Founder", "المؤسس")}
-                fill
-                sizes="(max-width: 768px) 100vw, 500px"
-                className="object-cover"
-              />
-              {/* Subtle left accent line */}
-              <div className="absolute top-0 bottom-0 left-0 w-px bg-gradient-to-b from-mawj-purple/40 via-mawj-purple/10 to-transparent" />
-            </div>
+            <PhotoAlbum />
           </motion.div>
 
           {/* Right -- Steps */}
@@ -73,7 +180,7 @@ export function ProcessSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="mb-20"
+              className="mb-10 md:mb-20"
             >
               <p className="text-sm font-mono text-mawj-purple uppercase tracking-[0.2em] mb-6">
                 {t("How It Works", "كيف نعمل")}
@@ -91,7 +198,7 @@ export function ProcessSection() {
               {/* Vertical connecting line */}
               <div className="absolute top-2 bottom-2 left-5 w-px bg-gradient-to-b from-mawj-purple/40 via-mawj-purple/15 to-transparent" />
 
-              <div className="space-y-16">
+              <div className="space-y-12 md:space-y-16">
                 {STEPS.map((step, i) => (
                   <motion.div
                     key={step.wave}
@@ -99,7 +206,7 @@ export function ProcessSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.15, duration: 0.5 }}
-                    className="relative flex gap-8"
+                    className="relative flex gap-5 md:gap-8"
                   >
                     {/* Number on the line */}
                     <div className="relative z-10 flex-shrink-0">
@@ -118,7 +225,7 @@ export function ProcessSection() {
                       <h3 className="font-display font-bold text-2xl md:text-3xl text-white mt-2 mb-4">
                         {t(step.title, step.titleAr)}
                       </h3>
-                      <p className="text-white/50 leading-relaxed text-[16px] max-w-[480px]">
+                      <p className="text-white/50 leading-relaxed text-[15px] md:text-[16px] max-w-[480px]">
                         {t(step.description, step.descriptionAr)}
                       </p>
                     </div>
@@ -132,7 +239,7 @@ export function ProcessSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.5, duration: 0.5 }}
-              className="mt-20 ml-[72px]"
+              className="mt-14 md:mt-20 ms-[60px] md:ms-[72px]"
             >
               <Button href="/contact">
                 {t("Schedule a Call", "احجز مكالمة")}

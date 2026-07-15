@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { WavyHeroBackground } from "@/components/ui/WavyHeroBackground";
 import { Button } from "@/components/ui/Button";
+import { OPEN_ADAM_EVENT } from "@/components/adam/AdamChat";
 import { useLocale } from "@/lib/locale-context";
 
 const ROTATING_WORDS = [
@@ -99,10 +100,19 @@ export function Hero() {
               )}
             </p>
 
-            {/* Single CTA */}
-            <Button href="/contact" className="px-10 py-4 text-base">
-              {t("Schedule a Call", "احجز مكالمة")}
-            </Button>
+            {/* CTAs */}
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Button href="/contact" className="px-10 py-4 text-base">
+                {t("Schedule a Call", "احجز مكالمة")}
+              </Button>
+              <Button
+                variant="ghost"
+                onClick={() => window.dispatchEvent(new Event(OPEN_ADAM_EVENT))}
+                className="px-10 py-4 text-base"
+              >
+                {t("Meet Adam", "قابل آدم")}
+              </Button>
+            </div>
           </motion.div>
         </div>
       </div>

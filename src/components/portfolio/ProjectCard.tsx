@@ -5,6 +5,11 @@ import Link from "next/link";
 import { useLocale } from "@/lib/locale-context";
 import type { Project } from "@/lib/types";
 
+// Background color for logo-type (PNG) thumbnails; white unless overridden per project
+export const LOGO_CARD_BG: Record<string, string> = {
+  otolat: "#F7F2E9",
+};
+
 interface ProjectCardProps {
   project: Project;
 }
@@ -16,14 +21,25 @@ export function ProjectCard({ project }: ProjectCardProps) {
     <Link href={`/portfolio/${project.slug}`} className="block group h-full">
       <div className="relative h-full overflow-hidden transition-all duration-300">
         {/* Image -- minimal container with very thin border */}
-        <div className={`relative w-full aspect-[16/10] overflow-hidden rounded-lg border border-white/[0.06] mb-5 ${project.slug === "rmts" ? "bg-white/90" : ""}`}>
+        <div
+          className="relative w-full aspect-[16/10] overflow-hidden rounded-lg border border-white/[0.06] mb-5"
+          style={
+            project.thumbnail && /\.png(\?.*)?$/i.test(project.thumbnail)
+              ? { background: LOGO_CARD_BG[project.slug] ?? "#ffffff" }
+              : undefined
+          }
+        >
           {project.thumbnail ? (
             <Image
               src={project.thumbnail}
               alt={t(project.title, project.title_ar || project.title)}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-contain transition-transform duration-500 group-hover:scale-105 p-6"
+              className={`transition-transform duration-500 group-hover:scale-105 ${
+                /\.png(\?.*)?$/i.test(project.thumbnail)
+                  ? "object-contain p-8"
+                  : "object-cover"
+              }`}
             />
           ) : (
             <div className="absolute inset-0 bg-mawj-dark-surface/50 flex items-center justify-center">
@@ -38,8 +54,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <span
               className="inline-flex items-center px-2.5 py-1 text-[11px] font-semibold tracking-wide rounded-md backdrop-blur-md"
               style={{
-                background: `${project.color || "#9D10FF"}15`,
-                color: project.color || "#9D10FF",
+                background: `${project.color || "#A855F7"}15`,
+                color: project.color || "#A855F7",
               }}
             >
               {project.project_type === "case-study"
@@ -51,7 +67,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {/* Color accent line at bottom of image */}
           <div
             className="absolute bottom-0 left-0 right-0 h-[2px] opacity-60"
-            style={{ background: project.color || "#9D10FF" }}
+            style={{ background: project.color || "#A855F7" }}
           />
         </div>
 

@@ -74,7 +74,7 @@ export function FeaturedWork() {
               transition={{ delay: i * 0.1, duration: 0.5 }}
             >
               <Link href={`/portfolio/${project.slug}`} className="block group">
-                <div className="relative bg-mawj-dark-surface rounded-xl border border-mawj-dark-border overflow-hidden transition-all duration-300 hover:border-mawj-purple/50 hover:shadow-[0_0_40px_rgba(157,16,255,0.12)] hover:-translate-y-1">
+                <div className="relative bg-mawj-dark-surface rounded-xl border border-mawj-dark-border overflow-hidden transition-all duration-300 hover:border-mawj-purple/50 hover:shadow-[0_0_40px_rgba(168,85,247,0.12)] hover:-translate-y-1">
                   {/* Image */}
                   <div className="relative w-full aspect-[16/10] bg-mawj-dark-border overflow-hidden">
                     <Image

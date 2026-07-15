@@ -28,7 +28,7 @@ const EMPTY: Partial<Project> = {
   home_image: "",
   images: [],
   logo: "",
-  color: "#9D10FF",
+  color: "#A855F7",
   tech_stack: [],
   categories: [],
   project_type: "case-study",
@@ -323,7 +323,7 @@ export default function AdminProjectsPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <AdminFormField label="Color" name="color" value={form.color ?? "#9D10FF"} onChange={(v) => setField("color", v)} />
+          <AdminFormField label="Color" name="color" value={form.color ?? "#A855F7"} onChange={(v) => setField("color", v)} />
           <AdminFormField label="Order" name="order" type="number" value={form.order ?? 0} onChange={(v) => setField("order", parseInt(v) || 0)} />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

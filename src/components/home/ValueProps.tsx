@@ -3,6 +3,27 @@
 import { motion } from "framer-motion";
 import { useLocale } from "@/lib/locale-context";
 
+const WHITE = "#ffffff";
+const PURPLE = "#A855F7";
+
+// The line lands white, then shifts to purple once it scrolls into view.
+// `animate=false` (e.g. Arabic) just renders it purple.
+function WhiteToPurple({ text, animate }: { text: string; animate: boolean }) {
+  if (!animate) {
+    return <span className="text-mawj-purple">{text}</span>;
+  }
+  return (
+    <motion.span
+      initial={{ color: WHITE }}
+      whileInView={{ color: PURPLE }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.9, delay: 0.45, ease: "easeInOut" }}
+    >
+      {text}
+    </motion.span>
+  );
+}
+
 const PROPS = [
   {
     title: "Scope & Design",
@@ -40,7 +61,7 @@ const PROPS = [
 ];
 
 export function ValueProps() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
 
   return (
     <section className="py-32 md:py-40 px-6 md:px-12 lg:px-20">
@@ -56,7 +77,10 @@ export function ValueProps() {
           <h2 className="font-display font-bold text-[clamp(32px,5vw,64px)] leading-[1.1] text-mawj-purple">
             {t("No questions asked.", "بدون أسئلة.")}
             <br />
-            {t("Creating with us is remarkable.", "الإبداع معنا استثنائي.")}
+            <WhiteToPurple
+              text={t("Creating with us is remarkable.", "الإبداع معنا استثنائي.")}
+              animate={locale !== "ar"}
+            />
           </h2>
         </motion.div>
 

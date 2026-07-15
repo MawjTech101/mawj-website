@@ -26,8 +26,8 @@ export function CtaBlock() {
         </h2>
         <p className="text-mawj-text-secondary text-lg mb-10 leading-relaxed">
           {t(
-            "Whether you need a technical co-pilot, a full product build, or an AI system — let's talk.",
-            "سواء كنت تحتاج شريكًا تقنيًا، بناء منتج كامل، أو نظام ذكاء اصطناعي — لنتحدث."
+            "Whether you need a technical co-pilot, a full product build, or an AI system, let's talk.",
+            "سواء كنت تحتاج شريكًا تقنيًا، بناء منتج كامل، أو نظام ذكاء اصطناعي، لنتحدث."
           )}
         </p>
         <Button href="/contact">{t("Schedule a Call", "احجز مكالمة")}</Button>

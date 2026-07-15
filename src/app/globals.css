@@ -2,10 +2,10 @@
 
 @theme inline {
   /* Colors */
-  --color-mawj-purple: #9D10FF;
-  --color-mawj-purple-hover: #8A0DE0;
-  --color-mawj-purple-light: rgba(157, 16, 255, 0.1);
-  --color-mawj-purple-glow: rgba(157, 16, 255, 0.3);
+  --color-mawj-purple: #A855F7;
+  --color-mawj-purple-hover: #9333EA;
+  --color-mawj-purple-light: rgba(168, 85, 247, 0.1);
+  --color-mawj-purple-glow: rgba(168, 85, 247, 0.3);
   --color-mawj-black: #000000;
   --color-mawj-dark: #1A1A1A;
   --color-mawj-dark-surface: #222222;
@@ -33,7 +33,7 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
-  --shadow-purple: 0 4px 20px rgba(157, 16, 255, 0.25);
+  --shadow-purple: 0 4px 20px rgba(168, 85, 247, 0.25);
 
   /* Animations */
   --animate-fade-in-up: fade-in-up 0.6s ease-out forwards;
@@ -48,8 +48,8 @@
 }
 
 @keyframes pulse-purple {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(157, 16, 255, 0.4); }
-  50% { box-shadow: 0 0 0 8px rgba(157, 16, 255, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(168, 85, 247, 0); }
 }
 
 @keyframes wave {
@@ -69,7 +69,7 @@
   }
 
   ::selection {
-    background-color: rgba(157, 16, 255, 0.3);
+    background-color: rgba(168, 85, 247, 0.3);
     color: var(--color-mawj-white);
   }
 
@@ -268,7 +268,7 @@
   color: var(--color-mawj-purple);
   text-decoration: underline;
   text-underline-offset: 2px;
-  text-decoration-color: rgba(157, 16, 255, 0.3);
+  text-decoration-color: rgba(168, 85, 247, 0.3);
 }
 
 .prose-mawj a:hover {

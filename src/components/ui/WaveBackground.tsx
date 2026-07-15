@@ -51,7 +51,7 @@ export function WaveBackground({ className = "", light = false }: WaveBackground
           <path
             key={i}
             d={line.d}
-            stroke="#9D10FF"
+            stroke="#A855F7"
             strokeWidth="1.2"
             opacity={line.opacity}
             fill="none"
