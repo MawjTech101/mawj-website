@@ -76,7 +76,7 @@ export default function PlantAiTermsPage() {
         {
           title: "Contact",
           body: [
-            "Questions? Contact us at support@mawjtech.com.",
+            "Questions? Contact us at mnsoqar2@gmail.com.",
             "Mawj — Istanbul, Turkey",
             "www.mawjtech.com",
           ],

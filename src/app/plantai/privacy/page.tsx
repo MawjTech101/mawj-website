@@ -83,7 +83,7 @@ export default function PlantAiPrivacyPage() {
         {
           title: "Contact Us",
           body: [
-            "If you have questions about this Privacy Policy, contact us at support@mawjtech.com.",
+            "If you have questions about this Privacy Policy, contact us at mnsoqar2@gmail.com.",
             "Mawj — Istanbul, Turkey",
             "www.mawjtech.com",
           ],

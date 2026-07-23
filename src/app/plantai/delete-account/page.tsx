@@ -31,7 +31,7 @@ export default function PlantAiDeleteAccountPage() {
         {
           title: "Or request deletion by email",
           body: [
-            "If you can no longer access the app, email support@mawjtech.com from the email address linked to your Plant AI account with the subject \"Delete my account\". We will process your request within 30 days and confirm once completed.",
+            "If you can no longer access the app, email mnsoqar2@gmail.com from the email address linked to your Plant AI account with the subject \"Delete my account\". We will process your request within 30 days and confirm once completed.",
           ],
         },
         {
@@ -55,7 +55,7 @@ export default function PlantAiDeleteAccountPage() {
         {
           title: "Questions",
           body: [
-            "Contact us at support@mawjtech.com.",
+            "Contact us at mnsoqar2@gmail.com.",
             "Mawj — Istanbul, Turkey",
           ],
         },
