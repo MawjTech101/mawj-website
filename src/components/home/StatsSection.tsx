@@ -61,17 +61,17 @@ export function StatsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.15, duration: 0.5 }}
-              className="flex items-center"
+              className="flex flex-col md:flex-row items-center w-full md:w-auto"
             >
               {/* Stat content - open, no card */}
-              <div className="text-center px-10 md:px-16 py-8 md:py-0">
-                <p className="text-xs text-white/40 font-mono uppercase tracking-[0.15em] mb-5 md:min-h-[2.4em] flex items-end justify-center">
+              <div className="text-center px-6 md:px-16 py-5 md:py-0">
+                <p className="text-xs text-white/40 font-mono uppercase tracking-[0.15em] mb-3 md:mb-5 md:min-h-[2.4em] flex items-end justify-center">
                   {t(stat.label, stat.labelAr)}
                 </p>
                 <p className="font-display font-bold text-5xl md:text-6xl lg:text-7xl text-mawj-purple leading-none">
                   {t(stat.value, stat.valueAr)}
                 </p>
-                <p className="text-sm text-white/40 mt-4 font-medium">
+                <p className="text-sm text-white/40 mt-2 md:mt-4 font-medium">
                   {stat.sub ? t(stat.sub, stat.subAr) : " "}
                 </p>
               </div>

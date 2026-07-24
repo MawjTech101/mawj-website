@@ -202,7 +202,7 @@ const PROJECTS: Project[] = [
     tech_stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     categories: ["Web", "UI/UX"],
     project_type: "product",
-    project_link: "",
+    project_link: "https://native-sage.vercel.app",
     journey: [],
     order: 5,
     created_at: "2026-07-07T00:00:00.000Z",

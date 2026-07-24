@@ -20,7 +20,7 @@
   --font-display: var(--font-space-grotesk), sans-serif;
   --font-body: var(--font-space-grotesk), sans-serif;
   --font-mono: var(--font-space-grotesk), monospace;
-  --font-arabic: var(--font-ibm-plex-sans-arabic), "Noto Sans Arabic", sans-serif;
+  --font-arabic: var(--font-tajawal), "Noto Sans Arabic", sans-serif;
 
   /* Border radius */
   --radius-sm: 4px;

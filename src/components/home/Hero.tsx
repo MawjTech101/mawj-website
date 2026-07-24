@@ -16,7 +16,7 @@ const ROTATING_WORDS = [
 ];
 
 export function Hero() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const [wordIndex, setWordIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -85,7 +85,8 @@ export function Hero() {
                 {t("Ride the Wave", "اركب موجة")}
               </span>
               <br />
-              <span className="text-white">{t("of ", "")}</span>
+              {/* English-only connector; t() would fall back to "of" for an empty string */}
+              {locale !== "ar" && <span className="text-white">of </span>}
               <span className="text-mawj-purple">
                 {displayText}
                 <span className="animate-pulse">|</span>

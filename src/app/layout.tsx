@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Space_Grotesk, Tajawal } from "next/font/google";
 import { LayoutShell } from "@/components/layout/LayoutShell";
 import { LocaleProvider } from "@/lib/locale-context";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -11,10 +11,10 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
-  weight: ["400", "500", "600", "700"],
+const tajawal = Tajawal({
+  weight: ["400", "500", "700", "800"],
   subsets: ["arabic"],
-  variable: "--font-ibm-plex-sans-arabic",
+  variable: "--font-tajawal",
   display: "swap",
 });
 
@@ -55,7 +55,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${ibmPlexSansArabic.variable}`}
+      className={`${spaceGrotesk.variable} ${tajawal.variable}`}
     >
       <body className="min-h-screen flex flex-col antialiased">
         <JsonLd

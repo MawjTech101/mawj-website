@@ -86,7 +86,7 @@ export function AdamChat() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="absolute bottom-16 end-0 w-[calc(100vw-3rem)] max-w-[380px] h-[520px] max-h-[70vh] flex flex-col rounded-xl border border-mawj-dark-border bg-mawj-dark-surface shadow-lg overflow-hidden"
+            className="absolute bottom-16 end-0 w-[calc(100vw-3rem)] max-w-[380px] h-[520px] max-h-[65svh] flex flex-col rounded-xl border border-mawj-dark-border bg-mawj-dark-surface shadow-lg overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center gap-3 px-4 py-3 border-b border-mawj-dark-border bg-mawj-dark">
@@ -147,7 +147,7 @@ export function AdamChat() {
                 maxLength={MAX_INPUT_CHARS}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={t("Ask about Mawj…", "اسأل عن موج…")}
-                className="flex-1 bg-mawj-dark-surface border border-mawj-dark-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-mawj-gray focus:outline-none focus:border-mawj-purple transition-colors"
+                className="flex-1 min-w-0 bg-mawj-dark-surface border border-mawj-dark-border rounded-lg px-3 py-2 text-base md:text-sm text-white placeholder:text-mawj-gray focus:outline-none focus:border-mawj-purple transition-colors"
               />
               <button
                 type="submit"
