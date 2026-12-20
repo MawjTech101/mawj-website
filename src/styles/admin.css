@@ -97,57 +97,75 @@
   margin-inline-end: -12px;
 }
 
-.admin select,
-.ad-sign input {
+.admin select {
   border: 1px solid #93889f;
   background: #fff;
-}
-
-.admin select {
   min-height: 44px;
   padding-inline: 12px;
   border-radius: 10px;
 }
 
-/* ---------- Signing in ---------- */
+/* ---------- The door ---------- */
 
-.ad-sign {
+.admin:has(.ad-door) {
+  background: var(--night);
+  color-scheme: dark;
+}
+
+.ad-door {
+  position: relative;
   display: grid;
-  justify-items: start;
-  max-width: 440px;
+  min-height: 100svh;
+  padding: 24px 24px 34svh;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--text);
 }
 
-.ad-sign h1 + p {
-  margin-block: 16px 32px;
-  overflow-wrap: anywhere;
-}
-
-.ad-sign label {
-  font-weight: 500;
-}
-
-.ad-sign input {
+.ad-door-wave {
+  position: absolute;
+  inset-block-start: 14svh;
+  inset-inline: 0;
   width: 100%;
-  height: 54px;
-  margin-top: 8px;
-  padding-inline: 16px;
-  border-radius: 12px;
+  height: 100%;
+  pointer-events: none;
 }
 
-.ad-sign .button {
-  margin-top: 20px;
+.ad-door-in {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  text-align: center;
 }
 
-.ad-sign > .ad-quiet {
-  margin-inline-start: -12px;
+.ad-door-logo {
+  width: 132px;
 }
 
-.ad-problem {
-  color: #a3241c;
+.ad-door h1 {
+  margin-top: 28px;
+  font-size: clamp(44px, 6vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
 }
 
-.ad-problem:not(:empty) {
-  margin-top: 12px;
+/* Google's frame keeps a white ground on a dark page. */
+.ad-google {
+  min-height: 44px;
+  margin-top: 36px;
+  color-scheme: light;
+}
+
+.ad-door-problem {
+  min-height: 1.6em;
+  margin-top: 16px;
+  color: #ffb4ab;
+}
+
+.ad-stop h1 + p {
+  margin-block: 16px 28px;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- The list ---------- */

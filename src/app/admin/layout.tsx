@@ -7,12 +7,13 @@ import "@/styles/admin.css";
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-latin", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Testers | Mawj",
+  title: "Dashboard | Mawj",
   robots: { index: false, follow: false },
-  referrer: "no-referrer",
+  // Google wants to see which website asks, and gets the address without the path.
+  referrer: "strict-origin-when-cross-origin",
 };
 
-export const viewport: Viewport = { themeColor: "#f7f5fa", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#0a0710" };
 
 /** A page for the owner, outside the public website and in English only. */
 export default function AdminLayout({ children }: { children: ReactNode }) {

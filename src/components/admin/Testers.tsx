@@ -15,7 +15,7 @@ function saveFile(name: string, text: string) {
 }
 
 /** The list of the people who want to test Plant AI, and nothing else. */
-export function Testers({ onSignedOut }: { onSignedOut: () => void }) {
+export function Testers({ email, onSignedOut }: { email: string; onSignedOut: () => void }) {
   const [result, setResult] = useState<Result<Tester[]>>();
   const [attempt, setAttempt] = useState(0);
 
@@ -35,10 +35,11 @@ export function Testers({ onSignedOut }: { onSignedOut: () => void }) {
 
   if (!result) return <p role="status">One moment</p>;
   if (result.ok) return <List first={result.value} onSignedOut={onSignedOut} />;
-  if (result.trouble === "refused") return <p>This address may not see the list. Sign in with the address of an admin.</p>;
+  const isRefused = result.trouble === "refused";
   return (
-    <div className="ad-sign">
-      <p role="alert">The list did not load.</p>
+    <div className="ad-stop">
+      <h1>{isRefused ? "No access yet" : "The list did not load"}</h1>
+      <p role="alert">{isRefused ? `${email} is not an admin.` : "Check your connection and try again."}</p>
       <button type="button" className="button" onClick={() => setAttempt((n) => n + 1)}>
         Try again
       </button>

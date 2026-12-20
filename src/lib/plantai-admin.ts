@@ -4,12 +4,9 @@ import { readTesters, type Status, type Tester } from "./testers";
 
 let client: SupabaseClient | undefined;
 
-/**
- * Signs in to the Plant AI project, only on /admin. "implicit": the link in the mail then also works in another browser
- * than the one that asked for it, such as the one inside a mail app.
- */
+/** Signs in to the Plant AI project, only on /admin. */
 export function plantAi(): SupabaseClient {
-  client ??= createClient(PLANTAI_URL, PLANTAI_KEY, { auth: { flowType: "implicit" } });
+  client ??= createClient(PLANTAI_URL, PLANTAI_KEY);
   return client;
 }
 
