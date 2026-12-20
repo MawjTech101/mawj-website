@@ -6,7 +6,6 @@ interface ContactContent {
   headline: string;
   text: string;
   help: string;
-  place: string;
 }
 
 export const CONTACT: Both<ContactContent> = {
@@ -16,7 +15,6 @@ export const CONTACT: Both<ContactContent> = {
     headline: "Write to us",
     text: "About our apps, about the test, about anything that does not work. You get an answer from a person.",
     help: "Help with Plant AI",
-    place: "Istanbul, Turkey",
   },
   ar: {
     title: "تواصل",
@@ -24,6 +22,5 @@ export const CONTACT: Both<ContactContent> = {
     headline: "اكتب إلينا",
     text: "عن تطبيقاتنا، عن الاختبار، عن أي شيء لا يعمل. يرد عليك إنسان، لا آلة.",
     help: "المساعدة في Plant AI",
-    place: "إسطنبول، تركيا",
   },
 };

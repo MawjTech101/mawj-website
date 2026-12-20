@@ -1,9 +1,6 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-
 /**
- * Reads the legal texts in content/plantai and the posts in content/blog. They use a small part of Markdown: one title, "##" sections, paragraphs,
- * "- " lists, **bold** and links. Anything else stops the build, so that a new text cannot go online half read.
+ * Reads the legal texts in content/plantai and the posts of the blog. They use a small part of Markdown: one title, "##"
+ * sections, paragraphs, "- " lists, **bold** and links. Anything else is refused, so that no text goes online half read.
  */
 export type Block = { kind: "text"; text: string } | { kind: "list"; items: string[] };
 
@@ -19,14 +16,19 @@ export interface Paper {
   sections: Section[];
 }
 
-const FOLDER = join(process.cwd(), "content", "plantai");
 const UNKNOWN = /^(\||>|#{3,}|```|\d+\. |\* |[ \t]+[-*] )|\{\{|<[a-z!/]/im;
 
 const idOf = (title: string) =>
   title
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
     .replace(/^-|-$/g, "");
+
+/** The first thing in a text that is not supported, and the line in which it stands, counted from 1. */
+export function unknownIn(text: string): { found: string; line: number } | null {
+  const match = UNKNOWN.exec(text);
+  return match && { found: match[0], line: text.slice(0, match.index).split("\n").length };
+}
 
 function blockOf(chunk: string): Block {
   const lines = chunk.split("\n");
@@ -34,14 +36,10 @@ function blockOf(chunk: string): Block {
   return { kind: "list", items: lines.map((line) => line.replace(/^- /, "")) };
 }
 
-export function readPaper(file: string): Paper {
-  return parsePaper(file, readFileSync(join(FOLDER, file), "utf8"));
-}
-
 export function parsePaper(file: string, text: string): Paper {
   const source = text.replace(/\r\n/g, "\n").trim();
-  const unknown = UNKNOWN.exec(source);
-  if (unknown) throw new Error(`${file}: "${unknown[0]}" is not supported, see src/lib/paper.ts`);
+  const unknown = unknownIn(source);
+  if (unknown) throw new Error(`${file}: "${unknown.found}" is not supported, see src/lib/paper.ts`);
 
   const [head, ...chunks] = source.split(/\n{2,}/);
   if (!head.startsWith("# ")) throw new Error(`${file}: the first line has to be the title`);
@@ -50,7 +48,9 @@ export function parsePaper(file: string, text: string): Paper {
   for (const chunk of chunks) {
     if (chunk.startsWith("## ")) {
       const title = chunk.slice(3);
-      paper.sections.push({ id: idOf(title), title, blocks: [] });
+      const id = idOf(title) || "part";
+      const same = paper.sections.filter((section) => section.id === id || section.id.startsWith(`${id}--`)).length;
+      paper.sections.push({ id: same === 0 ? id : `${id}--${same + 1}`, title, blocks: [] });
       continue;
     }
     (paper.sections.at(-1)?.blocks ?? paper.intro).push(blockOf(chunk));

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { to, type Lang } from "./lang";
+import { LANGS, to, type Lang } from "./lang";
 
 const SHARE = {
   mawj: { url: "/share/mawj.jpg", alt: "We make our own apps, above a purple wave" },
@@ -15,21 +15,25 @@ interface PageMeta {
   description: string;
   /** The title stands for itself, without "| Mawj" behind it. */
   alone?: boolean;
+  /** The languages in which the page exists. In another one it shows the first of them. */
+  langs?: readonly Lang[];
+  article?: { date: string; author: string; picture: string; pictureAlt: string };
 }
 
-/** Title, description, both languages of the page and the picture for sharing it. */
-export function pageMeta({ lang, path, title, description, alone = false }: PageMeta): Metadata {
+/** Title, description, the languages of the page and the picture for sharing it. */
+export function pageMeta({ lang, path, title, description, alone = false, langs = LANGS, article }: PageMeta): Metadata {
   const share = path.startsWith("/plantai") ? SHARE["plant-ai"] : path === "/native" ? SHARE.native : SHARE.mawj;
-  const images = [{ ...share, width: 1200, height: 630 }];
+  const images = article ? [{ url: article.picture, alt: article.pictureAlt }] : [{ ...share, width: 1200, height: 630 }];
+  const own = langs.includes(lang) ? lang : langs[0];
   return {
     title: alone ? { absolute: title } : title,
     description,
     alternates: {
-      canonical: to(lang, path),
-      languages: { en: to("en", path), ar: to("ar", path), "x-default": to("en", path) },
+      canonical: to(own, path),
+      languages: { ...Object.fromEntries(langs.map((one) => [one, to(one, path)])), "x-default": to(langs[0], path) },
     },
     openGraph: {
-      type: "website",
+      ...(article ? { type: "article", publishedTime: article.date, authors: [article.author] } : { type: "website" }),
       siteName: "Mawj",
       title,
       description,

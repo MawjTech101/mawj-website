@@ -2,19 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JoinLink } from "@/components/join/JoinLink";
 import { Wave } from "@/components/site/Wave";
-import { CONTACT } from "@/content/contact";
 import { to, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
 import { EMAIL, mailto } from "@/lib/site";
+import { contentOf } from "@/lib/website";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = (await params) as { lang: Lang };
-  return pageMeta({ lang, path: "/contact", title: CONTACT[lang].title, description: CONTACT[lang].description });
+  const { title, description } = await contentOf("contact", lang);
+  return pageMeta({ lang, path: "/contact", title, description });
 }
 
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {
   const { lang } = (await params) as { lang: Lang };
-  const t = CONTACT[lang];
+  const t = await contentOf("contact", lang);
 
   return (
     <section className="ct">

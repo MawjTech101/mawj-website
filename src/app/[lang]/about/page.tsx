@@ -3,9 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Built } from "@/components/site/Built";
 import { End } from "@/components/site/End";
-import { ABOUT } from "@/content/about";
 import { to, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
+import { contentOf } from "@/lib/website";
 import "@/styles/cards.css";
 import "@/styles/end.css";
 import "@/styles/about.css";
@@ -14,12 +14,13 @@ const ARABIC = /[\u0600-\u06ff]/;
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = (await params) as { lang: Lang };
-  return pageMeta({ lang, path: "/about", title: ABOUT[lang].title, description: ABOUT[lang].description });
+  const { title, description } = await contentOf("about", lang);
+  return pageMeta({ lang, path: "/about", title, description });
 }
 
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
   const { lang } = (await params) as { lang: Lang };
-  const t = ABOUT[lang];
+  const t = await contentOf("about", lang);
 
   return (
     <div className="ab" data-ground="dark">
@@ -39,8 +40,8 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           ))}
         </ul>
         <dl className="ab-facts">
-          {t.facts.map((fact) => (
-            <div key={fact.title}>
+          {t.facts.map((fact, i) => (
+            <div key={i}>
               <dt lang={ARABIC.test(fact.title) ? "ar" : undefined}>{fact.title}</dt>
               <dd>{fact.text}</dd>
             </div>

@@ -7,20 +7,22 @@ import { Edge } from "@/components/site/Edge";
 import { Scene } from "@/components/site/Scene";
 import { TurnCard } from "@/components/site/TurnCard";
 import { Wave } from "@/components/site/Wave";
-import { PLANT_AI, type Feature } from "@/content/plantai";
+import type { Feature } from "@/content/plantai";
 import { to, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
+import { contentOf } from "@/lib/website";
 import "@/styles/scene.css";
 import "@/styles/cards.css";
 import "@/styles/plantai.css";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/plantai">): Promise<Metadata> {
   const { lang } = (await params) as { lang: Lang };
+  const { title, description } = await contentOf("plantai", lang);
   return pageMeta({
     lang,
     path: "/plantai",
-    title: PLANT_AI[lang].title,
-    description: PLANT_AI[lang].description,
+    title,
+    description,
     alone: true,
   });
 }
@@ -79,7 +81,7 @@ const HONEST: { name: "guess" | "data" | "plants"; world: "deep" | "night" | "li
 
 export default async function PlantAiPage({ params }: PageProps<"/[lang]/plantai">) {
   const { lang } = (await params) as { lang: Lang };
-  const t = PLANT_AI[lang];
+  const t = await contentOf("plantai", lang);
 
   return (
     <>
@@ -125,8 +127,8 @@ export default async function PlantAiPage({ params }: PageProps<"/[lang]/plantai
           <h2 id="premium">{t.premium.title}</h2>
           <Features list={t.premium.features} />
           <ul className="pa-list">
-            {t.premium.limits.map((limit) => (
-              <li key={limit}>{limit}</li>
+            {t.premium.limits.map((limit, i) => (
+              <li key={i}>{limit}</li>
             ))}
           </ul>
           <p className="pa-trial">{t.premium.trial}</p>

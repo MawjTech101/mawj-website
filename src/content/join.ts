@@ -1,7 +1,7 @@
 import type { Both } from "@/lib/lang";
 import type { Platform } from "@/lib/testers";
 
-interface JoinContent {
+export interface JoinContent {
   /** The button, wherever it stands. */
   action: string;
   /** The headline of the panel that it opens. */

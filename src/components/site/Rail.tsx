@@ -13,7 +13,7 @@ export function Rail({ label, steps, end }: RailProps) {
     <nav className="rail" aria-label={label} style={{ "--start": steps[0].at, "--end": end } as CSSProperties}>
       <ol>
         {steps.map((step, i) => (
-          <li key={step.name} style={{ "--at": step.at, "--x": (step.at - steps[0].at) / (end - steps[0].at) } as CSSProperties}>
+          <li key={i} style={{ "--at": step.at, "--x": (step.at - steps[0].at) / (end - steps[0].at) } as CSSProperties}>
             <button type="button" data-go={step.at} aria-current={i === 0 ? "step" : undefined}>
               {step.name}
             </button>

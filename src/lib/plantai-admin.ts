@@ -26,7 +26,7 @@ export type Result<T> = { ok: true; value: T } | { ok: false; trouble: Trouble }
 /** What Postgres answers to somebody who may not do this. */
 const INSUFFICIENT_PRIVILEGE = "42501";
 
-function troubleOf(status: number, code: string): Trouble {
+export function troubleOf(status: number, code: string): Trouble {
   if (status === 401) return "signed-out";
   return code === INSUFFICIENT_PRIVILEGE ? "refused" : "failed";
 }

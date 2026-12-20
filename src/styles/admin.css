@@ -33,6 +33,11 @@
   cursor: pointer;
 }
 
+/* What was written in Arabic, between the English of the dashboard. */
+.admin :lang(ar) {
+  font-family: var(--font-arabic), var(--font-latin), sans-serif;
+}
+
 .admin .button {
   border: 0;
   background: var(--ink);

@@ -14,6 +14,7 @@ const GROUPS = [
       { path: "/admin/codes", label: "Codes" },
     ],
   },
+  { name: "Website", pages: [{ path: "/admin/blog", label: "Blog" }] },
 ];
 
 /** The bar of the website, with the pages of the dashboard in it. */

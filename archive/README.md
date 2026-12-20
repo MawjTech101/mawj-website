@@ -6,7 +6,7 @@ was on 20 December 2026, so that it can come back. Nothing in this folder is bui
 | Here | What it was | Where the address leads now |
 |---|---|---|
 | `src/app/portfolio`, `src/components/portfolio`, `src/lib/portfolio-data.ts` | The earlier work | home; Plant AI and Native to their own pages |
-| `src/app/blog`, `src/components/blog` | The old blog with three articles | home, until the new blog has a post, see `content/blog/README.md` |
+| `src/app/blog`, `src/components/blog` | The old blog with three articles | the new blog. Its old addresses answer 404 |
 | `src/app/agents`, `src/components/agents`, `src/components/adam`, `src/agent`, `src/app/api/adam` | Adam, Mira and the chat | home; the chat answers 404 |
 | `src/app/services`, `src/components/services` | The services | home, for good |
 | `src/app/about`, `src/components/about` | The old page about us, with the timeline | the new `/about` |

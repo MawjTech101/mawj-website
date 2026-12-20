@@ -35,6 +35,21 @@ html:lang(ar) .blog h1:lang(ar) {
   outline-color: #7b2ae6;
 }
 
+/* Inside the dashboard, next to the text. */
+body.blog {
+  display: flow-root;
+  min-height: 100vh;
+}
+
+.bl-post.bl-window {
+  width: calc(100vw - 40px);
+  padding-block: 0 64px;
+}
+
+.bl-window > .bl-body:first-child {
+  margin-top: 24px;
+}
+
 /* ---------- The list: the newest post is wide, the others stand in pairs ---------- */
 
 .bl-list {
@@ -42,8 +57,22 @@ html:lang(ar) .blog h1:lang(ar) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 56px 32px;
   margin-top: 64px;
+  text-align: start;
+}
+
+/* English posts on the Arabic pages, and the other way round, keep their own typeface. */
+.blog :is(.bl-list, .bl-body):lang(en) {
   font-family: var(--font-latin), sans-serif;
-  text-align: left;
+}
+
+.blog :is(.bl-list, .bl-body):lang(ar) {
+  font-family: var(--font-arabic), sans-serif;
+}
+
+.blog :is(.bl-list, .bl-body):lang(ar) :is(h1, h2) {
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
 }
 
 .bl-list a {
@@ -80,7 +109,8 @@ html:lang(ar) .blog h1:lang(ar) {
 .bl-list li:first-child a > div {
   display: flex;
   flex-direction: column;
-  padding: 24px 0 20px 24px;
+  padding-block: 24px 20px;
+  padding-inline-start: 24px;
 }
 
 .bl-list li:first-child small {
@@ -135,17 +165,25 @@ html:lang(ar) .blog h1:lang(ar) {
   grid-template-columns: minmax(0, 1fr) minmax(0, 680px);
   gap: 48px;
   margin-top: 56px;
-  text-align: left;
+  text-align: start;
 }
 
 .bl-text {
   grid-column: 2;
-  font-family: var(--font-read), sans-serif;
   font-size: 18px;
   line-height: 1.7;
 }
 
-.bl-text :is(h1, h2) {
+.bl-text:lang(en) {
+  font-family: var(--font-read), sans-serif;
+}
+
+.bl-text:lang(ar) {
+  font-size: 19px;
+  line-height: 1.9;
+}
+
+.bl-text:lang(en) :is(h1, h2, .bl-by) {
   font-family: var(--font-latin), sans-serif;
 }
 
@@ -158,7 +196,6 @@ html:lang(ar) .blog h1:lang(ar) {
   margin-block: 20px 36px;
   padding-bottom: 20px;
   border-bottom: 1px solid rgb(23 17 31 / 0.14);
-  font-family: var(--font-latin), sans-serif;
   line-height: 1.5;
 }
 

@@ -1,24 +1,25 @@
-import type { Both } from "./lang";
+import type { SharedContent } from "@/content/shared";
 
 export const SITE_URL = "https://www.mawjtech.com";
 export const NATIVE_URL = "https://native.mawjtech.com";
 export const EMAIL = "support@mawjtech.com";
 
-export const NAV: { path: string; label: Both<string> }[] = [
-  { path: "/plantai", label: { en: "Plant AI", ar: "Plant AI" } },
-  { path: "/native", label: { en: "Native", ar: "Native" } },
-  { path: "/about", label: { en: "About", ar: "من نحن" } },
-  { path: "/contact", label: { en: "Contact", ar: "تواصل" } },
+/** The pages in the menu. Their names are in content/shared.ts. */
+export const NAV: { path: string; name: keyof SharedContent["menu"] }[] = [
+  { path: "/plantai", name: "plantai" },
+  { path: "/native", name: "native" },
+  { path: "/about", name: "about" },
+  { path: "/contact", name: "contact" },
 ];
 
-/** Stands in the menu as soon as there is a post. */
-export const BLOG_NAV = { path: "/blog", label: { en: "Blog", ar: "المدونة" } };
+/** Stands in the menu and in the footer as soon as a post is online. */
+export const BLOG_NAV: (typeof NAV)[number] = { path: "/blog", name: "blog" };
 
-export const LEGAL_NAV: { path: string; label: Both<string> }[] = [
-  { path: "/plantai/support", label: { en: "Help", ar: "المساعدة" } },
-  { path: "/plantai/privacy", label: { en: "Privacy", ar: "الخصوصية" } },
-  { path: "/plantai/terms", label: { en: "Terms", ar: "الشروط" } },
-  { path: "/plantai/delete-account", label: { en: "Delete account", ar: "حذف الحساب" } },
+export const LEGAL_NAV: { path: string; name: keyof SharedContent["legal"] }[] = [
+  { path: "/plantai/support", name: "help" },
+  { path: "/plantai/privacy", name: "privacy" },
+  { path: "/plantai/terms", name: "terms" },
+  { path: "/plantai/delete-account", name: "deleteAccount" },
 ];
 
 export function mailto(subject?: string): string {

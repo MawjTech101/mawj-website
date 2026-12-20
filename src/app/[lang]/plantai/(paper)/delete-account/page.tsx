@@ -3,7 +3,8 @@ import { PaperPage } from "@/components/site/PaperPage";
 import { PaperText } from "@/components/site/PaperText";
 import type { Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
-import { readPaper, type Block } from "@/lib/paper";
+import { readPaper } from "@/lib/legal";
+import type { Block } from "@/lib/paper";
 import { mailto } from "@/lib/site";
 
 const PATH = "/plantai/delete-account";

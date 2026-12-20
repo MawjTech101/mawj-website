@@ -12,7 +12,7 @@ export function Lit({ lines, from, until }: LitProps) {
   const total = lines.reduce((sum, line) => sum + line.split(" ").length, 0);
   const before = lines.map((_, i) => lines.slice(0, i).reduce((sum, line) => sum + line.split(" ").length, 0));
   return lines.map((line, i) => (
-    <p key={line}>
+    <p key={i}>
       {line.split(" ").map((word, j) => {
         const at = from + ((before[i] + j) / total) * (until - from);
         return (

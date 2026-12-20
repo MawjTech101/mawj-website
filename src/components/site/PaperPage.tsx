@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { to, type Lang } from "@/lib/lang";
 import type { Block, Section } from "@/lib/paper";
 import { LEGAL_NAV } from "@/lib/site";
+import { contentOf } from "@/lib/website";
 import { PaperText } from "./PaperText";
 
 const WORDS = {
@@ -23,8 +24,9 @@ interface PaperPageProps {
 }
 
 /** Help, privacy, terms and deletion: quiet paper. The texts are those of the app and exist in English only. */
-export function PaperPage({ lang, path, title, intro = [], sections, children }: PaperPageProps) {
+export async function PaperPage({ lang, path, title, intro = [], sections, children }: PaperPageProps) {
   const t = WORDS[lang];
+  const { legal } = await contentOf("shared", lang);
   const list = (
     <ul>
       {sections.map((section) => (
@@ -41,7 +43,7 @@ export function PaperPage({ lang, path, title, intro = [], sections, children }:
         <Link href={to(lang, "/plantai")}>Plant AI</Link>
         {LEGAL_NAV.map((item) => (
           <Link key={item.path} href={to(lang, item.path)} aria-current={item.path === path ? "page" : undefined}>
-            {item.label[lang]}
+            {legal[item.name]}
           </Link>
         ))}
       </nav>

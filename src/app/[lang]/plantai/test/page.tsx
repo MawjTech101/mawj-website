@@ -2,22 +2,22 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { JoinForm } from "@/components/join/JoinForm";
-import { JOIN } from "@/content/join";
 import { to, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
 import { EMAIL, mailto } from "@/lib/site";
+import { contentOf } from "@/lib/website";
 import "@/styles/plantai.css";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/plantai/test">): Promise<Metadata> {
   const { lang } = (await params) as { lang: Lang };
-  const { title, description } = JOIN[lang].page;
+  const { title, description } = (await contentOf("join", lang)).page;
   return pageMeta({ lang, path: "/plantai/test", title, description, alone: true });
 }
 
 /** The sign-up for the test with an address of its own, for links from elsewhere. */
 export default async function JoinPage({ params }: PageProps<"/[lang]/plantai/test">) {
   const { lang } = (await params) as { lang: Lang };
-  const t = JOIN[lang];
+  const t = await contentOf("join", lang);
 
   return (
     <section className="pa-hero" data-ground="dark">
@@ -30,10 +30,10 @@ export default async function JoinPage({ params }: PageProps<"/[lang]/plantai/te
         <div className="jp-panel">
           <noscript>
             <p className="jn-hint">
-              {t.page.noScript} <a href={mailto(JOIN.en.action)}>{EMAIL}</a>
+              {t.page.noScript} <a href={mailto("Join the test")}>{EMAIL}</a>
             </p>
           </noscript>
-          <JoinForm lang={lang}>
+          <JoinForm lang={lang} t={t}>
             <Link className="button" href={to(lang, "/plantai")}>
               {t.back}
             </Link>

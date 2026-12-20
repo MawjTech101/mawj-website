@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readPaper } from "../src/lib/paper.ts";
+import { readPaper } from "../src/lib/legal.ts";
 
 test("the legal texts are complete and have nothing open in them", () => {
   for (const file of ["privacy-policy.md", "terms-of-service.md", "support.md"]) {

@@ -1,15 +1,17 @@
 import type { Both } from "@/lib/lang";
 
-interface BlogContent {
+export interface BlogContent {
   title: string;
   description: string;
   headline: string;
   lead: string;
   back: string;
-  minutes: (count: number) => string;
+  /** Stands behind "3 minutes". */
+  toRead: string;
   by: string;
   contents: string;
-  english: string;
+  /** Where the posts are only in the other language. */
+  otherLanguage: string;
 }
 
 export const BLOG: Both<BlogContent> = {
@@ -19,10 +21,10 @@ export const BLOG: Both<BlogContent> = {
     headline: "How we make it",
     lead: "Short notes from the two of us, about what we decided and why.",
     back: "All posts",
-    minutes: (count) => `${count} min read`,
+    toRead: "to read",
     by: "Written by",
     contents: "In this post",
-    english: "",
+    otherLanguage: "So far only in Arabic.",
   },
   ar: {
     title: "المدونة",
@@ -30,9 +32,9 @@ export const BLOG: Both<BlogContent> = {
     headline: "كيف نصنعها",
     lead: "ملاحظات قصيرة منا نحن الاثنين، عما قررناه ولماذا.",
     back: "كل المقالات",
-    minutes: (count) => `${count} دقائق قراءة`,
+    toRead: "للقراءة",
     by: "كتبه",
     contents: "في هذا المقال",
-    english: "المقالات متوفرة بالإنجليزية فقط.",
+    otherLanguage: "متوفرة بالإنجليزية فقط حتى الآن.",
   },
 };

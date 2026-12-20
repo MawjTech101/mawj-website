@@ -13,7 +13,7 @@ npm run build && npm test && npm run lint
 |---|---|
 | `src/content` | All texts, in both languages |
 | `content/plantai` | Privacy, terms and help of Plant AI, the same files as in the app |
-| `content/blog` | Posts. With the first one the blog appears, see its README |
+| `src/lib/website.ts` | What the owner writes in the dashboard, read from the database once a minute |
 | `src/app/[lang]` | The pages. English has no prefix, see `next.config.ts` |
 | `src/styles`, `src/components/site` | The design, see `docs/design/unslop.md` |
 | `archive` | Hidden pages, see its README |
@@ -37,6 +37,12 @@ database decides who is an admin (table `premium_admins`). Nobody else gets past
 | Overview | The function `dashboard-stats` of Plant AI. It wants a second step: six digits from an authenticator app |
 | Testers | `test_signups` and the functions next to it |
 | Codes | The function `promo-admin`, with the same second step |
+| Blog | `admin_posts`, `save_post`, `set_post_status`, `delete_post`, and the public bucket `website` for pictures |
+
+A change of the website is online about a minute later, without a deploy (`src/lib/website.ts`). If the database does not
+answer, the pages stay as they were. The blog stands in the menu, the footer and the sitemap as long as one post is online.
+A post uses a small part of Markdown, see `src/lib/paper.ts`. The editor refuses the rest and names the line, and a post
+that got past it is left out on the website. `/post-preview` is the window next to the text.
 
 The logic lies in `src/lib/dashboard`, its tests in `tests/dashboard`. The logic of codes and numbers comes from the folder
 `dashboard` of the app's repository. Another project can be set with

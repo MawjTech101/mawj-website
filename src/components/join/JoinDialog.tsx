@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { JOIN } from "@/content/join";
+import type { JoinContent } from "@/content/join";
 import type { Lang } from "@/lib/lang";
 import { JoinForm } from "./JoinForm";
 
@@ -11,7 +11,7 @@ const isPlain = (event: MouseEvent) =>
   event.button === 0 && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
 
 /** One panel for the whole website. Every link with data-join opens it. */
-export function JoinDialog({ lang }: { lang: Lang }) {
+export function JoinDialog({ lang, t }: { lang: Lang; t: JoinContent }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const isDone = useRef(false);
   const [round, setRound] = useState(0);
@@ -38,7 +38,7 @@ export function JoinDialog({ lang }: { lang: Lang }) {
     <dialog
       ref={dialog}
       className="join"
-      aria-label={JOIN[lang].action}
+      aria-label={t.action}
       onClick={(event) => event.target === event.currentTarget && close()}
       // Closing keeps what was written. Only after a sign-up the next one starts empty.
       onClose={() => {
@@ -47,12 +47,12 @@ export function JoinDialog({ lang }: { lang: Lang }) {
       }}
     >
       <div className="join-in">
-        <JoinForm key={round} lang={lang} title={JOIN[lang].title} onDone={() => (isDone.current = true)}>
+        <JoinForm key={round} lang={lang} t={t} title={t.title} onDone={() => (isDone.current = true)}>
           <button type="button" className="button" onClick={close}>
-            {JOIN[lang].close}
+            {t.close}
           </button>
         </JoinForm>
-        <button type="button" className="join-close" aria-label={JOIN[lang].close} onClick={close}>
+        <button type="button" className="join-close" aria-label={t.close} onClick={close}>
           <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
             <path d="m5 5 10 10M15 5 5 15" />
           </svg>

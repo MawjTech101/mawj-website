@@ -14,13 +14,12 @@ interface HomeContent {
     /** "premium" marks what is part of Premium in the app. */
     steps: { name: string; text: string; premium?: boolean; alt: string }[];
     premium: string;
-    leafAlt: string;
     more: string;
     status: string;
   };
   native: {
     steps: { name: string; text: string; alt: string }[];
-    swap: { from: string; becomes: string; to: string };
+    swap: { from: string; to: string };
     note: string;
     more: string;
   };
@@ -52,7 +51,6 @@ export const HOME: Both<HomeContent> = {
         { name: "Ask", text: "And Plant Doctor answers your questions about it.", premium: true, alt: "A peace lily, the question why its leaf edges are brown, and the answer of Plant Doctor" },
       ],
       premium: "Part of Premium",
-      leafAlt: "Striped leaves of a peacock plant",
       more: "More about Plant AI",
       status: "The app is finished, and its test on Android is running.",
     },
@@ -74,7 +72,7 @@ export const HOME: Both<HomeContent> = {
           alt: "A bowl of lentil soup, and the field in Native to write down a meal in your own words",
         },
       ],
-      swap: { from: "quinoa", becomes: "becomes", to: "bulgur" },
+      swap: { from: "quinoa", to: "bulgur" },
       note: "Not out yet. It starts in Türkiye.",
       more: "More about Native",
     },
@@ -105,7 +103,6 @@ export const HOME: Both<HomeContent> = {
         { name: "السؤال", text: "ويجيب Plant Doctor عن أسئلتك عنها.", premium: true, alt: "زنبق السلام، وسؤال عن سبب اسمرار أطراف أوراقه، وجواب Plant Doctor" },
       ],
       premium: "ضمن Premium",
-      leafAlt: "أوراق مخططة لنبتة الطاووس",
       more: "المزيد عن Plant AI",
       status: "التطبيق جاهز، واختباره على أندرويد جارٍ الآن.",
     },
@@ -127,7 +124,7 @@ export const HOME: Both<HomeContent> = {
           alt: "صحن شوربة عدس، وحقل في Native لكتابة الوجبة بكلماتك",
         },
       ],
-      swap: { from: "الكينوا", becomes: "يصبح", to: "البرغل" },
+      swap: { from: "الكينوا", to: "البرغل" },
       note: "لم يصدر بعد، ويبدأ من تركيا.",
       more: "المزيد عن Native",
     },

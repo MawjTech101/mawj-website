@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { JOIN } from "@/content/join";
+import type { JoinContent } from "@/content/join";
 import { to, type Lang } from "@/lib/lang";
 import { joinTest } from "@/lib/plantai";
 import { EMAIL, mailto } from "@/lib/site";
@@ -19,8 +19,12 @@ function Phone({ platform }: { platform: Platform }) {
   );
 }
 
+/** In English always, so that all mails about the test end up together. */
+export const SUBJECT = "Join the test";
+
 interface JoinFormProps {
   lang: Lang;
+  t: JoinContent;
   /** Not on a page that has its own headline. */
   title?: string;
   onDone?: () => void;
@@ -29,8 +33,7 @@ interface JoinFormProps {
 }
 
 /** First the phone, then the address. The same form is in the panel and on /plantai/test. */
-export function JoinForm({ lang, title, onDone, children }: JoinFormProps) {
-  const t = JOIN[lang];
+export function JoinForm({ lang, t, title, onDone, children }: JoinFormProps) {
   const id = useId();
   const [platform, setPlatform] = useState<Platform>();
   const [email, setEmail] = useState("");
@@ -132,7 +135,7 @@ export function JoinForm({ lang, title, onDone, children }: JoinFormProps) {
             {(problem === "busy" || problem === "failed") && (
               <>
                 {" "}
-                {t.orWrite} <a href={mailto(JOIN.en.action)}>{EMAIL}</a>
+                {t.orWrite} <a href={mailto(SUBJECT)}>{EMAIL}</a>
               </>
             )}
           </p>

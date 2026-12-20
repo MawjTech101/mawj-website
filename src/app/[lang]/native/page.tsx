@@ -3,10 +3,10 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Edge } from "@/components/site/Edge";
 import { End } from "@/components/site/End";
-import { NATIVE } from "@/content/native";
 import type { Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
 import { NATIVE_URL } from "@/lib/site";
+import { contentOf } from "@/lib/website";
 import "@/styles/cards.css";
 import "@/styles/end.css";
 import "@/styles/native.css";
@@ -26,12 +26,13 @@ const SCENES = [
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/native">): Promise<Metadata> {
   const { lang } = (await params) as { lang: Lang };
-  return pageMeta({ lang, path: "/native", title: NATIVE[lang].title, description: NATIVE[lang].description, alone: true });
+  const { title, description } = await contentOf("native", lang);
+  return pageMeta({ lang, path: "/native", title, description, alone: true });
 }
 
 export default async function NativePage({ params }: PageProps<"/[lang]/native">) {
   const { lang } = (await params) as { lang: Lang };
-  const t = NATIVE[lang];
+  const t = await contentOf("native", lang);
 
   return (
     <div className="nt">
@@ -59,8 +60,8 @@ export default async function NativePage({ params }: PageProps<"/[lang]/native">
           <h2 id="swaps">{t.swaps.title}</h2>
           <p>{t.swaps.text}</p>
           <ul>
-            {t.swaps.list.map((swap) => (
-              <li key={swap.to}>
+            {t.swaps.list.map((swap, i) => (
+              <li key={i}>
                 <span className="nt-from">{swap.from}</span>
                 <span className="only-read"> {t.swaps.becomes} </span>
                 <span className="nt-to">{swap.to}</span>
@@ -78,7 +79,7 @@ export default async function NativePage({ params }: PageProps<"/[lang]/native">
         <Edge />
         <ul className="nt-in nt-cards">
           {t.more.map((item, i) => (
-            <li key={item.title} className="nt-card" style={{ "--i": i } as CSSProperties}>
+            <li key={i} className="nt-card" style={{ "--i": i } as CSSProperties}>
               <h2>{item.title}</h2>
               <p>{item.text}</p>
               <div className="nt-scene" role="img" aria-label={item.alt}>

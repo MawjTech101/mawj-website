@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PaperPage } from "@/components/site/PaperPage";
 import type { Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
-import { readPaper } from "@/lib/paper";
+import { readPaper } from "@/lib/legal";
 
 const PATH = "/plantai/support";
 

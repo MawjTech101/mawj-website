@@ -9,9 +9,9 @@ import { Lit } from "@/components/site/Lit";
 import { Rail } from "@/components/site/Rail";
 import { Scene, type SceneName } from "@/components/site/Scene";
 import { Wave } from "@/components/site/Wave";
-import { HOME } from "@/content/home";
 import { to, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
+import { contentOf } from "@/lib/website";
 import "@/styles/end.css";
 import "@/styles/scene.css";
 import "@/styles/home.css";
@@ -31,12 +31,13 @@ const during = (part: { at: number[]; end: number }, i: number) =>
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = (await params) as { lang: Lang };
-  return pageMeta({ lang, path: "/", title: HOME[lang].title, description: HOME[lang].description, alone: true });
+  const { title, description } = await contentOf("home", lang);
+  return pageMeta({ lang, path: "/", title, description, alone: true });
 }
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = (await params) as { lang: Lang };
-  const t = HOME[lang];
+  const t = await contentOf("home", lang);
 
   return (
     <>
@@ -89,7 +90,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <Image className="plant-logo" src="/plantai/plant-ai-name-beside-on-dark.svg" alt="Plant AI" width={2098} height={790} unoptimized />
             <ol className="part-steps">
               {t.plant.steps.map((step, i) => (
-                <li key={step.name} style={during(PLANT, i)}>
+                <li key={i} style={during(PLANT, i)}>
                   <p>{step.text}</p>
                   {step.premium && <small>{t.plant.premium}</small>}
                 </li>
@@ -119,7 +120,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </h2>
             <ol className="part-steps">
               {t.native.steps.map((step, i) => (
-                <li key={step.name} style={during(NATIVE, i)}>
+                <li key={i} style={during(NATIVE, i)}>
                   <p>{step.text}</p>
                 </li>
               ))}

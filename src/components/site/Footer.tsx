@@ -1,21 +1,17 @@
 import Link from "next/link";
+import type { SharedContent } from "@/content/shared";
 import { to, type Lang } from "@/lib/lang";
 import { EMAIL, LEGAL_NAV, mailto, type NAV } from "@/lib/site";
 import { Edge } from "./Edge";
 import { Logo } from "./Logo";
 
-const WORDS = {
-  en: { mawj: "Mawj", app: "Plant AI", mail: "Write to us", place: "Istanbul, Turkey" },
-  ar: { mawj: "موج", app: "Plant AI", mail: "راسلنا", place: "إسطنبول، تركيا" },
-};
-
 interface FooterProps {
   lang: Lang;
   nav: typeof NAV;
+  t: SharedContent;
 }
 
-export function Footer({ lang, nav }: FooterProps) {
-  const t = WORDS[lang];
+export function Footer({ lang, nav, t }: FooterProps) {
   return (
     <footer className="foot" data-ground="dark">
       <div className="foot-edge">
@@ -23,34 +19,34 @@ export function Footer({ lang, nav }: FooterProps) {
       </div>
       <div className="foot-links">
         <nav aria-labelledby="foot-mawj">
-          <h2 id="foot-mawj">{t.mawj}</h2>
+          <h2 id="foot-mawj">{t.footer.mawj}</h2>
           <ul>
             {nav.map((item) => (
               <li key={item.path}>
-                <Link href={to(lang, item.path)}>{item.label[lang]}</Link>
+                <Link href={to(lang, item.path)}>{t.menu[item.name]}</Link>
               </li>
             ))}
           </ul>
         </nav>
         <nav aria-labelledby="foot-app">
-          <h2 id="foot-app">{t.app}</h2>
+          <h2 id="foot-app">{t.footer.app}</h2>
           <ul>
             {LEGAL_NAV.map((item) => (
               <li key={item.path}>
-                <Link href={to(lang, item.path)}>{item.label[lang]}</Link>
+                <Link href={to(lang, item.path)}>{t.legal[item.name]}</Link>
               </li>
             ))}
           </ul>
         </nav>
         <div>
-          <h2>{t.mail}</h2>
+          <h2>{t.footer.mail}</h2>
           <ul>
             <li>
               <a href={mailto()}>
                 <bdi>{EMAIL}</bdi>
               </a>
             </li>
-            <li>{t.place}</li>
+            <li>{t.footer.place}</li>
           </ul>
         </div>
       </div>
