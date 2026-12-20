@@ -11,8 +11,9 @@ decided by the owner: the cinematic way of codeway.co, with our own identity.
 - **Character.** Proud, plain, alive.
 - **World.** The sea at night. Mawj is Arabic for waves.
 - **Moment.** One wave, a long and calm swell. A thin line on black grows into it, it climbs over the headline, fills the
-  screen and runs out. At the end of the page it comes back. The owner asked for smooth: one broad crest, one slow
-  rhythm, few soft lines. The first version had several crests, and they were too noisy.
+  screen and runs out. At the end of the page it comes back. The owner asked for smooth: the first
+  version had several crests and was too noisy, the second stood almost still. Now one long swell crosses the screen in
+  about ten seconds.
 - **Signature.** Every new part of a page arrives on the front of such a swell, in its own colour.
 
 ## Rules
