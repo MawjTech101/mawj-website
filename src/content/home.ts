@@ -31,7 +31,7 @@ interface HomeContent {
 export const HOME: Both<HomeContent> = {
   en: {
     title: "Mawj, a small studio in Istanbul that makes its own apps",
-    description: "Two engineers and their own apps: Plant AI, which is about to start its test, and Native.",
+    description: "Two engineers and their own apps: Plant AI, which you can test now, and Native.",
     opening: "Every wave starts small.",
     headline: { before: "We make", accent: "our own", after: "apps" },
     below: "Two people in Istanbul. Two apps.",
@@ -54,7 +54,7 @@ export const HOME: Both<HomeContent> = {
       premium: "Part of Premium",
       leafAlt: "Striped leaves of a peacock plant",
       more: "More about Plant AI",
-      status: "The app is finished. The test is about to start.",
+      status: "The app is finished, and its test on Android is running.",
     },
     native: {
       steps: [
@@ -84,7 +84,7 @@ export const HOME: Both<HomeContent> = {
   },
   ar: {
     title: "موج، استوديو صغير في إسطنبول يصنع تطبيقاته بنفسه",
-    description: "مهندسان وتطبيقاتهما: Plant AI الذي يبدأ اختباره قريبًا، وNative.",
+    description: "مهندسان وتطبيقاتهما: Plant AI الذي يمكنك اختباره الآن، وNative.",
     opening: "كل موجة تبدأ صغيرة.",
     headline: { before: "نصنع", accent: "تطبيقاتنا", after: "بأنفسنا" },
     below: "شخصان في إسطنبول. تطبيقان.",
@@ -107,7 +107,7 @@ export const HOME: Both<HomeContent> = {
       premium: "ضمن Premium",
       leafAlt: "أوراق مخططة لنبتة الطاووس",
       more: "المزيد عن Plant AI",
-      status: "التطبيق جاهز. يبدأ اختباره قريبًا.",
+      status: "التطبيق جاهز، واختباره على أندرويد جارٍ الآن.",
     },
     native: {
       steps: [
