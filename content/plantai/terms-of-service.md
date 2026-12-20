@@ -45,8 +45,8 @@ The free plan includes:
 
 Premium includes:
 
-- 30 identifications a month
-- 10 plant diagnoses a month
+- 100 identifications a month
+- 30 plant diagnoses a month
 - 200 Plant Doctor messages a month
 - up to 1,000 saved plants
 - up to 2,000 photos of your plants

@@ -80,8 +80,8 @@ export const PLANT_AI: Both<PlantAiContent> = {
         },
       ],
       limits: [
-        "30 identifications a month",
-        "10 diagnoses a month",
+        "100 identifications a month",
+        "30 diagnoses a month",
         "200 Plant Doctor messages a month",
         "Up to 1,000 plants",
       ],
@@ -163,7 +163,7 @@ export const PLANT_AI: Both<PlantAiContent> = {
           alt: "سؤال عن سبب اسمرار أطراف الأوراق، وجواب Plant Doctor",
         },
       ],
-      limits: ["30 عملية تعرّف في الشهر", "10 تشخيصات في الشهر", "200 رسالة إلى Plant Doctor في الشهر", "حتى 1,000 نبتة"],
+      limits: ["100 عملية تعرّف في الشهر", "30 تشخيصًا في الشهر", "200 رسالة إلى Plant Doctor في الشهر", "حتى 1,000 نبتة"],
       trial: "يبدأ الاشتراك السنوي بفترة تجريبية مجانية مدتها 7 أيام. والسعر يظهر في المتجر.",
     },
     honest: {
