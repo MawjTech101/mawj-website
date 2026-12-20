@@ -107,7 +107,7 @@ export default async function PlantAiPage({ params }: PageProps<"/[lang]/plantai
           {/* The leaf behind it is the photo, these are the app's words about it. */}
           <div className="pa-found" role="img" aria-label={t.heroAlt}>
             <Image src="/plantai/piece-tag.webp" alt="" width={210} height={108} loading="eager" sizes="180px" />
-            <Image src="/plantai/piece-matches.webp" alt="" width={750} height={400} loading="eager" sizes="440px" />
+            <Image src="/plantai/piece-matches.webp" alt="" width={750} height={400} preload sizes="(max-width: 760px) 342px, 440px" />
           </div>
         </div>
       </section>

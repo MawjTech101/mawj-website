@@ -192,7 +192,7 @@
   .bar[data-open] .bar-side {
     position: absolute;
     inset-inline: 0;
-    --glass: rgb(24 16 34 / 0.94);
+    --glass: rgb(24 16 34);
     --glass-2: rgb(255 255 255 / 0.1);
     --on-glass: #fff;
   }

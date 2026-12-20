@@ -77,7 +77,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             alt=""
             width={2000}
             height={1739}
-            sizes="max(100vw, 115vh)"
+            sizes="(max-width: 760px) 160vw, max(100vw, 115vh)"
             loading="eager"
             fetchPriority="low"
           />
@@ -106,7 +106,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             ))}
           </div>
 
-          <Rail label={t.steps} steps={t.plant.steps.map((step, i) => ({ name: step.name, at: PLANT.at[i] }))} end={PLANT.end} />
+          <Rail label={`Plant AI: ${t.steps}`} steps={t.plant.steps.map((step, i) => ({ name: step.name, at: PLANT.at[i] }))} end={PLANT.end} />
         </div>
       </section>
 
@@ -150,7 +150,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </div>
           </div>
 
-          <Rail label={t.steps} steps={t.native.steps.map((step, i) => ({ name: step.name, at: NATIVE.at[i] }))} end={NATIVE.end} />
+          <Rail label={`Native: ${t.steps}`} steps={t.native.steps.map((step, i) => ({ name: step.name, at: NATIVE.at[i] }))} end={NATIVE.end} />
         </div>
       </section>
 

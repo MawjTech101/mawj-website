@@ -11,8 +11,15 @@ import "@/styles/base.css";
 import "@/styles/bar.css";
 import "@/styles/contact.css";
 
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-latin", display: "swap" });
-const tajawal = Tajawal({ weight: ["400", "500", "700"], subsets: ["arabic"], variable: "--font-arabic", display: "swap" });
+// Only what every page needs is loaded ahead. Other letters, and Arabic, come when a page has them.
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-latin", display: "swap" });
+const tajawal = Tajawal({
+  weight: ["400", "500", "700"],
+  subsets: ["arabic"],
+  variable: "--font-arabic",
+  display: "swap",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

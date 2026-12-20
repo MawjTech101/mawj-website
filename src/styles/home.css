@@ -363,9 +363,10 @@ html.motion:lang(ar) .hero-opening {
   animation: come 900ms var(--ease) 1.9s backwards;
 }
 
+/* Not from zero: a browser does not count text as painted that begins invisible. */
 @keyframes say {
   0% {
-    opacity: 0;
+    opacity: 0.02;
   }
   16%,
   78% {

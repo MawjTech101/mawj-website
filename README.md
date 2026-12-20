@@ -13,6 +13,7 @@ npm run build && npm test && npm run lint
 |---|---|
 | `src/content` | All texts, in both languages |
 | `content/plantai` | Privacy, terms and help of Plant AI, the same files as in the app |
+| `content/blog` | Posts. With the first one the blog appears, see its README |
 | `src/app/[lang]` | The pages. English has no prefix, see `next.config.ts` |
 | `src/styles`, `src/components/site` | The design, see `docs/design/unslop.md` |
 | `archive` | Hidden pages, see its README |

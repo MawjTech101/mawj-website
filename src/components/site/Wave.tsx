@@ -15,6 +15,9 @@ const SWELL_AFTER_MS = 1200;
 const SWELL_MS = 1600;
 const SWELL_AGAIN_MS = 700;
 
+/** How far below the window a calm wave gets ready. */
+const NEAR = "100% 0px";
+
 const UNIFORMS = ["size", "time", "draw", "fill", "flood", "mirror", "calm", "leaf"] as const;
 type Uniform = (typeof UNIFORMS)[number];
 
@@ -71,104 +74,124 @@ export function Wave({ kind, floodUntil = 1, tone = "mawj", className }: WavePro
 
   useEffect(() => {
     const canvas = ref.current;
-    const gl = canvas?.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
-    if (!canvas || !gl) return;
-    const at = build(gl);
-    if (!at) return;
+    if (!canvas) return;
+    if (kind === "rise" || kind === "rest") return start(canvas, { kind, floodUntil, tone });
 
-    const still = !document.documentElement.classList.contains("motion");
-    const again = document.documentElement.classList.contains("seen");
-    const pin = canvas.closest("[data-pin]");
-    const start = performance.now();
-    let scale = 1;
-    let frame = 0;
-    let visible = false;
-    let last = 0;
-    let frames = 0;
-    let spent = 0;
-
-    const fit = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO) * scale;
-      const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
-      const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
-      if (canvas.width !== width || canvas.height !== height) {
-        canvas.width = width;
-        canvas.height = height;
-        gl.viewport(0, 0, width, height);
-      }
-      gl.uniform2f(at.size, width, height);
-    };
-
-    const paint = (now: number) => {
-      const age = now - start;
-      const opening = kind === "rise" && !still && !again;
-      const fill = opening
-        ? easeInOut((age - SWELL_AFTER_MS) / SWELL_MS)
-        : kind === "rise" && !still
-          ? easeOut(age / SWELL_AGAIN_MS)
-          : 1;
-      const flood = kind === "rise" && pin && !still ? Math.min(1, progressOf(pin) / floodUntil) : 0;
-      gl.uniform1f(at.time, still ? 7 : 7 + age / 1000);
-      gl.uniform1f(at.draw, opening ? easeInOut(age / DRAW_MS) : 1);
-      gl.uniform1f(at.fill, fill);
-      gl.uniform1f(at.flood, flood);
-      gl.uniform1f(at.mirror, document.documentElement.dir === "rtl" ? 1 : 0);
-      gl.uniform1f(at.calm, kind === "calm" ? 1 : 0);
-      gl.uniform1f(at.leaf, tone === "leaf" ? 1 : 0);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-
-    const loop = (now: number) => {
-      frame = requestAnimationFrame(loop);
-      const took = now - last;
-      last = now;
-      if (took < 200) {
-        frames += 1;
-        spent += took;
-      }
-      if (frames === FRAMES_TO_JUDGE) {
-        if (spent / frames > SLOW_FRAME_MS && scale > MIN_SCALE) {
-          scale = Math.max(MIN_SCALE, scale * 0.75);
-          fit();
-        }
-        frames = 0;
-        spent = 0;
-      }
-      paint(now);
-    };
-
-    const run = () => {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      if (!visible || document.hidden) return;
-      if (still) paint(performance.now());
-      else frame = requestAnimationFrame(loop);
-    };
-
-    const resize = new ResizeObserver(() => {
-      fit();
-      paint(performance.now());
-    });
-    const watch = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      run();
-    });
-
-    fit();
-    paint(performance.now());
-    canvas.dataset.ready = "";
-    resize.observe(canvas);
-    watch.observe(canvas);
-    document.addEventListener("visibilitychange", run);
+    // A wave at the end of a page costs nothing until it is near.
+    let stop: (() => void) | undefined;
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        stop = start(canvas, { kind, floodUntil, tone });
+      },
+      { rootMargin: NEAR },
+    );
+    near.observe(canvas);
     return () => {
-      cancelAnimationFrame(frame);
-      resize.disconnect();
-      watch.disconnect();
-      document.removeEventListener("visibilitychange", run);
+      near.disconnect();
+      stop?.();
     };
   }, [kind, floodUntil, tone]);
 
   return <canvas ref={ref} className={className} aria-hidden="true" />;
+}
+
+function start(canvas: HTMLCanvasElement, { kind, floodUntil, tone }: Required<Omit<WaveProps, "className">>) {
+  const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
+  const at = gl && build(gl);
+  if (!gl || !at) return;
+
+  const still = !document.documentElement.classList.contains("motion");
+  const again = document.documentElement.classList.contains("seen");
+  const pin = canvas.closest("[data-pin]");
+  const begun = performance.now();
+  let scale = 1;
+  let frame = 0;
+  let visible = false;
+  let last = 0;
+  let frames = 0;
+  let spent = 0;
+
+  const fit = () => {
+    const ratio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO) * scale;
+    const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
+    const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+      gl.viewport(0, 0, width, height);
+    }
+    gl.uniform2f(at.size, width, height);
+  };
+
+  const paint = (now: number) => {
+    const age = now - begun;
+    const opening = kind === "rise" && !still && !again;
+    const fill = opening
+      ? easeInOut((age - SWELL_AFTER_MS) / SWELL_MS)
+      : kind === "rise" && !still
+        ? easeOut(age / SWELL_AGAIN_MS)
+        : 1;
+    const flood = kind === "rise" && pin && !still ? Math.min(1, progressOf(pin) / floodUntil) : 0;
+    gl.uniform1f(at.time, still ? 7 : 7 + age / 1000);
+    gl.uniform1f(at.draw, opening ? easeInOut(age / DRAW_MS) : 1);
+    gl.uniform1f(at.fill, fill);
+    gl.uniform1f(at.flood, flood);
+    gl.uniform1f(at.mirror, document.documentElement.dir === "rtl" ? 1 : 0);
+    gl.uniform1f(at.calm, kind === "calm" ? 1 : 0);
+    gl.uniform1f(at.leaf, tone === "leaf" ? 1 : 0);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+
+  const loop = (now: number) => {
+    frame = requestAnimationFrame(loop);
+    const took = now - last;
+    last = now;
+    if (took < 200) {
+      frames += 1;
+      spent += took;
+    }
+    if (frames === FRAMES_TO_JUDGE) {
+      if (spent / frames > SLOW_FRAME_MS && scale > MIN_SCALE) {
+        scale = Math.max(MIN_SCALE, scale * 0.75);
+        fit();
+      }
+      frames = 0;
+      spent = 0;
+    }
+    paint(now);
+  };
+
+  const run = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    if (!visible || document.hidden) return;
+    if (still) paint(performance.now());
+    else frame = requestAnimationFrame(loop);
+  };
+
+  const resize = new ResizeObserver(() => {
+    fit();
+    paint(performance.now());
+  });
+  const watch = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    run();
+  });
+
+  fit();
+  paint(performance.now());
+  canvas.dataset.ready = "";
+  resize.observe(canvas);
+  watch.observe(canvas);
+  document.addEventListener("visibilitychange", run);
+  return () => {
+    cancelAnimationFrame(frame);
+    resize.disconnect();
+    watch.disconnect();
+    document.removeEventListener("visibilitychange", run);
+  };
 }

@@ -27,7 +27,12 @@ decided by the owner: the cinematic way of codeway.co, with our own identity.
   lines.
 - **Motion means something.** The leaf gets smaller because the app takes it in. The phone turns because another screen
   comes. A food is struck out because another one replaces it. Nothing moves only to move, except the water.
-- **Real pictures.** Screens come from the store pictures of the app, photos under CC0. Preview pictures say so.
+- **The scroll answers.** A part that stays in place has a line of steps that fills (`Rail.tsx`). Something moves with
+  every bit of scroll, and the end of a part can be seen coming. A step can be tapped.
+- **Pieces, not phones.** An app shows itself in pieces: the photo, the marker, the list, the reminder (`Scene.tsx`), or
+  on a plate. A whole screen only where the whole day is the point.
+- **The line of the logo** cuts the upper edge of a few pictures with people or stories behind them (`.wave-cut`).
+- **Real pictures.** Their sources are in `pictures.md`. Preview pictures say so.
 - **Words.** What it does, in short sentences. No numbers that we cannot show, no quotes, no prices.
 
 ## How the motion works

@@ -144,16 +144,15 @@ html:lang(ar) .pa-hero h1 {
 }
 
 .motion .pa-found img {
-  animation: found 800ms var(--ease) 500ms backwards;
+  animation: found 900ms var(--ease) backwards;
 }
 
 .motion .pa-found img:last-child {
-  animation-delay: 750ms;
+  animation-duration: 1200ms;
 }
 
 @keyframes found {
   from {
-    opacity: 0;
     transform: translateY(32px);
   }
 }
