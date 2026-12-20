@@ -20,7 +20,7 @@ export default async function NativePage({ params }: PageProps<"/[lang]/native">
 
   return (
     <div className="nt">
-      <section className="nt-hero">
+      <section className="nt-hero" data-ground="light">
         <div className="nt-in nt-hero-in">
           <div>
             <Image className="nt-logo" src="/native/logo.webp" alt="Native" width={470} height={122} loading="eager" />
@@ -38,7 +38,7 @@ export default async function NativePage({ params }: PageProps<"/[lang]/native">
         </div>
       </section>
 
-      <section className="nt-swaps" aria-labelledby="swaps">
+      <section className="nt-swaps" data-ground="dark" aria-labelledby="swaps">
         <Edge />
         <div className="nt-in">
           <h2 id="swaps">{t.swaps.title}</h2>
@@ -55,7 +55,7 @@ export default async function NativePage({ params }: PageProps<"/[lang]/native">
         </div>
       </section>
 
-      <section className="nt-more">
+      <section className="nt-more" data-ground="light">
         <Edge />
         <dl className="nt-in">
           {t.more.map((item) => (

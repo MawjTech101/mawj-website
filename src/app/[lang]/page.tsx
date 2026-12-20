@@ -5,23 +5,29 @@ import type { CSSProperties } from "react";
 import { Edge } from "@/components/site/Edge";
 import { End } from "@/components/site/End";
 import { Lit } from "@/components/site/Lit";
+import { Rail } from "@/components/site/Rail";
+import { Scene, type SceneName } from "@/components/site/Scene";
 import { Wave } from "@/components/site/Wave";
 import { HOME } from "@/content/home";
 import { to, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
 import { JOIN_TEST } from "@/lib/site";
 import "@/styles/end.css";
+import "@/styles/scene.css";
 import "@/styles/home.css";
 
-const SCREENS = ["identify", "today", "diagnose", "doctor"] as const;
-const SCREEN = { width: 828, height: 1639 };
+/**
+ * Each pinned part runs from 0 to 1. Its last stretch belongs to the next part, which slides over it.
+ * The same numbers are in src/styles/home.css.
+ */
+const FLOOD_UNTIL = 0.33;
+const WORDS = { from: 0.3, until: 0.6 };
+const PLANT = { scenes: ["name", "water", "diagnose", "ask"] as SceneName[], at: [0.17, 0.31, 0.45, 0.59], end: 0.72 };
+const NATIVE = { at: [0, 0.17, 0.4], end: 0.63 };
 
-/** Parts of the pinned scroll. The last quarter belongs to the next part, which slides over. */
-const FLOOD_UNTIL = 0.34;
-const WORDS = { from: 0.31, until: 0.68 };
-const SWAPS = [0.14, 0.28, 0.42];
-
-const at = (values: Record<string, number>) => values as CSSProperties;
+/** When a step comes and when it makes room for the next one. */
+const during = (part: { at: number[]; end: number }, i: number) =>
+  ({ "--from": part.at[i], "--until": part.at[i + 1] ?? part.end }) as CSSProperties;
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = (await params) as { lang: Lang };
@@ -34,7 +40,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <section className="hero" data-pin>
+      <section className="hero" data-pin data-ground="dark">
         <div className="hero-stage">
           <div className="hero-first">
             <p className="hero-opening">{t.opening}</p>
@@ -45,7 +51,15 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               <Edge />
             </div>
             <Wave kind="rise" floodUntil={FLOOD_UNTIL} className="hero-wave" />
-            <p className="hero-below">{t.below}</p>
+            <p className="hero-below">
+              <span>{t.below}</span>
+              <a href="#apps">
+                {t.toApps}
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+                  <path d="M8 2v12M3 9l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+            </p>
           </div>
           <div className="hero-statement">
             <Lit lines={t.statement} {...WORDS} />
@@ -53,14 +67,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="plant" data-pin aria-labelledby="plant-title">
+      <section className="plant" id="apps" data-pin data-ground="dark" aria-labelledby="plant-title">
         <Edge />
         <div className="plant-stage">
           <Image
             className="plant-leaf"
             data-land=""
             src="/plantai/leaf-2000.webp"
-            alt={t.plant.leafAlt}
+            alt=""
             width={2000}
             height={1739}
             sizes="max(100vw, 115vh)"
@@ -71,57 +85,72 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             {t.plant.question}
           </h2>
 
-          <div className="plant-side">
+          <div className="part-side">
             <Image className="plant-logo" src="/plantai/plant-ai-name-beside-on-dark.svg" alt="Plant AI" width={2098} height={790} unoptimized />
-            <ol className="plant-steps">
+            <ol className="part-steps">
               {t.plant.steps.map((step, i) => (
-                <li key={step.text} style={at({ "--i": i })}>
+                <li key={step.name} style={during(PLANT, i)}>
                   <p>{step.text}</p>
                   {step.premium && <small>{t.plant.premium}</small>}
                 </li>
               ))}
             </ol>
-            <p className="plant-more">
-              <Link href={to(lang, "/plantai")}>{t.plant.more}</Link>
-            </p>
+            <Link className="text-link" href={to(lang, "/plantai")}>
+              {t.plant.more}
+            </Link>
           </div>
 
-          <div className="phone">
-            <span className="phone-slot" data-slot="" />
-            {SCREENS.map((screen, i) => (
-              <Image
-                key={screen}
-                className="phone-screen"
-                style={at({ "--i": i })}
-                src={`/plantai/screen-${screen}.webp`}
-                alt={t.plant.steps[i].alt}
-                {...SCREEN}
-                sizes="(max-width: 760px) 64vw, 340px"
-              />
+          <div className="part-scenes" data-slot="">
+            {PLANT.scenes.map((scene, i) => (
+              <Scene key={scene} name={scene} alt={t.plant.steps[i].alt} style={during(PLANT, i)} sizes="(max-width: 760px) 64vw, 460px" />
             ))}
           </div>
+
+          <Rail label={t.steps} steps={t.plant.steps.map((step, i) => ({ name: step.name, at: PLANT.at[i] }))} end={PLANT.end} />
         </div>
       </section>
 
-      <section className="native" data-pin aria-labelledby="native-title">
+      <section className="native" data-pin data-ground="light" aria-labelledby="native-title">
         <Edge />
         <div className="native-stage">
-          <div className="native-text">
-            <h2 id="native-title">{t.native.headline}</h2>
-            <ul className="native-swaps">
-              {t.native.swaps.map((swap, i) => (
-                <li key={swap.to} style={at({ "--at": SWAPS[i] })}>
-                  <span className="native-from">{swap.from}</span>
-                  <span className="only-read"> {t.native.swapWord} </span>
-                  <span className="native-to">{swap.to}</span>
+          <div className="part-side">
+            <h2 id="native-title" className="native-logo">
+              <Image src="/native/logo.webp" alt="Native" width={470} height={122} />
+            </h2>
+            <ol className="part-steps">
+              {t.native.steps.map((step, i) => (
+                <li key={step.name} style={during(NATIVE, i)}>
+                  <p>{step.text}</p>
                 </li>
               ))}
-            </ul>
+            </ol>
             <p className="native-note">
-              {t.native.note} <Link href={to(lang, "/native")}>{t.native.more}</Link>
+              {t.native.note}{" "}
+              <Link className="text-link" href={to(lang, "/native")}>
+                {t.native.more}
+              </Link>
             </p>
           </div>
-          <Image className="native-phone" src="/native/preview.webp" alt={t.native.previewAlt} width={990} height={1695} sizes="(max-width: 760px) 56vw, 340px" />
+
+          <div className="part-scenes native-table">
+            <div className="scene" role="img" aria-label={t.native.steps[0].alt} style={during(NATIVE, 0)}>
+              <Image className="plate" src="/native/plate-shakshuka.webp" alt="" width={900} height={900} sizes="440px" />
+              <Image className="native-card" src="/native/piece-breakfast.webp" alt="" width={810} height={279} sizes="360px" />
+            </div>
+            <div className="scene scene-swap" role="img" aria-label={t.native.steps[1].alt} style={during(NATIVE, 1)}>
+              <Image className="plate plate-from" src="/native/plate-quinoa.webp" alt="" width={900} height={900} sizes="440px" />
+              <Image className="plate plate-to" src="/native/plate-bulgur.webp" alt="" width={900} height={900} sizes="440px" />
+              <p className="native-swap">
+                <span>{t.native.swap.from}</span> <b>{t.native.swap.to}</b>
+              </p>
+            </div>
+            <div className="scene" role="img" aria-label={t.native.steps[2].alt} style={during(NATIVE, 2)}>
+              <Image className="plate" src="/native/plate-soup.webp" alt="" width={900} height={900} sizes="440px" />
+              <Image className="native-card" src="/native/piece-log.webp" alt="" width={810} height={171} sizes="360px" />
+            </div>
+          </div>
+
+          <Rail label={t.steps} steps={t.native.steps.map((step, i) => ({ name: step.name, at: NATIVE.at[i] }))} end={NATIVE.end} />
         </div>
       </section>
 

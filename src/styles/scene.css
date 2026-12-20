@@ -1,0 +1,276 @@
+/* Scenes made of pieces of the app. Everything is measured by the width of the scene, so one layout fits every size. */
+
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.02;
+  container-type: inline-size;
+}
+
+.scene img {
+  position: absolute;
+  height: auto;
+}
+
+.scene .sc-photo {
+  left: 6%;
+  top: 4%;
+  width: 72%;
+  aspect-ratio: 751 / 653;
+  border-radius: 5cqw;
+  object-fit: cover;
+}
+
+/* The pieces lie above the photo. */
+.sc-tag,
+.sc-one,
+.sc-two {
+  filter: drop-shadow(0 3cqw 5cqw rgb(0 24 14 / 0.3));
+}
+
+/* The plant marker stands in the photo, its foot on the lower edge, as in the app. */
+.scene .sc-tag {
+  left: 13%;
+  width: 20%;
+  filter: none;
+}
+
+.scene-name .sc-tag {
+  top: 55.9%;
+}
+
+.scene-name .sc-one {
+  left: 36%;
+  top: 52%;
+  width: 60%;
+}
+
+.scene-water .sc-photo {
+  left: 24%;
+  top: 6%;
+  width: 64%;
+  aspect-ratio: 1 / 0.88;
+  object-position: 50% 30%;
+  border-radius: 5cqw 5cqw 0 0;
+}
+
+/* On the green of Plant AI the strip needs an edge of its own. */
+.scene-water .sc-strip {
+  left: 24%;
+  top: 61.1%;
+  width: 64%;
+  border-radius: 0 0 5cqw 5cqw;
+  box-shadow: 0 1px 0 1px rgb(251 246 230 / 0.16);
+}
+
+.scene-water .sc-one {
+  left: 3%;
+  top: 77%;
+  width: 52%;
+}
+
+.scene-water .sc-two {
+  left: 1%;
+  top: 1%;
+  width: 64%;
+}
+
+.scene-remind .sc-photo {
+  left: 12%;
+  top: 8%;
+  width: 70%;
+  aspect-ratio: 1 / 1.14;
+  object-position: 50% 62%;
+}
+
+.scene-remind .sc-one {
+  left: 4%;
+  top: 20%;
+  width: 88%;
+}
+
+.scene-diagnose .sc-photo {
+  left: 4%;
+  width: 74%;
+  object-position: 62% 50%;
+}
+
+.scene-diagnose .sc-tag {
+  left: 11%;
+  top: 57.7%;
+}
+
+.scene-diagnose .sc-one {
+  left: 38%;
+  top: 48%;
+  width: 60%;
+}
+
+.scene-ask .sc-photo {
+  left: 24%;
+  top: 2%;
+  width: 60%;
+  aspect-ratio: 1 / 0.92;
+  object-position: 50% 24%;
+}
+
+.scene-ask .sc-one {
+  left: 36%;
+  top: 47%;
+  width: 58%;
+}
+
+.scene-ask .sc-two {
+  left: 4%;
+  top: 59%;
+  width: 78%;
+}
+
+/* ---------- Plates ---------- */
+
+.plate {
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* ---------- The line of steps ---------- */
+
+.rail {
+  display: none;
+}
+
+.motion .rail {
+  --fill: clamp(0, (var(--p) - var(--start)) / (var(--end) - var(--start)), 1);
+  position: absolute;
+  z-index: 5;
+  inset-inline: max(24px, (100vw - 1200px) / 2);
+  bottom: max(20px, 3.4svh);
+  display: block;
+  color: inherit;
+}
+
+.rail ol {
+  position: relative;
+  height: 52px;
+}
+
+.rail ol::before,
+.rail ol::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 7px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.22;
+}
+
+.rail ol::after {
+  opacity: 1;
+  background: var(--rail, currentColor);
+  transform: scaleX(var(--fill));
+  transform-origin: 0 50%;
+}
+
+[dir="rtl"] .rail ol::after {
+  transform-origin: 100% 50%;
+}
+
+.rail li {
+  --on: clamp(0, (var(--p) - var(--at) + 0.012) / 0.012, 1);
+  position: absolute;
+  top: 0;
+  inset-inline-start: calc(var(--x) * 100%);
+}
+
+.rail button {
+  display: block;
+  min-width: 44px;
+  height: 52px;
+  padding: 26px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: start;
+  cursor: pointer;
+  opacity: calc(0.62 + 0.38 * var(--on));
+}
+
+.rail button::before,
+.rail button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--stage);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.rail button::after {
+  background: var(--rail, currentColor);
+  box-shadow: none;
+  transform: scale(var(--on));
+}
+
+.rail button:hover {
+  opacity: 1;
+}
+
+.rail button[aria-current] {
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .rail button {
+    font-size: 14px;
+  }
+}
+
+/* On a small screen the pieces take more room, so that their words can be read. */
+@media (max-width: 760px) {
+  .scene-name .sc-one,
+  .scene-diagnose .sc-one {
+    left: 30%;
+    width: 68%;
+  }
+
+  .scene-name .sc-one {
+    top: 58%;
+  }
+
+  .scene-name .sc-tag,
+  .scene-diagnose .sc-tag {
+    left: 7.5%;
+    width: 21%;
+  }
+
+  .scene-diagnose .sc-one {
+    top: 50%;
+  }
+
+  .scene-water .sc-one {
+    top: 73%;
+    width: 62%;
+  }
+
+  .scene-water .sc-two {
+    width: 80%;
+  }
+
+  .scene-ask .sc-one {
+    left: 28%;
+    width: 68%;
+  }
+
+  .scene-ask .sc-two {
+    left: 3%;
+    width: 92%;
+  }
+}

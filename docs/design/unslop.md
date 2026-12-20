@@ -21,7 +21,8 @@ decided by the owner: the cinematic way of codeway.co, with our own identity.
   are Native. A part has one world, never two.
 - **One accent on the night:** `#c084fc` for text, `#a855f7` in the water. No gradient text, no coloured shadows, no glow
   outside the wave.
-- **The logo is never drawn again or recoloured.** The bar hides its wordmark on scroll, nothing else.
+- **The logo is never drawn again.** The bar hides its wordmark on scroll. Over a light part of the page the word is dark
+  and the wave has the deeper purple `#5c00c1`, as in the logo file for white ground.
 - **Type.** Space Grotesk and Tajawal, weight 500 at most, 700 for large Arabic. Arabic has no letter spacing and taller
   lines.
 - **Motion means something.** The leaf gets smaller because the app takes it in. The phone turns because another screen

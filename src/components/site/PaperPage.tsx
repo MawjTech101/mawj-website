@@ -36,7 +36,7 @@ export function PaperPage({ lang, path, title, intro = [], sections, children }:
   );
 
   return (
-    <div className="paper">
+    <div className="paper" data-ground="light">
       <nav className="paper-nav" aria-label={t.pages}>
         <Link href={to(lang, "/plantai")}>Plant AI</Link>
         {LEGAL_NAV.map((item) => (

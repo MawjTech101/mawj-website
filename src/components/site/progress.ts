@@ -8,6 +8,8 @@
  */
 const GLIDE_MS = 90;
 const SETTLED = 0.0004;
+/** Share of the pinned scroll that a step needs to come in. */
+const ARRIVED = 0.062;
 
 const values = new WeakMap<Element, number>();
 
@@ -22,20 +24,50 @@ export function progressOf(element: Element): number {
   return values.get(element) ?? 0;
 }
 
+/** Where an element lies inside another one, without the transforms that are on it right now. */
+function place(element: HTMLElement, inside: Element) {
+  let x = 0;
+  let y = 0;
+  for (let at: HTMLElement | null = element; at && at !== inside; at = at.offsetParent as HTMLElement | null) {
+    x += at.offsetLeft;
+    y += at.offsetTop;
+  }
+  return { x, y };
+}
+
 /**
  * A picture that fills the window and lands in a frame: --s, --dx and --dy say how small it gets and how far it goes.
- * [data-land] is the picture, [data-slot] the frame, both inside the same pin.
+ * [data-land] is the picture, the photo inside [data-slot] the frame, both inside the same pin.
  */
 function measureLanding(pin: HTMLElement) {
   const picture = pin.querySelector<HTMLElement>("[data-land]");
-  const slot = pin.querySelector<HTMLElement>("[data-slot]");
+  const slot = pin.querySelector<HTMLElement>("[data-slot] .sc-photo");
   const stage = picture?.offsetParent;
   if (!picture || !slot || !stage) return;
-  const frame = slot.getBoundingClientRect();
-  const around = stage.getBoundingClientRect();
-  picture.style.setProperty("--s", (frame.width / picture.offsetWidth).toFixed(5));
-  picture.style.setProperty("--dx", (frame.left + frame.width / 2 - around.left - around.width / 2).toFixed(1));
-  picture.style.setProperty("--dy", (frame.top + frame.height / 2 - around.top - around.height / 2).toFixed(1));
+  const frame = place(slot, stage);
+  picture.style.setProperty("--s", (slot.offsetWidth / picture.offsetWidth).toFixed(5));
+  picture.style.setProperty("--dx", (frame.x + slot.offsetWidth / 2 - stage.clientWidth / 2).toFixed(1));
+  picture.style.setProperty("--dy", (frame.y + slot.offsetHeight / 2 - stage.clientHeight / 2).toFixed(1));
+}
+
+/** Marks the step that is on the screen, for the eye and for a screen reader. */
+function markStep(pin: HTMLElement, value: number) {
+  const steps = Array.from(pin.querySelectorAll<HTMLElement>("[data-go]"));
+  const current = steps.findLastIndex((step) => value >= Number(step.dataset.go) - 0.012);
+  steps.forEach((step, i) => {
+    if (i === Math.max(0, current)) step.setAttribute("aria-current", "step");
+    else step.removeAttribute("aria-current");
+  });
+}
+
+/** A tap on a step scrolls to it. A little further than its start, so that it has arrived. */
+function goToStep(event: Event) {
+  const step = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-go]") : null;
+  const pin = step?.closest<HTMLElement>("[data-pin]");
+  if (!step || !pin) return;
+  const travel = pin.offsetHeight - window.innerHeight;
+  const top = window.scrollY + pin.getBoundingClientRect().top + travel * (Number(step.dataset.go) + ARRIVED);
+  window.scrollTo({ top, behavior: "smooth" });
 }
 
 export function follow(root: ParentNode): () => void {
@@ -46,6 +78,7 @@ export function follow(root: ParentNode): () => void {
   const apply = (pin: HTMLElement, value: number) => {
     values.set(pin, value);
     pin.style.setProperty("--p", value.toFixed(4));
+    markStep(pin, value);
   };
 
   const tick = (now: number) => {
@@ -78,10 +111,12 @@ export function follow(root: ParentNode): () => void {
   // A reload in the middle of the page starts where it is, without a chase.
   pins.forEach(measureLanding);
   pins.forEach((pin) => apply(pin, target(pin)));
+  document.addEventListener("click", goToStep);
   window.addEventListener("scroll", wake, { passive: true });
   window.addEventListener("resize", resized);
   return () => {
     cancelAnimationFrame(frame);
+    document.removeEventListener("click", goToStep);
     window.removeEventListener("scroll", wake);
     window.removeEventListener("resize", resized);
   };

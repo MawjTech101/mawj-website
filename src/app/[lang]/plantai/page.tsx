@@ -48,7 +48,7 @@ export default async function PlantAiPage({ params }: PageProps<"/[lang]/plantai
 
   return (
     <>
-      <section className="pa-hero">
+      <section className="pa-hero" data-ground="dark">
         <Image className="pa-hero-leaf" src="/plantai/leaf-2000.webp" alt="" fill preload sizes="100vw" />
         <div className="pa-hero-in">
           <div className="pa-hero-text">
@@ -80,7 +80,7 @@ export default async function PlantAiPage({ params }: PageProps<"/[lang]/plantai
         </div>
       </section>
 
-      <section className="pa-free" aria-labelledby="free">
+      <section className="pa-free" data-ground="light" aria-labelledby="free">
         <Edge />
         <div className="pa-in">
           <h2 id="free">{t.free.title}</h2>
@@ -89,7 +89,7 @@ export default async function PlantAiPage({ params }: PageProps<"/[lang]/plantai
         </div>
       </section>
 
-      <section className="pa-premium" aria-labelledby="premium">
+      <section className="pa-premium" data-ground="dark" aria-labelledby="premium">
         <Edge />
         <div className="pa-in pa-premium-in">
           <div>
@@ -105,7 +105,7 @@ export default async function PlantAiPage({ params }: PageProps<"/[lang]/plantai
         </div>
       </section>
 
-      <section className="pa-notes" aria-labelledby="notes">
+      <section className="pa-notes" data-ground="light" aria-labelledby="notes">
         <Edge />
         <div className="pa-in">
           <h2 id="notes">{t.notes.title}</h2>
@@ -123,7 +123,7 @@ export default async function PlantAiPage({ params }: PageProps<"/[lang]/plantai
         </div>
       </section>
 
-      <section className="pa-end" aria-labelledby="test">
+      <section className="pa-end" data-ground="dark" aria-labelledby="test">
         <Wave kind="calm" tone="leaf" className="pa-end-wave" />
         <div className="pa-end-text">
           <h2 id="test">{t.end.title}</h2>

@@ -11,7 +11,7 @@ const WORDS = {
 export function Footer({ lang }: { lang: Lang }) {
   const t = WORDS[lang];
   return (
-    <footer className="foot">
+    <footer className="foot" data-ground="dark">
       <div className="foot-links">
         <nav aria-labelledby="foot-mawj">
           <h2 id="foot-mawj">{t.mawj}</h2>

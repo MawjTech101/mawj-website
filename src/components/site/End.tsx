@@ -11,7 +11,7 @@ interface EndProps {
 /** The last part of a page: the wave of Mawj comes once more and goes down into the footer. */
 export function End({ id, title, children }: EndProps) {
   return (
-    <section className="end" aria-labelledby={id}>
+    <section className="end" data-ground="dark" aria-labelledby={id}>
       <div className="end-still" aria-hidden="true">
         <Edge />
       </div>
