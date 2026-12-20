@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JoinLink } from "@/components/join/JoinLink";
 import { Wave } from "@/components/site/Wave";
 import { CONTACT } from "@/content/contact";
 import { to, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
-import { EMAIL, JOIN_TEST, mailto } from "@/lib/site";
+import { EMAIL, mailto } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = (await params) as { lang: Lang };
@@ -25,8 +26,8 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
           <bdi>{EMAIL}</bdi>
         </a>
         <p className="ct-links">
-          <a href={JOIN_TEST}>{t.links.test}</a>
-          <Link href={to(lang, "/plantai/support")}>{t.links.help}</Link>
+          <JoinLink lang={lang} />
+          <Link href={to(lang, "/plantai/support")}>{t.help}</Link>
         </p>
       </div>
     </section>

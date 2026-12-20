@@ -11,10 +11,13 @@ was on 20 December 2026, so that it can come back. Nothing in this folder is bui
 | `src/app/services`, `src/components/services` | The services | home, for good |
 | `src/app/about`, `src/components/about` | The old page about us, with the timeline | the new `/about` |
 | `src/app/api`, `src/controllers`, `src/services`, `src/lib` | Reading from and writing to the database for these pages | 404 |
+| `src/app/admin`, `src/components/admin`, `src/app/auth`, `src/proxy.ts`, `supabase-*.sql` | The old admin area, which edited these pages, and its database | the list of testers at `/admin` |
 | `public` | Their pictures, and pictures that nothing used | 404 |
 
 To bring something back, move it to the same place outside this folder, put it under `src/app/[lang]` and take its line
 out of `redirects` in `next.config.ts`. The old website as a whole is commit `ce596ee`.
+
+`package.json` here has the packages that the old admin area needs.
 
 Before the texts come back: several claims in them could not be checked, such as "zero hallucination", "90% less
 research time" and "real revenue". `src/components/adam` and `src/app/api/adam` answer everybody without an account and

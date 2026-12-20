@@ -1,21 +1,24 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk } from "next/font/google";
-import { AdminShell } from "./AdminShell";
-import "./admin.css";
+import type { ReactNode } from "react";
+import "@/styles/base.css";
+import "@/styles/admin.css";
 
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-latin", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Mawj admin",
+  title: "Testers | Mawj",
   robots: { index: false, follow: false },
+  referrer: "no-referrer",
 };
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export const viewport: Viewport = { themeColor: "#f7f5fa", colorScheme: "light" };
+
+/** A page for the owner, outside the public website and in English only. */
+export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={spaceGrotesk.variable}>
-      <body className="min-h-screen antialiased">
-        <AdminShell>{children}</AdminShell>
-      </body>
+    <html lang="en" className={`${spaceGrotesk.variable} admin`}>
+      <body>{children}</body>
     </html>
   );
 }

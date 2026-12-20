@@ -13,7 +13,6 @@ interface PlantAiContent {
   description: string;
   headline: string;
   intro: string;
-  join: string;
   status: string;
   heroAlt: string;
   free: { title: string; features: Feature[]; limits: string };
@@ -35,11 +34,10 @@ export const PLANT_AI: Both<PlantAiContent> = {
   en: {
     title: "Plant AI, the app that names your plant and reminds you to water it",
     description:
-      "Plant AI names a plant from a photo, plans its watering and reminds you. The Android test is about to start.",
+      "Plant AI names a plant from a photo, plans its watering and reminds you. The test is about to start.",
     headline: "Find out what it is, then keep it alive",
     intro: "Plant AI names a plant from a photo, plans its watering and reminds you.",
-    join: "Join the Android test",
-    status: "Finished, but not in the stores yet. The Android test is about to start, iPhone comes after it.",
+    status: "Finished, but not in the stores yet. The test is about to start.",
     heroAlt: "The marker 94% match, and the list of plants it could be: peacock plant, rattlesnake plant, zebra plant",
     free: {
       title: "What is free",
@@ -115,16 +113,15 @@ export const PLANT_AI: Both<PlantAiContent> = {
     },
     end: {
       title: "Try it before everyone else",
-      text: "Write us a mail. All you need is an Android phone and a plant.",
+      text: "All you need is a phone and a plant.",
     },
   },
   ar: {
     title: "Plant AI، تطبيق يسمّي نبتتك ويذكّرك بسقيها",
-    description: "يتعرف Plant AI على النبتة من صورة، ويضع خطة لسقيها ويذكّرك بها. يبدأ اختباره على أندرويد قريبًا.",
+    description: "يتعرف Plant AI على النبتة من صورة، ويضع خطة لسقيها ويذكّرك بها. يبدأ اختباره قريبًا.",
     headline: "اعرف ما هي، ثم أبقِها حيّة",
     intro: "يتعرف Plant AI على النبتة من صورة، ويضع خطة لسقيها ويذكّرك بها.",
-    join: "انضم إلى اختبار أندرويد",
-    status: "التطبيق جاهز، لكنه ليس في المتاجر بعد. يبدأ اختباره على أندرويد قريبًا، ثم يأتي دور iPhone.",
+    status: "التطبيق جاهز، لكنه ليس في المتاجر بعد. يبدأ اختباره قريبًا.",
     heroAlt: "علامة تطابق 94%، وقائمة النباتات المحتملة",
     free: {
       title: "المجاني",
@@ -195,7 +192,7 @@ export const PLANT_AI: Both<PlantAiContent> = {
     },
     end: {
       title: "جرّبه قبل الجميع",
-      text: "أرسل إلينا رسالة. كل ما تحتاجه هاتف أندرويد ونبتة.",
+      text: "كل ما تحتاجه هاتف ونبتة.",
     },
     appLanguage: "واجهة التطبيق بالإنجليزية.",
   },

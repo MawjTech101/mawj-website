@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs";
 import type { NextConfig } from "next";
 
 /** The public site lives under app/[lang]. English has no prefix, so "/about" is served from "/en/about". */
-const ENGLISH_WITHOUT_PREFIX = "/:path((?!en$|en/|ar$|ar/|api/|admin|auth/|_next/|.*\\.[a-z0-9]+$).+)";
+const ENGLISH_WITHOUT_PREFIX = "/:path((?!en$|en/|ar$|ar/|admin$|_next/|.*\\.[a-z0-9]+$).+)";
 
 /** The blog appears with its first post, see content/blog/README.md. */
 const hasPosts = readdirSync("content/blog").some((file) => file.endsWith(".md") && file !== "README.md");
@@ -10,9 +10,6 @@ const hasPosts = readdirSync("content/blog").some((file) => file.endsWith(".md")
 const nextConfig: NextConfig = {
   // Allow phones/other devices on the LAN to load dev assets (e.g. http://192.168.1.137:3000)
   allowedDevOrigins: ["192.168.1.137", "192.168.1.*"],
-
-  // Pictures in the admin area come from the storage of the database.
-  images: { remotePatterns: [{ protocol: "https", hostname: "izoqmhazkczvyuokzafg.supabase.co" }] },
 
   // The pages have two root layouts, [lang] and admin, so the 404 page has to bring its own.
   experimental: { globalNotFound: true },
@@ -36,10 +33,19 @@ const nextConfig: NextConfig = {
             { source: "/ar/blog/:path*", destination: "/ar", permanent: false },
           ]),
 
+      // The pages of the old admin area.
+      { source: "/admin/:path+", destination: "/admin", permanent: false },
+
       // One address for every English page.
       { source: "/en", destination: "/", permanent: true },
       { source: "/en/:path*", destination: "/:path*", permanent: true },
     ];
+  },
+
+  /** The list of testers can be changed there, so no other website may show the page inside its own. */
+  async headers() {
+    const headers = [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'" }];
+    return [{ source: "/admin", headers }];
   },
 
   async rewrites() {

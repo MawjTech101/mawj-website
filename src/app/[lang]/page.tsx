@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { JoinLink } from "@/components/join/JoinLink";
 import { Edge } from "@/components/site/Edge";
 import { End } from "@/components/site/End";
 import { Lit } from "@/components/site/Lit";
@@ -11,7 +12,6 @@ import { Wave } from "@/components/site/Wave";
 import { HOME } from "@/content/home";
 import { to, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
-import { JOIN_TEST } from "@/lib/site";
 import "@/styles/end.css";
 import "@/styles/scene.css";
 import "@/styles/home.css";
@@ -156,9 +156,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <End id="test" title={t.opening}>
         <p>{t.end.text}</p>
-        <a className="button" href={JOIN_TEST}>
-          {t.end.action}
-        </a>
+        <JoinLink lang={lang} className="button" />
         <p className="end-status">{t.plant.status}</p>
       </End>
     </>

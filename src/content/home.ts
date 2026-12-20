@@ -25,13 +25,13 @@ interface HomeContent {
     more: string;
   };
   steps: string;
-  end: { text: string; action: string };
+  end: { text: string };
 }
 
 export const HOME: Both<HomeContent> = {
   en: {
     title: "Mawj, a small studio in Istanbul that makes its own apps",
-    description: "Two engineers and their own apps: Plant AI, which is about to start its Android test, and Native.",
+    description: "Two engineers and their own apps: Plant AI, which is about to start its test, and Native.",
     opening: "Every wave starts small.",
     headline: { before: "We make", accent: "our own", after: "apps" },
     below: "Two people in Istanbul. Two apps.",
@@ -54,7 +54,7 @@ export const HOME: Both<HomeContent> = {
       premium: "Part of Premium",
       leafAlt: "Striped leaves of a peacock plant",
       more: "More about Plant AI",
-      status: "The app is finished. The Android test is about to start, iPhone comes after it.",
+      status: "The app is finished. The test is about to start.",
     },
     native: {
       steps: [
@@ -79,13 +79,12 @@ export const HOME: Both<HomeContent> = {
       more: "More about Native",
     },
     end: {
-      text: "Ours starts with a test. Plant AI is looking for its first people with an Android phone.",
-      action: "Join the Android test",
+      text: "Ours starts with a test. Plant AI is looking for the first people to try it.",
     },
   },
   ar: {
     title: "موج، استوديو صغير في إسطنبول يصنع تطبيقاته بنفسه",
-    description: "مهندسان وتطبيقاتهما: Plant AI الذي يبدأ اختباره على أندرويد قريبًا، وNative.",
+    description: "مهندسان وتطبيقاتهما: Plant AI الذي يبدأ اختباره قريبًا، وNative.",
     opening: "كل موجة تبدأ صغيرة.",
     headline: { before: "نصنع", accent: "تطبيقاتنا", after: "بأنفسنا" },
     below: "شخصان في إسطنبول. تطبيقان.",
@@ -108,7 +107,7 @@ export const HOME: Both<HomeContent> = {
       premium: "ضمن Premium",
       leafAlt: "أوراق مخططة لنبتة الطاووس",
       more: "المزيد عن Plant AI",
-      status: "التطبيق جاهز. يبدأ اختباره على أندرويد قريبًا، ثم يأتي دور iPhone.",
+      status: "التطبيق جاهز. يبدأ اختباره قريبًا.",
     },
     native: {
       steps: [
@@ -133,8 +132,7 @@ export const HOME: Both<HomeContent> = {
       more: "المزيد عن Native",
     },
     end: {
-      text: "وموجتنا تبدأ باختبار: يبحث Plant AI عن أول من يجربه على هاتف أندرويد.",
-      action: "انضم إلى اختبار أندرويد",
+      text: "وموجتنا تبدأ باختبار: يبحث Plant AI عن أول من يجربه.",
     },
   },
 };

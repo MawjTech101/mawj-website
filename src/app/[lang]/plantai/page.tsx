@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { JoinLink } from "@/components/join/JoinLink";
 import { Edge } from "@/components/site/Edge";
 import { Scene } from "@/components/site/Scene";
 import { TurnCard } from "@/components/site/TurnCard";
@@ -9,7 +10,6 @@ import { Wave } from "@/components/site/Wave";
 import { PLANT_AI, type Feature } from "@/content/plantai";
 import { to, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
-import { JOIN_TEST } from "@/lib/site";
 import "@/styles/scene.css";
 import "@/styles/cards.css";
 import "@/styles/plantai.css";
@@ -97,9 +97,7 @@ export default async function PlantAiPage({ params }: PageProps<"/[lang]/plantai
             />
             <h1>{t.headline}</h1>
             <p className="pa-intro">{t.intro}</p>
-            <a className="button pa-button" href={JOIN_TEST}>
-              {t.join}
-            </a>
+            <JoinLink lang={lang} className="button pa-button" />
             <p className="pa-status">
               {t.status} {t.appLanguage}
             </p>
@@ -169,9 +167,7 @@ export default async function PlantAiPage({ params }: PageProps<"/[lang]/plantai
         <div className="pa-end-text">
           <h2 id="test">{t.end.title}</h2>
           <p>{t.end.text}</p>
-          <a className="button pa-button" href={JOIN_TEST}>
-            {t.join}
-          </a>
+          <JoinLink lang={lang} className="button pa-button" />
         </div>
       </section>
     </>

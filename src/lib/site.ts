@@ -24,6 +24,3 @@ export const LEGAL_NAV: { path: string; label: Both<string> }[] = [
 export function mailto(subject?: string): string {
   return subject ? `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}` : `mailto:${EMAIL}`;
 }
-
-/** One subject in English, so that all mails about the test end up together. */
-export const JOIN_TEST = mailto("Join the Android test");

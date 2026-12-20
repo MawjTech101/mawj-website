@@ -1,0 +1,458 @@
+/* Joining the test: a sheet of the cream paper of Plant AI, as a panel over every page and on /plantai/test. */
+
+.join,
+.jp-panel {
+  --ink: var(--leaf-deep);
+  --ink-2: #47604f;
+  --line: rgb(3 62 43 / 0.2);
+  background: var(--leaf-cream);
+  color: var(--ink);
+  color-scheme: light;
+}
+
+.join {
+  width: min(560px, 100vw - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 32px;
+}
+
+.join::backdrop {
+  background: rgb(6 4 10 / 0.72);
+}
+
+html:has(.join[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.motion .join[open] {
+  animation: sheet-in 420ms var(--ease);
+}
+
+.motion .join[open]::backdrop {
+  animation: shade-in 260ms ease-out;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@keyframes shade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.join-in {
+  position: relative;
+  padding: 32px;
+}
+
+.join-close {
+  position: absolute;
+  inset-block-start: 24px;
+  inset-inline-end: 24px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.join-close:hover {
+  background: rgb(3 62 43 / 0.08);
+}
+
+/* ---------- The form ---------- */
+
+.jn {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.jn h2,
+html:lang(ar) .jn h2 {
+  font-size: clamp(32px, 5vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+html:lang(ar) .jn h2 {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.jn fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.jn legend {
+  padding: 0;
+  font-size: 20px;
+}
+
+.jn h2 + fieldset legend {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+.jn-phones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.jn-phone {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  height: 252px;
+  padding: 20px 20px 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #efe8d1;
+  cursor: pointer;
+  transition: background-color 260ms var(--ease), color 260ms var(--ease);
+}
+
+.jn-phone:hover {
+  background: #e7dfc3;
+}
+
+.jn-phone:has(:checked) {
+  background: var(--leaf-deep);
+  color: var(--leaf-cream);
+}
+
+.jn-phone:has(:focus-visible) {
+  outline: 2px solid var(--leaf-deep);
+  outline-offset: 3px;
+}
+
+/* The whole card is the choice. */
+.jn-phone input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.jn-name {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+html:lang(ar) .jn-name {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.jn-when {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.jn-phone:has(:checked) .jn-when {
+  color: #cfdcc6;
+}
+
+/* A phone, asleep until it is chosen. */
+.jn-shape {
+  position: relative;
+  display: block;
+  width: 136px;
+  max-width: 100%;
+  height: 262px;
+  margin: 24px auto 0;
+  padding-top: 18px;
+  overflow: hidden;
+  border: 4px solid #17211b;
+  border-radius: 26px;
+  background: #17211b;
+  translate: 0 14px;
+  transition: translate 420ms var(--ease), background-color 260ms var(--ease);
+}
+
+.jn-shape::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 7px;
+  left: 50%;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  border-radius: 9px;
+  background: #3a463e;
+  translate: -50% 0;
+}
+
+.jn-shape[data-phone="iphone"]::before {
+  width: 38px;
+  height: 11px;
+}
+
+.jn-shape img {
+  width: 100%;
+  opacity: 0;
+  transition: opacity 420ms var(--ease);
+}
+
+.jn-phone:has(:checked) .jn-shape,
+.jn-thanks .jn-shape {
+  background: #f6f6f3;
+  translate: 0 0;
+}
+
+.jn-phone:has(:checked) .jn-shape::before,
+.jn-thanks .jn-shape::before {
+  background: #17211b;
+}
+
+.jn-phone:has(:checked) img,
+.jn-thanks img {
+  opacity: 1;
+}
+
+/* The address comes after the choice. */
+.jn-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-inline: -6px;
+  opacity: 0;
+  transition: grid-template-rows 420ms var(--ease), opacity 260ms ease-out;
+}
+
+.jn-fold[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* Room for the ring around the field, which would be cut off otherwise. */
+.jn-rest {
+  min-height: 0;
+  padding-inline: 6px;
+  overflow: hidden;
+}
+
+.jn-label {
+  display: block;
+  padding-top: 24px;
+  font-weight: 500;
+}
+
+.jn-email {
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin-top: 8px;
+  padding-inline: 18px;
+  border: 1.5px solid #6d8375;
+  border-radius: 16px;
+  background: #fffdf6;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+}
+
+.jn-email[aria-invalid] {
+  border-color: #a3341c;
+}
+
+.jn :focus-visible,
+.join-close:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: 2px;
+}
+
+.jn-email:focus-visible {
+  border-radius: 16px;
+}
+
+.jn-hint,
+.jn-use {
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+.jn-hint {
+  margin-top: 8px;
+}
+
+.jn-problem {
+  color: #8f2a14;
+  font-weight: 500;
+}
+
+.jn-problem:not(:empty) {
+  margin-top: 12px;
+}
+
+.jn .button {
+  min-width: 152px;
+  margin-top: 20px;
+  border: 0;
+  background: var(--ink);
+  color: var(--leaf-cream);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.jn .button:hover {
+  background: #0b5a40;
+}
+
+.jn .button[aria-disabled] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.jn-use {
+  margin-block: 16px 4px;
+}
+
+.jn-use a,
+.jn-problem a {
+  color: inherit;
+}
+
+/* ---------- The thank-you ---------- */
+
+.jn-thanks {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.jn-thanks .jn-shape {
+  height: 190px;
+  margin-top: 0;
+  border-bottom: 0;
+  border-radius: 26px 26px 0 0;
+}
+
+.jn-thanks h2 {
+  width: 100%;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  outline: none;
+}
+
+.jn-thanks p {
+  max-width: 40ch;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- The page, on the first screen of Plant AI (plantai.css) ---------- */
+
+.jp-in {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 496px);
+  gap: 24px 80px;
+  align-items: center;
+  width: var(--page);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-block: 112px calc(64px + clamp(36px, 8vw, 120px));
+}
+
+.jp-panel {
+  padding: 32px;
+  border-radius: 32px;
+}
+
+@media (max-width: 900px) {
+  .jp-in {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+}
+
+@media (max-width: 600px) {
+  /* From the edge where the thumb is. */
+  .join {
+    width: 100%;
+    max-height: calc(100dvh - 12px);
+    margin-bottom: 0;
+    border-radius: 28px 28px 0 0;
+  }
+
+  .join-in {
+    padding: 24px 20px max(20px, env(safe-area-inset-bottom));
+  }
+
+  .join-close {
+    inset-block-start: 16px;
+    inset-inline-end: 12px;
+  }
+
+  .jp-panel {
+    margin-inline: -8px;
+    padding: 24px 20px;
+    border-radius: 28px;
+  }
+
+  .jn-phones {
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .jn-phone {
+    height: 206px;
+    padding: 16px 16px 0;
+    border-radius: 20px;
+  }
+
+  .jn-name {
+    font-size: 23px;
+  }
+
+  .jn-shape {
+    margin-top: 18px;
+  }
+
+  .jn .button {
+    width: 100%;
+  }
+}
+
+/* A low window, such as a phone on its side or with the keyboard open. */
+@media (max-height: 700px) {
+  .jn-phone {
+    height: 148px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jn-fold,
+  .jn-phone,
+  .jn-shape,
+  .jn-shape img {
+    transition: none;
+  }
+}

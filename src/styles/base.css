@@ -1,4 +1,4 @@
-/* The public site. The admin area has its own stylesheet (src/app/admin/admin.css). */
+/* Every page. The list of testers turns it light in admin.css. */
 
 :root {
   --night: #0a0710;

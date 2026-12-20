@@ -32,6 +32,9 @@ decided by the owner: the cinematic way of codeway.co, with our own identity.
   every bit of scroll, and the end of a part can be seen coming. A step can be tapped.
 - **Pieces, not phones.** An app shows itself in pieces: the photo, the marker, the list, the reminder (`Scene.tsx`), or
   on a plate. A whole screen only where the whole day is the point.
+- **Joining the test.** A sheet of cream paper. Two sleeping phones, told apart by their cameras and not by the logos of
+  others. The one that is chosen wakes up with the app on it, and only then the address is asked for.
+- **The list of testers** (`/admin`) is a tool: light, no motion, one line for each person.
 - **The line of the logo** cuts the upper edge of a few pictures with people or stories behind them (`.wave-cut`).
 - **Real pictures.** Their sources are in `pictures.md`. Preview pictures say so.
 - **Words.** What it does, in short sentences. No numbers that we cannot show, no quotes, no prices.
@@ -60,4 +63,4 @@ Signs of the method's list, and what became of them:
 | A loading screen of two seconds on every visit | an opening, once per visit, over a page that is already there |
 | English in the HTML also for Arabic readers, then swapped | `/ar`, its own pages, right to left from the first byte |
 | Links to accounts that do not exist or belong to others | gone |
-| A contact form that only pretended to send | the address |
+| A contact form that only pretended to send | the address, and a sign-up for the test that says so when it did not arrive |

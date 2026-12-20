@@ -8,6 +8,7 @@ const PATHS = [
   "/",
   ...NAV.map((item) => item.path),
   ...(POSTS.length > 0 ? ["/blog", ...POSTS] : []),
+  "/plantai/test",
   ...LEGAL_NAV.map((item) => item.path),
 ];
 

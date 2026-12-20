@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Tajawal } from "next/font/google";
 import { notFound } from "next/navigation";
+import { JoinDialog } from "@/components/join/JoinDialog";
 import { Bar } from "@/components/site/Bar";
 import { BEFORE_PAINT, Follow } from "@/components/site/Follow";
 import { Footer } from "@/components/site/Footer";
@@ -10,6 +11,7 @@ import { BLOG_NAV, EMAIL, NAV, SITE_URL } from "@/lib/site";
 import "@/styles/base.css";
 import "@/styles/bar.css";
 import "@/styles/contact.css";
+import "@/styles/join.css";
 
 // Only what every page needs is loaded ahead. Other letters, and Arabic, come when a page has them.
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-latin", display: "swap" });
@@ -63,6 +65,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
         <Bar lang={lang} nav={nav} />
         <main id="main">{children}</main>
         <Footer lang={lang} nav={nav} />
+        <JoinDialog lang={lang} />
         <Follow />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ORGANIZATION }} />
       </body>
