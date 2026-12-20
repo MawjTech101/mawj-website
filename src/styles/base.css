@@ -1,0 +1,205 @@
+/* The public site. The admin area has its own stylesheet (src/app/admin/admin.css). */
+
+:root {
+  --night: #0a0710;
+  --night-raised: #17111f;
+  --text: #f6f2fb;
+  --text-2: #bdb4c9;
+  --purple: #a855f7;      /* Mawj */
+  --purple-text: #c084fc; /* the same purple as text on the dark: 4.5 to 1 and more */
+
+  --leaf-deep: #033e2b;   /* Plant AI, from its logo files */
+  --leaf-cream: #fbf6e6;
+  --leaf-light: #c1ea87;
+
+  --market: #f7f4ea;      /* Native */
+  --market-ink: #1c241e;
+  --market-green: #0a7a52;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --page: min(1200px, 100vw - 48px);
+  --p: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--night);
+  color: var(--text);
+  color-scheme: dark;
+  font-family: var(--font-latin), system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+}
+
+html:lang(ar) {
+  font-family: var(--font-arabic), var(--font-latin), system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--purple-text);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--purple);
+  color: #fff;
+}
+
+.accent {
+  color: var(--purple-text);
+}
+
+.skip {
+  position: fixed;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 60;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--text);
+  color: var(--night);
+  translate: 0 -200%;
+}
+
+.skip:focus {
+  translate: 0 0;
+}
+
+.only-read {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--night);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.button:hover {
+  background: #e6d6fb;
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+/* The front of a wave: each part arrives on one. */
+.edge {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: clamp(36px, 8vw, 120px);
+  color: inherit;
+  fill: currentColor;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.edge-back {
+  opacity: 0.3;
+}
+
+[dir="rtl"] .edge {
+  scale: -1 1;
+}
+
+.motion .edge {
+  animation: land linear both;
+  animation-timeline: view(block);
+  animation-range: cover 5% cover 100%;
+}
+
+@keyframes land {
+  from {
+    transform: scaleY(1.15);
+  }
+  to {
+    transform: scaleY(0.35);
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .motion .edge {
+    animation: none;
+  }
+}

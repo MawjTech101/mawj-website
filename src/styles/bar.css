@@ -1,0 +1,287 @@
+/* A bar of dark glass. It works on every part of the page, the light one too. */
+.bar {
+  position: fixed;
+  inset-block-start: max(16px, env(safe-area-inset-top));
+  inset-inline: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 20px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 999px;
+  background: rgb(24 16 34 / 0.74);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1;
+  pointer-events: auto;
+}
+
+[dir="rtl"] .bar-row {
+  padding: 6px 20px 6px 6px;
+}
+
+.motion:not(.seen) .bar:has(~ main .hero) .bar-row {
+  animation: bar-in 700ms var(--ease) 1.9s both;
+}
+
+@keyframes bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+.bar-logo {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  overflow: hidden;
+}
+
+.bar-logo svg {
+  flex: none;
+  width: auto;
+  max-width: none;
+  height: 22px;
+}
+
+/* The wordmark folds away on scroll. 46 of 111 units of the logo are the wave. */
+.bar-logo {
+  width: 91px;
+  transition: width 420ms var(--ease);
+}
+
+.bar[data-folded] .bar-logo {
+  width: 38px;
+}
+
+.bar-logo .logo-word {
+  transition: opacity 240ms var(--ease);
+}
+
+.bar[data-folded] .logo-word {
+  opacity: 0;
+}
+
+/* The logo keeps its own direction in Arabic. */
+.bar-logo {
+  direction: ltr;
+}
+
+.bar-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline: 12px 8px;
+}
+
+.bar-nav a {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: #d9d1e3;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 160ms var(--ease), background-color 160ms var(--ease);
+}
+
+.bar-nav a:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.bar-nav a[aria-current] {
+  color: #fff;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.bar-lang-long {
+  display: none;
+}
+
+.bar-lang:lang(ar) {
+  font-family: var(--font-arabic), sans-serif;
+}
+
+.bar-lang:lang(en) {
+  font-family: var(--font-latin), sans-serif;
+}
+
+.bar-test {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--night);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease);
+}
+
+.bar-test:hover {
+  background: #e6d6fb;
+}
+
+.bar-toggle {
+  display: none;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .bar-row {
+    width: calc(100vw - 32px);
+    flex-wrap: wrap;
+    justify-content: space-between;
+    border-radius: 29px;
+  }
+
+  .bar-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .bar-logo {
+    margin-inline-end: auto;
+  }
+
+  .bar-nav {
+    display: none;
+    order: 5;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 4px 0 10px;
+    padding-inline: 0 14px;
+  }
+
+  [dir="rtl"] .bar-nav {
+    padding-inline: 0 14px;
+  }
+
+  .bar[data-open] .bar-nav {
+    display: flex;
+  }
+
+  .bar[data-open] .bar-row {
+    background: rgb(24 16 34 / 0.94);
+  }
+
+  .bar-nav a {
+    height: 52px;
+    padding: 0;
+    font-size: 20px;
+  }
+
+  .bar-nav a:hover,
+  .bar-nav a[aria-current] {
+    background: none;
+  }
+
+  .bar-nav a[aria-current] {
+    color: var(--purple-text);
+  }
+
+  .bar-lang-short {
+    display: none;
+  }
+
+  .bar-lang-long {
+    display: inline;
+  }
+}
+
+@media (max-width: 380px) {
+  .bar-test {
+    padding: 0 14px;
+  }
+
+  .bar-toggle {
+    padding: 0 12px;
+  }
+}
+
+/* The end of every page */
+.foot {
+  position: relative;
+  z-index: 3;
+  padding: 72px 0 32px;
+  background: var(--night);
+  color: var(--text);
+}
+
+.foot-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 32px;
+  width: var(--page);
+  margin-inline: auto;
+}
+
+.foot h2 {
+  margin-bottom: 8px;
+  color: var(--text-2);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.foot li {
+  min-height: 36px;
+  font-size: 17px;
+  line-height: 36px;
+}
+
+.foot a {
+  text-decoration: none;
+}
+
+.foot a:hover {
+  text-decoration: underline;
+}
+
+.foot-logo {
+  width: var(--page);
+  height: auto;
+  margin: 80px auto 24px;
+}
+
+.foot-year {
+  width: var(--page);
+  margin-inline: auto;
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+@media (max-width: 760px) {
+  .foot-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .foot-links > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .foot-logo {
+    margin-top: 56px;
+  }
+}

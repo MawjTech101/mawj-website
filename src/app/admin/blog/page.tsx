@@ -52,7 +52,6 @@ export default function AdminBlogPage() {
   const [importing, setImporting] = useState(false);
 
   const load = useCallback(async () => {
-    setLoading(true);
     try {
       const data = await fetchTable<BlogPost>(
         "blog_posts",

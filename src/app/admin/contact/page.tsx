@@ -17,7 +17,6 @@ export default function AdminContactPage() {
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
-    setLoading(true);
     try {
       const data = await fetchTable<ContactSubmission>("contact_submissions", "created_at", false);
       setSubmissions(data);
@@ -27,7 +26,12 @@ export default function AdminContactPage() {
     setLoading(false);
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    const open = async () => {
+      await load();
+    };
+    void open();
+  }, [load]);
 
   async function handleDelete(sub: ContactSubmission) {
     if (!confirm(`Delete message from "${sub.name}"?`)) return;

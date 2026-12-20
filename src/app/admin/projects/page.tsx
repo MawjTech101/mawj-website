@@ -52,7 +52,6 @@ export default function AdminProjectsPage() {
   const imagesInputRef = useRef<HTMLInputElement>(null);
 
   const load = useCallback(async () => {
-    setLoading(true);
     try {
       const data = await fetchTable<Project>("projects", "order", true);
       setProjects(data);
@@ -62,7 +61,12 @@ export default function AdminProjectsPage() {
     setLoading(false);
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    const open = async () => {
+      await load();
+    };
+    void open();
+  }, [load]);
 
   function openCreate() {
     setEditing(null);

@@ -51,7 +51,12 @@ export default function AdminFoundersPage() {
     setLoadingM(false);
   }, []);
 
-  useEffect(() => { loadFounders(); loadMilestones(); }, [loadFounders, loadMilestones]);
+  useEffect(() => {
+    const open = async () => {
+      await Promise.all([loadFounders(), loadMilestones()]);
+    };
+    void open();
+  }, [loadFounders, loadMilestones]);
 
   /* Founder handlers */
   function openCreateF() { setEditingF(null); setFormF(EMPTY_FOUNDER); setExpertiseInput(""); setModalF(true); }

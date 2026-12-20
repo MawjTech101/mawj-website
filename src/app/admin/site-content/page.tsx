@@ -20,7 +20,6 @@ export default function AdminSiteContentPage() {
   const supabase = createSupabaseBrowserClient();
 
   const load = useCallback(async () => {
-    setLoading(true);
     const { data } = await supabase.from("site_content").select("*").order("key");
     const entries = (data ?? []) as ContentEntry[];
     setEntries(entries);
@@ -32,7 +31,12 @@ export default function AdminSiteContentPage() {
     setLoading(false);
   }, [supabase]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    const open = async () => {
+      await load();
+    };
+    void open();
+  }, [load]);
 
   async function handleSave(key: string) {
     setSaving(key);

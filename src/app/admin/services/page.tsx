@@ -27,7 +27,6 @@ export default function AdminServicesPage() {
   const [capInput, setCapInput] = useState("");
 
   const load = useCallback(async () => {
-    setLoading(true);
     try {
       const data = await fetchTable<Service>("services", "order", true);
       setServices(data);
@@ -37,7 +36,12 @@ export default function AdminServicesPage() {
     setLoading(false);
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    const open = async () => {
+      await load();
+    };
+    void open();
+  }, [load]);
 
   function openCreate() {
     setEditing(null);

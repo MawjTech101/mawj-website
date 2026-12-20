@@ -1,0 +1,62 @@
+import type { Metadata, Viewport } from "next";
+import { Space_Grotesk, Tajawal } from "next/font/google";
+import { notFound } from "next/navigation";
+import { Bar } from "@/components/site/Bar";
+import { BEFORE_PAINT, Follow } from "@/components/site/Follow";
+import { Footer } from "@/components/site/Footer";
+import { LANGS, dirOf, isLang } from "@/lib/lang";
+import { EMAIL, SITE_URL } from "@/lib/site";
+import "@/styles/base.css";
+import "@/styles/bar.css";
+import "@/styles/contact.css";
+
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-latin", display: "swap" });
+const tajawal = Tajawal({ weight: ["400", "500", "700"], subsets: ["arabic"], variable: "--font-arabic", display: "swap" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Mawj", template: "%s | Mawj" },
+  applicationName: "Mawj",
+};
+
+export const viewport: Viewport = { themeColor: "#0a0710", colorScheme: "dark" };
+
+/** What search engines are told about Mawj. */
+const ORGANIZATION = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Mawj",
+  alternateName: "موج",
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo.svg`,
+  email: EMAIL,
+});
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return LANGS.map((lang) => ({ lang }));
+}
+
+const SKIP = { en: "Skip to the content", ar: "انتقل إلى المحتوى" };
+
+export default async function SiteLayout({ children, params }: LayoutProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+
+  return (
+    <html lang={lang} dir={dirOf(lang)} className={`${spaceGrotesk.variable} ${tajawal.variable}`} suppressHydrationWarning>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }} />
+        <a className="skip" href="#main">
+          {SKIP[lang]}
+        </a>
+        <Bar lang={lang} />
+        <main id="main">{children}</main>
+        <Footer lang={lang} />
+        <Follow />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ORGANIZATION }} />
+      </body>
+    </html>
+  );
+}
