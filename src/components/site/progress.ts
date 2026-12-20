@@ -60,14 +60,26 @@ function markStep(pin: HTMLElement, value: number) {
   });
 }
 
+function scrollToProgress(inside: HTMLElement, progress: number) {
+  const pin = inside.closest<HTMLElement>("[data-pin]");
+  if (!pin) return;
+  const travel = pin.offsetHeight - window.innerHeight;
+  window.scrollTo({ top: window.scrollY + pin.getBoundingClientRect().top + travel * progress, behavior: "smooth" });
+}
+
+const closest = (event: Event, selector: string) =>
+  event.target instanceof Element ? event.target.closest<HTMLElement>(selector) : null;
+
 /** A tap on a step scrolls to it. A little further than its start, so that it has arrived. */
 function goToStep(event: Event) {
-  const step = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-go]") : null;
-  const pin = step?.closest<HTMLElement>("[data-pin]");
-  if (!step || !pin) return;
-  const travel = pin.offsetHeight - window.innerHeight;
-  const top = window.scrollY + pin.getBoundingClientRect().top + travel * (Number(step.dataset.go) + ARRIVED);
-  window.scrollTo({ top, behavior: "smooth" });
+  const step = closest(event, "[data-go]");
+  if (step) scrollToProgress(step, Number(step.dataset.go) + ARRIVED);
+}
+
+/** The browser takes a pinned part for visible, whatever it shows. [data-seen-at] says where a link can be seen. */
+function showFocused(event: Event) {
+  const link = closest(event, "[data-seen-at]");
+  if (link?.matches(":focus-visible")) scrollToProgress(link, Number(link.dataset.seenAt));
 }
 
 export function follow(root: ParentNode): () => void {
@@ -112,11 +124,13 @@ export function follow(root: ParentNode): () => void {
   pins.forEach(measureLanding);
   pins.forEach((pin) => apply(pin, target(pin)));
   document.addEventListener("click", goToStep);
+  document.addEventListener("focusin", showFocused);
   window.addEventListener("scroll", wake, { passive: true });
   window.addEventListener("resize", resized);
   return () => {
     cancelAnimationFrame(frame);
     document.removeEventListener("click", goToStep);
+    document.removeEventListener("focusin", showFocused);
     window.removeEventListener("scroll", wake);
     window.removeEventListener("resize", resized);
   };

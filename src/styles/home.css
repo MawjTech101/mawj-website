@@ -136,6 +136,8 @@ html:lang(ar) .hero-statement {
   --stage: var(--leaf-deep);
   --rail: var(--leaf-light);
   z-index: 1;
+  /* "See the apps" leads to the whole part, not to a part below the bar. */
+  scroll-margin-top: -96px;
   background: var(--leaf-deep);
   color: var(--leaf-deep);
 }
@@ -387,6 +389,8 @@ html.motion:lang(ar) .hero-opening {
   inset-inline: max(24px, (100vw - 1200px) / 2);
   width: auto;
   padding-block: 88px 24px;
+  /* It lies over the first screen before it can be seen, and must not take the click on the link there. */
+  pointer-events: none;
 }
 
 .motion .lit {

@@ -53,7 +53,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <Wave kind="rise" floodUntil={FLOOD_UNTIL} className="hero-wave" />
             <p className="hero-below">
               <span>{t.below}</span>
-              <a href="#apps">
+              <a href="#apps" data-seen-at="0">
                 {t.toApps}
                 <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
                   <path d="M8 2v12M3 9l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
