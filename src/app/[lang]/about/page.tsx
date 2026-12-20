@@ -10,6 +10,8 @@ import "@/styles/cards.css";
 import "@/styles/end.css";
 import "@/styles/about.css";
 
+const ARABIC = /[\u0600-\u06ff]/;
+
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = (await params) as { lang: Lang };
   return pageMeta({ lang, path: "/about", title: ABOUT[lang].title, description: ABOUT[lang].description });
@@ -39,7 +41,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         <dl className="ab-facts">
           {t.facts.map((fact) => (
             <div key={fact.title}>
-              <dt>{fact.title}</dt>
+              <dt lang={ARABIC.test(fact.title) ? "ar" : undefined}>{fact.title}</dt>
               <dd>{fact.text}</dd>
             </div>
           ))}

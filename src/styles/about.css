@@ -80,10 +80,13 @@ html:lang(ar) .ab-people h2 {
 
 .ab-facts dt {
   margin-bottom: 4px;
-  font-family: var(--font-latin), var(--font-arabic), sans-serif;
   font-size: 26px;
   font-weight: 500;
   line-height: 1.4;
+}
+
+.ab-facts dt:lang(ar) {
+  font-family: var(--font-arabic), sans-serif;
 }
 
 .ab-facts dd {

@@ -55,7 +55,9 @@ export function Footer({ lang, nav }: FooterProps) {
         </div>
       </div>
       <Logo className="foot-logo" />
-      <p className="foot-year">© {new Date().getFullYear()} Mawj</p>
+      <p className="foot-year">
+        <bdi dir="ltr">© {new Date().getFullYear()} Mawj</bdi>
+      </p>
     </footer>
   );
 }
