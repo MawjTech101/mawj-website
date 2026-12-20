@@ -1,0 +1,56 @@
+# Design of the website
+
+Made in December 2026 with the method **unslop** by Damir Sokolovsky ([@heydamir](https://x.com/heydamir),
+[heydamir.design/unslop](https://heydamir.design/unslop)), licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This file applies the method to this website. The look was
+decided by the owner: the cinematic way of codeway.co, with our own identity.
+
+## Direction
+
+- **Product.** The home of two engineers in Istanbul who make their own apps, for people who want to try them.
+- **Character.** Proud, plain, alive.
+- **World.** The sea at night. Mawj is Arabic for waves.
+- **Moment.** One wave, a long and calm swell. A thin line on black grows into it, it climbs over the headline, fills the
+  screen and runs out. At the end of the page it comes back. The owner asked for smooth: one broad crest, one slow
+  rhythm, few soft lines. The first version had several crests, and they were too noisy.
+- **Signature.** Every new part of a page arrives on the front of such a swell, in its own colour.
+
+## Rules
+
+- **Three worlds.** Night and purple are Mawj. Deep green, off-white and Fraunces are Plant AI. Market paper and emerald
+  are Native. A part has one world, never two.
+- **One accent on the night:** `#c084fc` for text, `#a855f7` in the water. No gradient text, no coloured shadows, no glow
+  outside the wave.
+- **The logo is never drawn again or recoloured.** The bar hides its wordmark on scroll, nothing else.
+- **Type.** Space Grotesk and Tajawal, weight 500 at most, 700 for large Arabic. Arabic has no letter spacing and taller
+  lines.
+- **Motion means something.** The leaf gets smaller because the app takes it in. The phone turns because another screen
+  comes. A food is struck out because another one replaces it. Nothing moves only to move, except the water.
+- **Real pictures.** Screens come from the store pictures of the app, photos under CC0. Preview pictures say so.
+- **Words.** What it does, in short sentences. No numbers that we cannot show, no quotes, no prices.
+
+## How the motion works
+
+- `src/components/site/progress.ts` gives every `[data-pin]` the number `--p`, from 0 to 1. All choreography is CSS that
+  reads it, in `src/styles/home.css`. The scroll stays the one of the browser.
+- `src/components/site/wave-shader.ts` is the wave, one fragment shader without a library. `Wave.tsx` draws it only while
+  it is on the screen and gives it fewer pixels on slow phones.
+- The still version comes first in the stylesheet. It is what people see who asked for less motion, and without
+  JavaScript. Check it after every change: emulate `prefers-reduced-motion` in the browser.
+
+## What the audit found on the old website
+
+Signs of the method's list, and what became of them:
+
+| Sign | Now |
+|---|---|
+| Typewriter headline "Ride the Wave of Innovation / Automation / …" | "We make our own apps" |
+| Uppercase labels with wide tracking above every part | gone |
+| Purple blobs and glows behind every hero, pulsing dots, breathing lines | one wave |
+| Nine centred parts on the home page, many with the same three columns | five parts, one idea each |
+| Icons in every list, a sparkle for AI | gone |
+| "4+ products shipped", "6-10 weeks", "Real users. Real revenue." | gone |
+| A loading screen of two seconds on every visit | an opening, once per visit, over a page that is already there |
+| English in the HTML also for Arabic readers, then swapped | `/ar`, its own pages, right to left from the first byte |
+| Links to accounts that do not exist or belong to others | gone |
+| A contact form that only pretended to send | the address |
