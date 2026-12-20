@@ -2,10 +2,19 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
 
+const HOME = "/admin";
+
+/** Only a path of this website. "//elsewhere" and "@elsewhere" would lead a signed-in admin to another one. */
+function ownPath(next: string | null, origin: string): string {
+  if (!next?.startsWith("/") || !URL.canParse(next, origin)) return HOME;
+  const target = new URL(next, origin);
+  return target.origin === origin ? target.pathname + target.search : HOME;
+}
+
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/admin";
+  const next = ownPath(searchParams.get("next"), origin);
 
   if (code) {
     const cookieStore = await cookies();

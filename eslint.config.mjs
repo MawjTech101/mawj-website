@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Hidden pages, see archive/README.md
+    "archive/**",
   ]),
 ]);
 

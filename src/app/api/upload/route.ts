@@ -1,42 +1,41 @@
-import { NextRequest } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { refuseUnlessAdmin } from "@/lib/admin-auth";
+import { MAX_UPLOAD_BYTES, isAllowedPath, pictureType } from "@/lib/upload-rules";
 
 const BUCKET = "mawj_storage";
 
-function getServiceClient() {
-  return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
-  );
-}
+/** The form around the file needs a little room too. */
+const MAX_REQUEST_BYTES = MAX_UPLOAD_BYTES + 64 * 1024;
 
-export async function POST(request: NextRequest) {
-  try {
-    const formData = await request.formData();
-    const file = formData.get("file") as File | null;
-    const path = formData.get("path") as string | null;
+const refuse = (error: string, status: number) => Response.json({ error }, { status });
 
-    if (!file || !path) {
-      return Response.json({ error: "Missing file or path" }, { status: 400 });
-    }
+/** Saves a picture of a project. It writes with the service key, which no rule of the database stops: admins only. */
+export async function POST(request: Request) {
+  const refusal = await refuseUnlessAdmin();
+  if (refusal) return refusal;
 
-    const supabase = getServiceClient();
-    const buffer = Buffer.from(await file.arrayBuffer());
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !serviceKey) return refuse("The storage is not connected", 503);
 
-    const { error } = await supabase.storage
-      .from(BUCKET)
-      .upload(path, buffer, {
-        upsert: true,
-        contentType: file.type,
-      });
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_REQUEST_BYTES) return refuse("The picture is too large", 413);
 
-    if (error) {
-      return Response.json({ error: error.message }, { status: 500 });
-    }
+  const form = await request.formData().catch(() => null);
+  const file = form?.get("file");
+  const path = form?.get("path");
+  if (!(file instanceof File) || typeof path !== "string") return refuse("Missing file or path", 400);
+  if (!isAllowedPath(path)) return refuse("This path is not allowed", 400);
+  if (file.size > MAX_UPLOAD_BYTES) return refuse("The picture is too large", 413);
 
-    const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
-    return Response.json({ url: data.publicUrl });
-  } catch {
-    return Response.json({ error: "Upload failed" }, { status: 500 });
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const contentType = pictureType(bytes);
+  if (!contentType) return refuse("Only JPEG, PNG, WebP, AVIF and GIF", 415);
+
+  const storage = createClient(url, serviceKey, { auth: { persistSession: false } }).storage.from(BUCKET);
+  const { error } = await storage.upload(path, bytes, { contentType, upsert: false });
+  if (error) {
+    console.error("[upload]", error);
+    return refuse("The picture could not be saved", 502);
   }
+  return Response.json({ url: storage.getPublicUrl(path).data.publicUrl });
 }

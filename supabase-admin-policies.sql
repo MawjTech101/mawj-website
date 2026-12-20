@@ -1,43 +1,37 @@
 -- ============================================
--- Admin Write Policies for Mawj CMS
+-- Who may write: accounts with the role "admin"
 -- Run this AFTER supabase-schema.sql
--- These allow authenticated users to manage content
 -- ============================================
+--
+-- "authenticated" is not enough: with open sign-ups, anybody can make an account with the public key of the website.
+-- The role sits in app_metadata, which an account cannot change itself. Give it to one account like this:
+--
+--   update auth.users
+--   set raw_app_meta_data = raw_app_meta_data || '{"role": "admin"}'::jsonb
+--   where email = '<the address of the admin>';
+--
+-- After that, sign out and in again. Also turn sign-ups off: Authentication, Sign In / Providers, Allow new users.
 
--- Projects
-create policy "Admin insert projects" on projects for insert to authenticated with check (true);
-create policy "Admin update projects" on projects for update to authenticated using (true) with check (true);
-create policy "Admin delete projects" on projects for delete to authenticated using (true);
+create or replace function public.is_admin() returns boolean
+language sql stable
+set search_path = ''
+as $$ select coalesce((select auth.jwt()) -> 'app_metadata' ->> 'role', '') = 'admin' $$;
 
--- Founders
-create policy "Admin insert founders" on founders for insert to authenticated with check (true);
-create policy "Admin update founders" on founders for update to authenticated using (true) with check (true);
-create policy "Admin delete founders" on founders for delete to authenticated using (true);
+do $$
+declare
+  content text;
+  old record;
+begin
+  foreach content in array array['projects', 'founders', 'journey_milestones', 'services', 'blog_posts', 'site_content', 'contact_submissions'] loop
+    -- The older version of this file let every account write, and everybody fill the contact table.
+    for old in
+      select policyname from pg_policies
+      where schemaname = 'public' and tablename = content
+        and (policyname like 'Admin %' or policyname = 'Public insert submissions')
+    loop
+      execute format('drop policy %I on public.%I', old.policyname, content);
+    end loop;
 
--- Journey Milestones
-create policy "Admin insert milestones" on journey_milestones for insert to authenticated with check (true);
-create policy "Admin update milestones" on journey_milestones for update to authenticated using (true) with check (true);
-create policy "Admin delete milestones" on journey_milestones for delete to authenticated using (true);
-
--- Services
-create policy "Admin insert services" on services for insert to authenticated with check (true);
-create policy "Admin update services" on services for update to authenticated using (true) with check (true);
-create policy "Admin delete services" on services for delete to authenticated using (true);
-
--- Blog Posts (authenticated can also read drafts)
-create policy "Admin read all posts" on blog_posts for select to authenticated using (true);
-create policy "Admin insert posts" on blog_posts for insert to authenticated with check (true);
-create policy "Admin update posts" on blog_posts for update to authenticated using (true) with check (true);
-create policy "Admin delete posts" on blog_posts for delete to authenticated using (true);
-
--- Contact Submissions (admin read + delete)
-create policy "Admin read submissions" on contact_submissions for select to authenticated using (true);
-create policy "Admin delete submissions" on contact_submissions for delete to authenticated using (true);
-
--- Public insert for contact form
-create policy "Public insert submissions" on contact_submissions for insert with check (true);
-
--- Site Content
-create policy "Admin insert site content" on site_content for insert to authenticated with check (true);
-create policy "Admin update site content" on site_content for update to authenticated using (true) with check (true);
-create policy "Admin delete site content" on site_content for delete to authenticated using (true);
+    execute format('create policy "Admin all" on public.%I for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()))', content);
+  end loop;
+end $$;
