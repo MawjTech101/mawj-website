@@ -1,0 +1,170 @@
+/* Help, privacy, terms, deletion: quiet paper, made for reading. */
+
+.plantai:has(.paper) {
+  background: #f6f6f3;
+}
+
+.paper {
+  color: var(--paper-ink);
+  padding-block: 112px 120px;
+}
+
+.paper-nav,
+.paper-note,
+.paper-body {
+  width: min(720px, 100vw - 48px);
+  margin-inline: auto;
+}
+
+.paper-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  font-size: 16px;
+}
+
+.paper-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--paper-ink-2);
+  text-decoration: none;
+}
+
+.paper-nav a:hover {
+  text-decoration: underline;
+}
+
+.paper-nav a[aria-current] {
+  color: var(--paper-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.paper-note {
+  margin-top: 16px;
+  color: var(--paper-ink-2);
+}
+
+/* English text on the Arabic page keeps its own typeface and direction. */
+.plantai .paper-body {
+  font-family: var(--font-plant-text), system-ui, sans-serif;
+  text-align: left;
+}
+
+.plantai .paper-body :is(h1, h2) {
+  font-family: var(--font-plant), serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.paper h1 {
+  margin-block: 40px 24px;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.08;
+}
+
+.plantai .paper h2 {
+  margin-block: 56px 12px;
+  font-size: 26px;
+  line-height: 1.25;
+  scroll-margin-top: 96px;
+}
+
+.paper p {
+  margin-block: 0 16px;
+}
+
+.paper article ul {
+  margin-block: 0 16px;
+  padding-inline-start: 22px;
+  list-style: disc;
+}
+
+.paper article li {
+  margin-bottom: 8px;
+}
+
+.paper article li::marker {
+  color: #6f8a7a;
+}
+
+.paper strong {
+  font-weight: 600;
+}
+
+.paper article a {
+  overflow-wrap: anywhere;
+}
+
+.paper :focus-visible {
+  outline-color: var(--leaf-deep);
+}
+
+.paper-contents {
+  margin-block: 32px 0;
+  border-block: 1px solid rgb(20 38 28 / 0.14);
+}
+
+.paper-contents summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.paper-contents summary::-webkit-details-marker {
+  display: none;
+}
+
+.paper-contents summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin-inline-end: 4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  translate: 0 -2px;
+}
+
+.paper-contents[open] summary::after {
+  rotate: 225deg;
+  translate: 0 3px;
+}
+
+.paper article .paper-contents ul {
+  padding: 0 0 12px;
+  list-style: none;
+}
+
+.paper-contents li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  text-decoration: none;
+}
+
+.paper-contents li a:hover {
+  text-decoration: underline;
+}
+
+.paper-call {
+  margin-block: 32px 40px;
+  padding: 28px;
+  border-radius: 20px;
+  background: #e4ebe2;
+}
+
+.paper-button {
+  margin-top: 4px;
+  background: var(--leaf-deep);
+  color: var(--leaf-cream);
+}
+
+.paper-button:hover {
+  background: #0b5a40;
+}
