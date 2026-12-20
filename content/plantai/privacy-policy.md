@@ -71,10 +71,17 @@ OpenRouter does not keep the text of your messages, except where the law require
 
 Reminders are planned and shown by your phone. No message is sent through our servers. You can turn them off under Profile, Settings, or in your phone's settings.
 
+## Joining a test on our website
+
+If you sign up on our website to test one of our apps, we store your email address, whether your phone is an Android phone or an iPhone, and the language of the page. We use this only to invite you to the test. To do so we add your address to the list of testers at Google Play or Apple.
+
+The sign-up is stored by Supabase, apart from any account in the app, for one year at most. Write to us if it should go earlier. To stop misuse, our server also uses your internet address in a scrambled form for one hour, and deletes it with the next clean-up, usually within a day.
+
 ## Why we may use this data
 
 - To provide the app you asked for (contract): account, photos, plants, scans, diagnoses, Plant Doctor, reminders and subscription.
 - With your permission (consent): your approximate location, sending photos to Kindwise and what it does with them, and sending questions to the AI. You can withdraw each at any time for the future, under Profile, Settings: Local weather (where the app offers it), Send photos to Kindwise, and Send questions to the AI.
+- With your permission as well: your sign-up for a test on our website. You can withdraw it by writing to us.
 - Because we have a fair reason (legitimate interest): the five events, to see whether the app is useful; crash reports, to fix errors; your reports, to find wrong or harmful answers; and protection against misuse, such as counting the free identifications for each phone. You can object to this.
 
 ## Data outside the EU
@@ -119,6 +126,7 @@ Without the app: write to support@mawjtech.com from the email address of your ac
 These things are not deleted with your account:
 
 - Photos that Kindwise already has.
+- Your sign-up for a test on our website.
 - Purchase records at Apple and Google.
 - The scrambled ID of your phone, the use of your subscription or gift, and the email address of a gift, as described above.
 - Backups, logs and crash reports, until the time limits above.
