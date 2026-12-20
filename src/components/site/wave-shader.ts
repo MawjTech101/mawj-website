@@ -1,7 +1,7 @@
 /**
  * The wave of Mawj, drawn by one fragment shader: one long, calm swell across the whole width.
  *
- * Everything moves in a single slow rhythm. The height depends on the width of the window, so the slopes stay gentle on
+ * One swell runs through, slowly enough to be calm and fast enough to be seen: a crest crosses the screen in ten seconds. The height depends on the width of the window, so the slopes stay gentle on
  * a phone. `fill` lets a thin line swell into the wave, `flood` lifts it over the screen. Above the water the picture is
  * transparent, so the wave can wash over whatever lies behind the canvas.
  */
@@ -20,8 +20,13 @@ float hash(vec2 v) { return fract(sin(dot(v, vec2(12.9898, 78.233))) * 43758.545
 // Mawj is purple, Plant AI has the greens of its logo.
 vec3 tone(vec3 purple, vec3 green) { return mix(purple, green, leaf); }
 
-// One broad crest. It reaches from edge to edge and has no second one.
-float swell(float x, float crest) { float d = (x - crest) / 0.46; return exp(-d * d); }
+// One long swell that travels across the screen, wider than the screen itself. A second, slower one lets it breathe, so
+// that no two waves are the same.
+float swell(float x, float t, float behind) {
+  float run = 0.5 + 0.5 * sin(x * 4.4 - t * mix(0.62, 0.50, behind) + 0.95 + behind * 0.75);
+  float breath = 0.5 + 0.5 * sin(x * 2.1 + t * 0.34 + behind * 1.7);
+  return mix(run, breath, 0.26);
+}
 
 void main() {
   vec2 uv = gl_FragCoord.xy / size;
@@ -41,8 +46,7 @@ void main() {
 
   for (int i = 0; i < 2; i++) {
     float front = float(i);
-    float crest = 0.40 + 0.05 * sway + (1.0 - front) * 0.13;
-    float surface = level + height * swell(x, crest) + (1.0 - front) * 0.045 * fill;
+    float surface = level + height * swell(x, time, 1.0 - front) + (1.0 - front) * 0.045 * fill;
 
     float depth = surface - y;
     float under = max(depth, 0.0);
@@ -56,7 +60,7 @@ void main() {
     color += tone(vec3(0.80, 0.62, 1.00), vec3(0.76, 0.95, 0.58)) * exp(-abs(depth) / (px * 2.6 + 0.0022)) * mix(0.16, 0.52, front);
 
     // A few soft lines follow the surface into the deep.
-    float row = 0.5 + 0.5 * cos(6.28318 * (log(1.0 + under * 6.0) * 3.2 - time * 0.030));
+    float row = 0.5 + 0.5 * cos(6.28318 * (log(1.0 + under * 6.0) * 3.2 - time * 0.055));
     float line = row * row * row * row * row * row * smoothstep(0.02, 0.14, depth);
     color += tone(vec3(0.60, 0.32, 0.95), vec3(0.42, 0.75, 0.40)) * line * front * 0.085 * exp(-under * 1.4);
     lines = line * front;

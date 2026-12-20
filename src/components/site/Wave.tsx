@@ -10,9 +10,9 @@ const MIN_SCALE = 0.45;
 const SLOW_FRAME_MS = 22;
 const FRAMES_TO_JUDGE = 24;
 
-const DRAW_MS = 1050;
-const SWELL_AFTER_MS = 850;
-const SWELL_MS = 1500;
+const DRAW_MS = 1300;
+const SWELL_AFTER_MS = 1200;
+const SWELL_MS = 1600;
 const SWELL_AGAIN_MS = 700;
 
 const UNIFORMS = ["size", "time", "draw", "fill", "flood", "mirror", "calm", "leaf"] as const;
