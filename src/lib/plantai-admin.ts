@@ -2,12 +2,21 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { PLANTAI_KEY, PLANTAI_URL } from "./plantai";
 import { readTesters, type Status, type Tester } from "./testers";
 
+/** Where the browser keeps the session. The name is the one that Supabase gives by itself. */
+const SESSION = `sb-${new URL(PLANTAI_URL).hostname.split(".")[0]}-auth-token`;
+
 let client: SupabaseClient | undefined;
 
 /** Signs in to the Plant AI project, only on /admin. */
 export function plantAi(): SupabaseClient {
-  client ??= createClient(PLANTAI_URL, PLANTAI_KEY);
+  client ??= createClient(PLANTAI_URL, PLANTAI_KEY, { auth: { storageKey: SESSION } });
   return client;
+}
+
+/** Only this device: the owner may be signed in on the phone as well. Without an answer the session still goes from here. */
+export async function signOut(): Promise<void> {
+  const { error } = await plantAi().auth.signOut({ scope: "local" });
+  if (error) localStorage.removeItem(SESSION);
 }
 
 /** "refused": signed in, but not an admin. "signed-out": the sign-in is too old. */
@@ -20,6 +29,12 @@ const INSUFFICIENT_PRIVILEGE = "42501";
 function troubleOf(status: number, code: string): Trouble {
   if (status === 401) return "signed-out";
   return code === INSUFFICIENT_PRIVILEGE ? "refused" : "failed";
+}
+
+/** Whether the database knows this account as an admin. It asks for the list of testers, without a single entry. */
+export async function checkAdmin(): Promise<Result<true>> {
+  const { error, status } = await plantAi().rpc("test_signups", { p_app: "plant-ai" }).limit(0);
+  return error ? { ok: false, trouble: troubleOf(status, error.code) } : { ok: true, value: true };
 }
 
 /** The database hands out a long list in parts. It also says how many entries there are, so that none is missed. */

@@ -27,8 +27,18 @@ lies in the Supabase project of Plant AI. The browser calls one function there, 
 (`src/lib/plantai.ts`). Everything that protects the list is in the database: who may read it, how often somebody may
 sign up, and that an entry goes after a year.
 
-`/admin` shows the list (`src/components/admin`). It signs in with a link by email and opens for the admins of Plant AI
-(table `premium_admins`). In that project the address `https://www.mawjtech.com/admin` has to be allowed for links, and
-for a try on this computer `http://localhost:3000/admin` too. Another project can be set with
+## The dashboard
+
+`/admin` is the owner's dashboard (`src/components/admin`). Google signs in, only for addresses of our domain, and the
+database decides who is an admin (table `premium_admins`). Nobody else gets past the door.
+
+| Page | Where its data comes from |
+|---|---|
+| Overview | The function `dashboard-stats` of Plant AI. It wants a second step: six digits from an authenticator app |
+| Testers | `test_signups` and the functions next to it |
+| Codes | The function `promo-admin`, with the same second step |
+
+The logic lies in `src/lib/dashboard`, its tests in `tests/dashboard`. The logic of codes and numbers comes from the folder
+`dashboard` of the app's repository. Another project can be set with
 `NEXT_PUBLIC_PLANTAI_SUPABASE_URL` and `NEXT_PUBLIC_PLANTAI_SUPABASE_ANON_KEY`. Both are public values. A secret key
 never belongs on this website.

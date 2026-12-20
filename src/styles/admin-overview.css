@@ -1,0 +1,358 @@
+/* The overview: what to know in sentences, then the numbers, then money and errors in the deep. */
+
+.ad-statement {
+  display: grid;
+  gap: 0.5em;
+  max-width: 1000px;
+  font-size: clamp(28px, 3.7vw, 52px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+
+.ad-statement b {
+  color: var(--purple-text);
+  font-weight: 500;
+}
+
+/* What can be done stands underlined in the sentence. */
+.ad-statement :is(a, button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  letter-spacing: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(192 132 252 / 0.55);
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.14em;
+  transition: text-decoration-color 160ms var(--ease);
+}
+
+.ad-statement :is(a, button):hover {
+  text-decoration-color: #fff;
+}
+
+/* Five numbers, and beside them the line that belongs to the chosen one. */
+.ad-miles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  column-gap: 56px;
+  margin-top: 24px;
+}
+
+.ad-mile {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-column: 1;
+  align-items: baseline;
+  gap: 2px 20px;
+  min-height: 78px;
+  padding: 14px 0 14px 28px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  text-align: start;
+}
+
+.ad-mile:first-child {
+  border-top-color: transparent;
+}
+
+.ad-mile > .ad-count {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  color: var(--ink);
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition: color 260ms var(--ease);
+}
+
+.ad-mile > span:not(.ad-count) {
+  align-self: center;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.ad-mile small {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.ad-mile::before {
+  content: "";
+  position: absolute;
+  inset-block: 18px;
+  inset-inline-start: 0;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--sea-light);
+  scale: 1 0;
+  transition: scale 260ms var(--ease);
+}
+
+.ad-mile[aria-pressed="true"]::before {
+  scale: 1 1;
+}
+
+.ad-mile[aria-pressed="true"] > .ad-count,
+.ad-mile:hover > .ad-count {
+  color: var(--sea);
+}
+
+.ad-mile-line {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  gap: 14px;
+}
+
+.ad-mile-line .ad-aside {
+  min-height: 1.5em;
+}
+
+.ad-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ad-switch input {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  border: 2px solid currentColor;
+  border-radius: 28px;
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease);
+}
+
+.ad-switch input::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-start: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: translate 200ms var(--ease), background-color 200ms var(--ease);
+}
+
+.ad-switch input:checked {
+  background: #fff;
+}
+
+.ad-switch input:checked::before {
+  background: var(--sea);
+  translate: 20px 0;
+}
+
+/* The counts of today. Nothing stands in a box: the headlines lead, zeros step back. */
+#now {
+  scroll-margin-top: 100px;
+}
+
+#now header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+
+#now header small {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.ad-facts {
+  columns: 3;
+  column-gap: 56px;
+  margin-top: 28px;
+}
+
+.ad-facts > div {
+  margin-bottom: 44px;
+  break-inside: avoid;
+}
+
+.ad-facts h3 {
+  color: var(--sea);
+  font-size: 18px;
+}
+
+.ad-facts dl > div,
+.ad-rows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  padding-block: 11px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ad-facts dt small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.ad-facts dd {
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ad-facts [data-zero] dd {
+  color: #7a6f87;
+  font-weight: 400;
+}
+
+.ad-facts [data-warning] dd {
+  color: var(--alarm);
+}
+
+/* Money and errors lie deeper. */
+.ad-deep {
+  position: relative;
+  background: linear-gradient(var(--deep), var(--night));
+  color: var(--text);
+  color-scheme: dark;
+}
+
+.ad-deep > .edge {
+  color: var(--deep);
+}
+
+.ad-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 72px;
+  padding-block: 40px 120px;
+}
+
+.ad-two section {
+  scroll-margin-top: 100px;
+}
+
+.ad-two section > p,
+.ad-connect > p {
+  margin-top: 16px;
+  color: #cfc4dd;
+}
+
+.ad-income strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #fff;
+  font-size: clamp(44px, 5vw, 68px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.ad-rows {
+  margin-top: 24px;
+}
+
+.ad-rows > div {
+  border-color: rgb(255 255 255 / 0.14);
+}
+
+.ad-rows dd {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ad-problems {
+  margin-top: 8px;
+}
+
+.ad-problems li {
+  padding-block: 14px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.ad-problems :is(a, strong) {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.ad-problems small {
+  display: block;
+  margin-top: 4px;
+  color: #cfc4dd;
+  font-size: 15px;
+}
+
+.ad-connect summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ad-connect summary::-webkit-details-marker {
+  display: none;
+}
+
+.ad-connect ol {
+  display: grid;
+  gap: 10px;
+  max-width: 54ch;
+  padding-inline-start: 20px;
+  color: #cfc4dd;
+  list-style: decimal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+  .ad-facts {
+    columns: 2;
+  }
+}
+
+@media (max-width: 760px) {
+  /* The line opens under its number. */
+  .ad-miles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ad-mile,
+  .ad-mile-line {
+    grid-area: auto / 1;
+    order: calc(var(--i) * 2);
+  }
+
+  .ad-mile-line {
+    order: calc(var(--i) * 2 + 1);
+    padding-bottom: 20px;
+  }
+
+  .ad-mile-line .ad-aside {
+    min-height: 0;
+  }
+
+  .ad-facts {
+    columns: 1;
+  }
+
+  .ad-two {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
+    padding-block: 24px 96px;
+  }
+}

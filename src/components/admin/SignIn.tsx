@@ -12,8 +12,17 @@ const PROBLEMS = {
   stranger: `Only addresses that end in @${DOMAIN} can come in.`,
 } as const;
 
-/** The door: the resting wave of the website, and one button. Without `isOpen` we do not know yet who is there. */
-export function SignIn({ isOpen }: { isOpen: boolean }) {
+interface SignInProps {
+  /** Without it we do not know yet who is there. */
+  isOpen: boolean;
+  /** The address that was just sent back. */
+  stranger?: string;
+  /** There when the server gave no answer. */
+  onRetry?: () => void;
+}
+
+/** The door: the resting wave of the website, and one button. */
+export function SignIn({ isOpen, stranger, onRetry }: SignInProps) {
   return (
     <main className="ad-door">
       <Wave kind="rest" className="ad-door-wave" />
@@ -22,7 +31,17 @@ export function SignIn({ isOpen }: { isOpen: boolean }) {
         {isOpen && (
           <>
             <h1>Dashboard</h1>
-            <GoogleButton />
+            <GoogleButton stranger={stranger} />
+          </>
+        )}
+        {onRetry && (
+          <>
+            <p className="ad-door-problem" role="alert">
+              The server gave no answer.
+            </p>
+            <button type="button" className="button ad-door-retry" onClick={onRetry}>
+              Try again
+            </button>
           </>
         )}
       </div>
@@ -30,7 +49,7 @@ export function SignIn({ isOpen }: { isOpen: boolean }) {
   );
 }
 
-function GoogleButton() {
+function GoogleButton({ stranger }: { stranger?: string }) {
   const place = useRef<HTMLDivElement>(null);
   const [problem, setProblem] = useState<keyof typeof PROBLEMS>();
 
@@ -56,7 +75,7 @@ function GoogleButton() {
     <>
       <div ref={place} className="ad-google" />
       <p className="ad-door-problem" role="alert">
-        {problem && PROBLEMS[problem]}
+        {problem ? PROBLEMS[problem] : stranger && `${stranger} has no access.`}
       </p>
     </>
   );

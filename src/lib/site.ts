@@ -24,3 +24,6 @@ export const LEGAL_NAV: { path: string; label: Both<string> }[] = [
 export function mailto(subject?: string): string {
   return subject ? `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}` : `mailto:${EMAIL}`;
 }
+
+/** The sign-up for the test, for links from elsewhere. */
+export const JOIN_PAGE = `${SITE_URL}/plantai/test`;

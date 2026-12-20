@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs";
 import type { NextConfig } from "next";
 
 /** The public site lives under app/[lang]. English has no prefix, so "/about" is served from "/en/about". */
-const ENGLISH_WITHOUT_PREFIX = "/:path((?!en$|en/|ar$|ar/|admin$|_next/|.*\\.[a-z0-9]+$).+)";
+const ENGLISH_WITHOUT_PREFIX = "/:path((?!en$|en/|ar$|ar/|admin$|admin/|_next/|.*\\.[a-z0-9]+$).+)";
 
 /** The blog appears with its first post, see content/blog/README.md. */
 const hasPosts = readdirSync("content/blog").some((file) => file.endsWith(".md") && file !== "README.md");
@@ -34,7 +34,11 @@ const nextConfig: NextConfig = {
           ]),
 
       // The pages of the old admin area.
-      { source: "/admin/:path+", destination: "/admin", permanent: false },
+      ...["login", "services", "projects", "founders", "contact", "site-content"].map((page) => ({
+        source: `/admin/${page}/:path*`,
+        destination: "/admin",
+        permanent: false,
+      })),
 
       // One address for every English page.
       { source: "/en", destination: "/", permanent: true },
@@ -42,10 +46,10 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  /** The list of testers can be changed there, so no other website may show the page inside its own. */
+  /** Things can be changed in the dashboard, so no other website may show it inside its own pages. */
   async headers() {
     const headers = [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'" }];
-    return [{ source: "/admin", headers }];
+    return [{ source: "/admin/:path*", headers }];
   },
 
   async rewrites() {

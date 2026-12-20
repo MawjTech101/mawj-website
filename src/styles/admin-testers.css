@@ -1,0 +1,446 @@
+/* The testers: twelve phones in the water, the way with its three stations, and the people at each. */
+
+/*
+ * Google wants twelve. Whoever is in stands lit above the water, whoever is invited comes up, and the free places only
+ * show when the water goes down. The wave lies in front of them.
+ */
+.ad-head:has(.ad-twelve) {
+  padding-bottom: 272px;
+}
+
+.ad-twelve {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.ad-seat {
+  position: relative;
+  width: 5%;
+  height: 166px;
+  overflow: hidden;
+  border: 3px solid #35294a;
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  background: #15101d;
+  transition: height 900ms var(--ease), background-color 600ms var(--ease);
+}
+
+.ad-seat::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 7px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #54446b;
+  translate: -50% 0;
+}
+
+/* Awake: the app is on it. */
+.ad-seat img {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.ad-seat[data-at="invited"] {
+  height: 198px;
+  border-color: #7c58b5;
+  background: #2c1a4a;
+}
+
+.ad-seat[data-at="joined"] {
+  height: 242px;
+  border-color: #2b2139;
+  background: #f6f6f3;
+}
+
+.ad-seat[data-at="joined"]::before {
+  background: #2b2139;
+}
+
+.motion .ad-seat {
+  animation: ad-rise 1100ms calc(160ms + var(--i) * 45ms) var(--ease) backwards;
+}
+
+@keyframes ad-rise {
+  from {
+    height: 60px;
+  }
+}
+
+/* ---------- The way ---------- */
+
+.ad-testers {
+  padding-block: 28px 160px;
+}
+
+.ad-path {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ad-path button {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  padding: 44px 16px 0 0;
+  border: 0;
+  background: none;
+  text-align: start;
+}
+
+/* The line between the stations. */
+.ad-path button::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline: 0;
+  height: 3px;
+  background: #d9cbee;
+}
+
+.ad-path button:last-child::before {
+  background: linear-gradient(90deg, #d9cbee 30%, transparent);
+}
+
+.ad-path-dot {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-start: 0;
+  width: 19px;
+  height: 19px;
+  border: 3px solid var(--sea-light);
+  border-radius: 50%;
+  background: var(--paper);
+  transition: background-color 260ms var(--ease), box-shadow 260ms var(--ease);
+}
+
+[aria-pressed="true"] > .ad-path-dot {
+  background: var(--sea-light);
+  box-shadow: 0 0 0 6px rgb(123 42 230 / 0.18);
+}
+
+.ad-path .ad-count {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.ad-path-name {
+  margin-top: 6px;
+  font-size: 18px;
+}
+
+.ad-path button[aria-pressed="false"] :is(.ad-count, .ad-path-name) {
+  color: #756a82;
+}
+
+.ad-path button[aria-pressed="false"]:hover :is(.ad-count, .ad-path-name) {
+  color: var(--ink);
+}
+
+.ad-path button[aria-pressed="true"] .ad-path-name {
+  font-weight: 500;
+}
+
+/* ---------- The people ---------- */
+
+.ad-search {
+  width: min(360px, 100%);
+  height: 48px;
+  margin-top: 40px;
+  padding-inline: 20px;
+  border: 1.5px solid #94869f;
+  border-radius: 24px;
+  background: #fff;
+}
+
+.ad-people {
+  margin-block: 48px 40px;
+  outline: none;
+}
+
+.ad-people section + section {
+  margin-top: 40px;
+}
+
+.ad-paper .ad-people h2 {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.ad-people h2 span {
+  margin-inline-start: 4px;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.ad-empty {
+  max-width: 44ch;
+  color: var(--ink-2);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.ad-person {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.ad-person-in {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 156px 44px;
+  align-items: center;
+  gap: 20px;
+  min-height: 0;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 160ms var(--ease);
+}
+
+.ad-person-in:hover {
+  background: linear-gradient(90deg, transparent, rgb(123 42 230 / 0.07) 10%, rgb(123 42 230 / 0.07) 90%, transparent);
+}
+
+.ad-person-who {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  align-items: center;
+  gap: 20px;
+}
+
+.ad-person-who p {
+  font-size: clamp(18px, 1.6vw, 21px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.ad-person-who small {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.ad-person-who b {
+  margin-inline-end: 8px;
+  padding: 1px 8px 2px;
+  border-radius: 10px;
+  background: var(--sea-light);
+  color: #fff;
+  font-weight: 500;
+}
+
+.ad-next {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.admin .ad-next {
+  grid-column: 3;
+  color: var(--sea);
+}
+
+.admin .ad-next:hover {
+  background: var(--sea);
+  color: #fff;
+}
+
+.ad-dots {
+  display: grid;
+  grid-column: 4;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  anchor-name: var(--menu);
+}
+
+.ad-dots:hover {
+  background: rgb(84 24 168 / 0.08);
+}
+
+.ad-menu {
+  position-anchor: var(--menu);
+  position-area: bottom span-left;
+  position-try-fallbacks: flip-block;
+  margin: 4px 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.ad-menu button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  text-align: start;
+}
+
+.ad-menu button:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.admin .ad-menu .ad-menu-danger {
+  color: #ffb4ab;
+}
+
+/* Who moves on leaves to the right, along the way above. 420ms is also in Testers.tsx. */
+.motion .ad-person[data-leaving] {
+  animation: ad-leave 420ms var(--ease) forwards;
+}
+
+.motion .ad-person[data-leaving="back"] {
+  --way: -1;
+}
+
+.ad-person[data-leaving] .ad-person-in {
+  overflow: hidden;
+}
+
+@keyframes ad-leave {
+  50% {
+    grid-template-rows: 1fr;
+    opacity: 0;
+    transform: translateX(calc(var(--way, 1) * 72px));
+  }
+  to {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateX(calc(var(--way, 1) * 72px));
+  }
+}
+
+/* The sleeping phones of the sign-up, told apart by their cameras. */
+.ad-phone {
+  position: relative;
+  width: 24px;
+  height: 42px;
+  border-radius: 7px;
+  background: #221a2c;
+}
+
+.ad-phone::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 5px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 4px;
+  background: #a99bb8;
+  translate: -50% 0;
+}
+
+.ad-phone[data-phone="iphone"]::before {
+  width: 10px;
+}
+
+/* ---------- Nobody yet: what to send, and what happens then ---------- */
+
+.ad-testers > .ad-line {
+  min-height: 300px;
+}
+
+.ad-testers > .ad-line .ad-line-text {
+  max-width: none;
+  font-size: clamp(22px, 4.6vw, 60px);
+}
+
+.ad-to-come {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 40px;
+  margin-top: 48px;
+  color: var(--ink-2);
+}
+
+.ad-to-come b {
+  display: block;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .ad-head:has(.ad-twelve) {
+    padding-bottom: 214px;
+  }
+
+  .ad-seat {
+    width: 6.4%;
+    height: 136px;
+    border-width: 2px;
+    border-radius: 7px 7px 0 0;
+  }
+
+  .ad-seat::before {
+    width: 4px;
+    height: 4px;
+    inset-block-start: 4px;
+  }
+
+  .ad-seat img {
+    margin-top: 10px;
+  }
+
+  .ad-seat[data-at="invited"] {
+    height: 158px;
+  }
+
+  .ad-seat[data-at="joined"] {
+    height: 188px;
+  }
+
+  .ad-testers {
+    padding-block: 16px 120px;
+  }
+
+  .ad-path-name {
+    font-size: 16px;
+  }
+
+  .ad-person-in {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px 16px;
+  }
+
+  .ad-person-who {
+    display: block;
+  }
+
+  .ad-dots {
+    grid-area: 1 / 3;
+    margin-inline-end: -8px;
+  }
+
+  .admin .ad-next {
+    grid-area: 2 / 2;
+    justify-self: start;
+    margin-inline-start: -18px;
+  }
+
+  .ad-to-come {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

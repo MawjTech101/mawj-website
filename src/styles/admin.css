@@ -1,58 +1,30 @@
-/* The list of testers: light, quiet, made for working. It brings the base styles of the website along. */
+/*
+ * The dashboard. Every page begins in the night, with the first thing to know above the water, and the work lies on the
+ * paper below it. Purple leads: what is chosen, what is new, what can be taken along.
+ */
 
 .admin {
   --ink: #17111f;
-  --ink-2: #62596d;
-  --line: #ddd6e4;
-  background: #f7f5fa;
-  color: var(--ink);
-  color-scheme: light;
+  --ink-2: #5d5468;
+  --line: #ddd6e6;
+  --paper: #f7f5fb;
+  --sea: #5418a8;
+  --sea-light: #7b2ae6;
+  --deep: #1c0a38;
+  --alarm: #b3261e;
+  background: var(--night);
 }
 
 .admin :focus-visible {
-  outline-color: #5c00c1;
-  outline-offset: 2px;
+  outline-color: var(--sea-light);
+  outline-offset: 3px;
 }
 
-.ad-top,
-.ad-main {
-  width: min(920px, 100vw - 40px);
-  margin-inline: auto;
+.admin :is(.ad-night, .ad-deep, .ad-line, .ad-said, .bar) :focus-visible {
+  outline-color: #fff;
 }
 
-.ad-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 96px;
-}
-
-/* The colours of its file for white ground. */
-.ad-logo {
-  width: 104px;
-}
-
-.ad-logo .logo-wave {
-  fill: #5c00c1;
-}
-
-.ad-logo .logo-word {
-  fill: var(--ink);
-}
-
-.ad-main {
-  padding-block: 32px 96px;
-}
-
-.ad-main h1 {
-  max-width: 18ch;
-  font-size: clamp(34px, 5vw, 52px);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  outline: none;
-}
-
-.admin :is(button, select, input) {
+.admin :is(button, select, input, textarea) {
   font: inherit;
   color: inherit;
 }
@@ -62,8 +34,6 @@
 }
 
 .admin .button {
-  min-height: 48px;
-  padding-inline: 24px;
   border: 0;
   background: var(--ink);
   color: #fff;
@@ -71,38 +41,35 @@
 }
 
 .admin .button:hover {
-  background: #3a2c4e;
+  background: #37274e;
 }
 
-.admin button:disabled {
-  cursor: default;
-  opacity: 0.45;
+.admin .button[aria-disabled] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.admin :is(.ad-night, .ad-line, .ad-deep, .ad-door) .button {
+  background: #fff;
+  color: var(--night);
+}
+
+.admin :is(.ad-night, .ad-line, .ad-deep, .ad-door) .button:hover {
+  background: #e6d6fb;
 }
 
 .admin .ad-quiet {
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 18px;
   border: 0;
-  border-radius: 10px;
-  background: none;
-  color: var(--ink-2);
+  border-radius: 22px;
+  background: rgb(84 24 168 / 0.08);
+  font-weight: 500;
+  transition: background-color 160ms var(--ease);
 }
 
-.admin .ad-quiet:hover:not(:disabled) {
-  background: #ebe6f0;
-  color: var(--ink);
-}
-
-.ad-top .ad-quiet {
-  margin-inline-end: -12px;
-}
-
-.admin select {
-  border: 1px solid #93889f;
-  background: #fff;
-  min-height: 44px;
-  padding-inline: 12px;
-  border-radius: 10px;
+.admin .ad-quiet:hover {
+  background: rgb(84 24 168 / 0.15);
 }
 
 /* ---------- The door ---------- */
@@ -163,162 +130,509 @@
   color: #ffb4ab;
 }
 
-.ad-stop h1 + p {
-  margin-block: 16px 28px;
-  overflow-wrap: anywhere;
+.ad-door-retry {
+  justify-self: center;
+  margin-top: 20px;
 }
 
-/* ---------- The list ---------- */
+/* ---------- The bar: that of the website, with two groups of pages ---------- */
 
-.ad-phones {
-  display: flex;
-  gap: 28px;
-  margin-top: 40px;
-  border-bottom: 1px solid var(--line);
+.ad-bar .bar-menu {
+  gap: 6px;
+  padding-inline-end: 6px;
 }
 
-.ad-phones button {
-  min-height: 52px;
-  margin-bottom: -1px;
-  padding: 0;
+.ad-bar-group {
+  padding-inline: 10px 4px;
+  opacity: 0.66;
+  white-space: nowrap;
+}
+
+.ad-bar-out {
+  height: 44px;
+  padding: 0 14px;
   border: 0;
-  border-bottom: 3px solid transparent;
+  border-radius: 22px;
   background: none;
-  color: var(--ink-2);
-  font-size: 20px;
-  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease);
 }
 
-.ad-phones button[aria-pressed="true"] {
-  border-color: #5c00c1;
-  color: var(--ink);
+.ad-bar-out:hover {
+  background: var(--glass-2);
 }
 
-.ad-phones span {
-  margin-inline-start: 4px;
-  color: var(--ink-2);
-  font-weight: 400;
+@media (max-width: 980px) {
+  .ad-bar-group {
+    display: none;
+  }
 }
 
-.ad-tools {
+@media (max-width: 760px) {
+  .ad-bar .bar-nav + .bar-nav {
+    margin-top: 12px;
+  }
+
+  .ad-bar-group {
+    display: block;
+    padding: 8px 14px 2px;
+    font-size: 15px;
+  }
+
+  .ad-bar-out {
+    width: 100%;
+    height: 52px;
+    margin-top: 12px;
+    padding-inline: 14px;
+    text-align: start;
+  }
+}
+
+/* ---------- The night and the paper ---------- */
+
+/* The paper reaches the lower edge of the window, however little lies on it. */
+.admin main:has(.ad-paper) {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+}
+
+.ad-in {
+  position: relative;
+  width: min(1120px, 100vw - 48px);
+  margin-inline: auto;
+}
+
+.ad-night {
+  position: relative;
+  min-height: 460px;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--text);
+}
+
+.ad-wave {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 100%;
+  height: 460px;
+  pointer-events: none;
+}
+
+.ad-head {
+  padding-block: 136px 220px;
+}
+
+.ad-arrive {
+  position: relative;
+  z-index: 2;
+}
+
+.ad-head h1 {
+  max-width: 20ch;
+  font-size: clamp(36px, 5vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.ad-head h1 + p {
+  max-width: 56ch;
+  margin-top: 18px;
+  color: #d3cadf;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.5;
+}
+
+.ad-head-tools {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  padding-block: 20px 12px;
+  gap: 8px 24px;
+  margin-top: 26px;
 }
 
-.ad-tools label {
-  margin-inline-end: auto;
-  color: var(--ink-2);
-}
-
-.ad-tools select {
-  margin-inline-start: 6px;
-  color: var(--ink);
-}
-
-/* Its line is always there, so that the list does not jump. */
-.ad-note {
-  flex-basis: 100%;
-  min-height: 1.6em;
-  color: var(--ink-2);
-  font-size: 16px;
-  overflow-wrap: anywhere;
-}
-
-.ad-empty {
-  padding-block: 32px;
-  color: var(--ink-2);
-}
-
-.ad-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 112px auto auto;
-  align-items: center;
-  gap: 4px 12px;
-  min-height: 68px;
-  padding-block: 8px;
-  border-top: 1px solid var(--line);
-}
-
-.ad-row:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.ad-email {
-  overflow-wrap: anywhere;
-}
-
-.ad-row[data-status="new"] .ad-email {
-  font-weight: 500;
-}
-
-.ad-date {
-  color: var(--ink-2);
-  font-size: 16px;
-}
-
-.ad-row > .ad-quiet {
-  margin-inline-end: -12px;
-}
-
-/* The question takes the place of the date and the status. */
-.ad-row:has(.ad-ask) .ad-date {
-  display: none;
-}
-
-.ad-ask {
-  grid-column: 2 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px;
-}
-
-.ad-delete {
-  min-height: 44px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 10px;
-  background: #a3241c;
-}
-
-.admin .ad-delete {
+.admin .ad-night .ad-glass {
+  border: 1px solid rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.08);
   color: #fff;
 }
 
-.ad-delete:hover:not(:disabled) {
-  background: #861c15;
+.admin .ad-night .ad-glass:hover {
+  background: rgb(255 255 255 / 0.2);
 }
 
-@media (max-width: 680px) {
-  .ad-top {
-    min-height: 80px;
+.ad-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.ad-night .ad-count {
+  color: var(--purple-text);
+}
+
+.ad-paper {
+  position: relative;
+  z-index: 2;
+  min-height: 46svh;
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+}
+
+.ad-paper > .edge {
+  color: var(--paper);
+}
+
+.ad-parts {
+  display: grid;
+  gap: 88px;
+  padding-block: 40px 160px;
+}
+
+.ad-paper h2 {
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.ad-waiting {
+  padding-block: 40px;
+  color: var(--ink-2);
+}
+
+.ad-failed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 20px;
+}
+
+.ad-aside {
+  max-width: 60ch;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.ad-problem {
+  color: var(--alarm);
+  font-weight: 500;
+}
+
+.motion .ad-arrive {
+  animation: ad-arrive 620ms var(--ease);
+}
+
+@keyframes ad-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.motion .ad-waiting {
+  animation: ad-late 1ms 600ms backwards;
+}
+
+@keyframes ad-late {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Something to take along: it stands on water ---------- */
+
+.ad-line {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  min-height: 300px;
+  padding: 32px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: #3b1180;
+  color: #fff;
+}
+
+.ad-line-swell {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ad-line-swell path:first-child {
+  fill: #4d179e;
+}
+
+.ad-line-swell path:last-child {
+  fill: #6420c2;
+}
+
+.ad-line-text {
+  position: relative;
+  max-width: 18ch;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.ad-line[data-empty] .ad-line-text {
+  color: #dccbf8;
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.2;
+}
+
+.motion .ad-line-text {
+  animation: ad-arrive 420ms var(--ease);
+}
+
+.ad-line-tools {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+/* ---------- The second step ---------- */
+
+.ad-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 40px 72px;
+}
+
+.ad-step h2 + p {
+  max-width: 44ch;
+  margin-top: 14px;
+  color: var(--ink-2);
+}
+
+.ad-code {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ad-code input {
+  width: 232px;
+  height: 64px;
+  padding-inline: 22px;
+  border: 2px solid #94869f;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 32px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.ad-code input::placeholder {
+  color: #c6bccf;
+}
+
+.ad-code input[aria-invalid] {
+  border-color: var(--alarm);
+}
+
+.ad-code .button {
+  min-height: 64px;
+  border-radius: 20px;
+}
+
+.ad-code .ad-problem {
+  flex-basis: 100%;
+  min-height: 1.6em;
+}
+
+.ad-set-up ol {
+  display: grid;
+  gap: 4px;
+  margin-block: 20px 24px;
+  padding-inline-start: 22px;
+  list-style: decimal;
+}
+
+.ad-qr {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  color: var(--ink-2);
+}
+
+.ad-qr img {
+  padding: 18px;
+  border-radius: 28px;
+  background: #fff;
+}
+
+.ad-qr code {
+  display: block;
+  max-width: 24ch;
+  margin-top: 4px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- What is said, and what is asked ---------- */
+
+.ad-said {
+  position: fixed;
+  inset-block-end: max(20px, env(safe-area-inset-bottom));
+  inset-inline: 16px;
+  z-index: 40;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.ad-said p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 24px;
+  border-radius: 26px;
+  background: var(--ink);
+  color: #fff;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+
+.ad-said p:has(button) {
+  padding-inline-end: 8px;
+}
+
+.ad-said button {
+  flex: none;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.16);
+  font-weight: 500;
+}
+
+.motion .ad-said p {
+  animation: ad-arrive 320ms var(--ease);
+}
+
+.ad-dialog {
+  width: min(460px, 100vw - 32px);
+  padding: 28px;
+  border: 0;
+  border-radius: 28px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.ad-dialog::backdrop {
+  background: rgb(10 7 16 / 0.6);
+}
+
+.ad-dialog h2 {
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.ad-dialog h2 + p {
+  margin-top: 10px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.ad-option {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  font-weight: 500;
+}
+
+.ad-option input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 3px 0 0;
+  accent-color: var(--sea);
+}
+
+.ad-option small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.ad-dialog .ad-problem:not(:empty) {
+  margin-top: 16px;
+}
+
+.ad-dialog-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.admin .ad-dialog-tools :is(.button, .ad-quiet) {
+  min-height: 48px;
+  border-radius: 24px;
+}
+
+.admin .ad-danger {
+  background: var(--alarm);
+}
+
+.admin .ad-danger:hover {
+  background: #8c1d17;
+}
+
+@media (max-width: 760px) {
+  .ad-in {
+    width: calc(100vw - 40px);
   }
 
-  .ad-main {
-    padding-top: 16px;
+  .ad-night {
+    min-height: 400px;
   }
 
-  .ad-tools label {
-    flex-basis: 100%;
+  .ad-wave {
+    height: 380px;
   }
 
-  .ad-tools .button {
-    flex: 1;
+  .ad-head {
+    padding-block: 112px 168px;
   }
 
-  .ad-row {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    padding-block: 14px;
+  .ad-parts {
+    gap: 64px;
+    padding-block: 24px 120px;
   }
 
-  .ad-email {
-    grid-column: 1 / -1;
+  .ad-step {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .ad-ask {
-    grid-column: 1 / -1;
+  .ad-line {
+    gap: 36px;
+    min-height: 240px;
+    padding: 24px;
+    border-radius: 26px;
+  }
+
+  .ad-code :is(label, input, .button) {
+    width: 100%;
   }
 }

@@ -2,28 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
 import { to, withoutLang, type Lang } from "@/lib/lang";
 import { EMAIL, mailto, type NAV } from "@/lib/site";
 import { Logo } from "./Logo";
-
-const FOLD_AFTER_PX = 80;
-/** The middle of the bar, from the top of the window. What lies there decides whether the bar is light or dark. */
-const BAR_MIDDLE_PX = 44;
+import { useGround, useMenu } from "./use-bar";
 
 const WORDS = {
   en: { home: "Mawj, home", main: "Main", menu: "Menu", close: "Close", mail: "Write to us", other: "العربية", short: "ع" },
   ar: { home: "موج، الصفحة الرئيسية", main: "القائمة الرئيسية", menu: "القائمة", close: "إغلاق", mail: "راسلنا", other: "English", short: "EN" },
 };
-
-/** Parts with a light ground carry data-ground="light". Later parts lie above earlier ones, so the last one counts. */
-function isOnLight(): boolean {
-  const under = Array.from(document.querySelectorAll<HTMLElement>("[data-ground]")).findLast((part) => {
-    const box = part.getBoundingClientRect();
-    return box.top <= BAR_MIDDLE_PX && box.bottom > BAR_MIDDLE_PX;
-  });
-  return under?.dataset.ground === "light";
-}
 
 interface BarProps {
   lang: Lang;
@@ -32,37 +19,10 @@ interface BarProps {
 
 export function Bar({ lang, nav }: BarProps) {
   const path = withoutLang(usePathname());
-  const [folded, setFolded] = useState(false);
-  const [light, setLight] = useState(false);
-  const [open, setOpen] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
+  const { folded, light } = useGround(path);
+  const { open, setOpen, toggle } = useMenu();
   const t = WORDS[lang];
   const other: Lang = lang === "en" ? "ar" : "en";
-
-  useEffect(() => {
-    const look = () => {
-      setFolded(window.scrollY > FOLD_AFTER_PX);
-      setLight(isOnLight());
-    };
-    look();
-    window.addEventListener("scroll", look, { passive: true });
-    window.addEventListener("resize", look);
-    return () => {
-      window.removeEventListener("scroll", look);
-      window.removeEventListener("resize", look);
-    };
-  }, [path]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setOpen(false);
-      toggle.current?.focus();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
 
   const isHere = (target: string) => path === target || path.startsWith(`${target}/`);
   const close = () => setOpen(false);
