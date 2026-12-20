@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   // Allow phones/other devices on the LAN to load dev assets (e.g. http://192.168.1.137:3000)
   allowedDevOrigins: ["192.168.1.137", "192.168.1.*"],
 
+  // Pictures in the admin area come from the storage of the database.
+  images: { remotePatterns: [{ protocol: "https", hostname: "izoqmhazkczvyuokzafg.supabase.co" }] },
+
   // The pages have two root layouts, [lang] and admin, so the 404 page has to bring its own.
   experimental: { globalNotFound: true },
 

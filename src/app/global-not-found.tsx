@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Tajawal } from "next/font/google";
+import Link from "next/link";
 import { Logo } from "@/components/site/Logo";
 import { Wave } from "@/components/site/Wave";
 import "@/styles/base.css";
@@ -21,15 +22,15 @@ export default function GlobalNotFound() {
             <Logo className="ct-logo" />
             <h1>Nothing here</h1>
             <p>
-              <a className="text-link" href="/">
+              <Link className="text-link" href="/">
                 Go to the home page
-              </a>
+              </Link>
             </p>
             <p lang="ar" dir="rtl">
               لا شيء هنا.{" "}
-              <a className="text-link" href="/ar">
+              <Link className="text-link" href="/ar">
                 إلى الصفحة الرئيسية
-              </a>
+              </Link>
             </p>
           </div>
         </main>
