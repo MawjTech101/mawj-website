@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { Bar } from "@/components/site/Bar";
 import { BEFORE_PAINT, Follow } from "@/components/site/Follow";
 import { Footer } from "@/components/site/Footer";
+import { readPosts } from "@/lib/blog";
 import { LANGS, dirOf, isLang } from "@/lib/lang";
-import { EMAIL, SITE_URL } from "@/lib/site";
+import { BLOG_NAV, EMAIL, NAV, SITE_URL } from "@/lib/site";
 import "@/styles/base.css";
 import "@/styles/bar.css";
 import "@/styles/contact.css";
@@ -43,6 +44,7 @@ const SKIP = { en: "Skip to the content", ar: "انتقل إلى المحتوى"
 export default async function SiteLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
+  const nav = readPosts().length > 0 ? [...NAV, BLOG_NAV] : NAV;
 
   return (
     <html lang={lang} dir={dirOf(lang)} className={`${spaceGrotesk.variable} ${tajawal.variable}`} suppressHydrationWarning>
@@ -51,9 +53,9 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
         <a className="skip" href="#main">
           {SKIP[lang]}
         </a>
-        <Bar lang={lang} />
+        <Bar lang={lang} nav={nav} />
         <main id="main">{children}</main>
-        <Footer lang={lang} />
+        <Footer lang={lang} nav={nav} />
         <Follow />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ORGANIZATION }} />
       </body>

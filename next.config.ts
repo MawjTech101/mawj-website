@@ -1,7 +1,11 @@
+import { readdirSync } from "node:fs";
 import type { NextConfig } from "next";
 
 /** The public site lives under app/[lang]. English has no prefix, so "/about" is served from "/en/about". */
 const ENGLISH_WITHOUT_PREFIX = "/:path((?!en$|en/|ar$|ar/|api/|admin|auth/|_next/|.*\\.[a-z0-9]+$).+)";
+
+/** The blog appears with its first post, see content/blog/README.md. */
+const hasPosts = readdirSync("content/blog").some((file) => file.endsWith(".md") && file !== "README.md");
 
 const nextConfig: NextConfig = {
   // Allow phones/other devices on the LAN to load dev assets (e.g. http://192.168.1.137:3000)
@@ -25,7 +29,12 @@ const nextConfig: NextConfig = {
       // Hidden, see archive/README.md. Not permanent: browsers would remember it after the pages come back.
       { source: "/portfolio/:path*", destination: "/", permanent: false },
       { source: "/agents", destination: "/", permanent: false },
-      { source: "/blog/:path*", destination: "/", permanent: false },
+      ...(hasPosts
+        ? []
+        : [
+            { source: "/blog/:path*", destination: "/", permanent: false },
+            { source: "/ar/blog/:path*", destination: "/ar", permanent: false },
+          ]),
 
       // One address for every English page.
       { source: "/en", destination: "/", permanent: true },

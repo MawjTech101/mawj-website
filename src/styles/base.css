@@ -179,6 +179,24 @@ a {
   opacity: 0.3;
 }
 
+/* No water stands still. */
+.motion .edge-back {
+  animation: edge-drift 9s ease-in-out -4s infinite alternate;
+}
+
+.motion .edge-front {
+  animation: edge-drift 7s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes edge-drift {
+  from {
+    transform: translateX(-150px);
+  }
+  to {
+    transform: translateX(150px);
+  }
+}
+
 [dir="rtl"] .edge {
   scale: -1 1;
 }

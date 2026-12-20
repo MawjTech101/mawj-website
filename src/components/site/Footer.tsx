@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { to, type Lang } from "@/lib/lang";
-import { EMAIL, LEGAL_NAV, NAV, mailto } from "@/lib/site";
+import { EMAIL, LEGAL_NAV, mailto, type NAV } from "@/lib/site";
+import { Edge } from "./Edge";
 import { Logo } from "./Logo";
 
 const WORDS = {
@@ -8,15 +9,23 @@ const WORDS = {
   ar: { mawj: "موج", app: "Plant AI", mail: "راسلنا", place: "إسطنبول، تركيا" },
 };
 
-export function Footer({ lang }: { lang: Lang }) {
+interface FooterProps {
+  lang: Lang;
+  nav: typeof NAV;
+}
+
+export function Footer({ lang, nav }: FooterProps) {
   const t = WORDS[lang];
   return (
     <footer className="foot" data-ground="dark">
+      <div className="foot-edge">
+        <Edge />
+      </div>
       <div className="foot-links">
         <nav aria-labelledby="foot-mawj">
           <h2 id="foot-mawj">{t.mawj}</h2>
           <ul>
-            {NAV.map((item) => (
+            {nav.map((item) => (
               <li key={item.path}>
                 <Link href={to(lang, item.path)}>{item.label[lang]}</Link>
               </li>

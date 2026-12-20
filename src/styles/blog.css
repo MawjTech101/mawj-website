@@ -1,0 +1,242 @@
+/* A quiet list and a page made for reading. */
+
+.blog {
+  background: #f7f5f9;
+  color: #17111f;
+}
+
+.bl-in {
+  width: min(1080px, 100vw - 48px);
+  margin-inline: auto;
+  padding-block: 152px 240px;
+}
+
+.blog h1 {
+  font-size: clamp(42px, 6.4vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+html:lang(ar) .blog h1:lang(ar) {
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.bl-lead {
+  max-width: 44ch;
+  margin-top: 16px;
+  color: #544d5f;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.5;
+}
+
+.blog :focus-visible {
+  outline-color: #7b2ae6;
+}
+
+/* ---------- The list: the newest post is wide, the others stand in pairs ---------- */
+
+.bl-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 32px;
+  margin-top: 64px;
+  font-family: var(--font-latin), sans-serif;
+  text-align: left;
+}
+
+.bl-list a {
+  display: grid;
+  gap: 20px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bl-list img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 24px;
+  object-fit: cover;
+}
+
+.bl-list li:first-child {
+  grid-column: 1 / -1;
+}
+
+.bl-list li:first-child a {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: stretch;
+  gap: 32px;
+  padding: 12px;
+  border-radius: 32px;
+  background: #ece7f1;
+}
+
+.bl-list li:first-child img {
+  order: 2;
+}
+
+.bl-list li:first-child a > div {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0 20px 24px;
+}
+
+.bl-list li:first-child small {
+  margin-top: auto;
+}
+
+.bl-list h2 {
+  font-size: clamp(24px, 2.3vw, 32px);
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+
+.bl-list a:hover h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+
+.bl-list p {
+  max-width: 46ch;
+  margin-top: 10px;
+  color: #544d5f;
+}
+
+.bl-list small,
+.bl-by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  color: #5f5869;
+  font-size: 16px;
+}
+
+.bl-list small {
+  margin-top: 16px;
+}
+
+/* ---------- The post ---------- */
+
+.bl-post {
+  padding-top: 112px;
+}
+
+.bl-picture {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+
+.bl-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 680px);
+  gap: 48px;
+  margin-top: 56px;
+  text-align: left;
+}
+
+.bl-text {
+  grid-column: 2;
+  font-family: var(--font-read), sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.bl-text :is(h1, h2) {
+  font-family: var(--font-latin), sans-serif;
+}
+
+.blog .bl-text h1 {
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 1.08;
+}
+
+.bl-by {
+  margin-block: 20px 36px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgb(23 17 31 / 0.14);
+  font-family: var(--font-latin), sans-serif;
+  line-height: 1.5;
+}
+
+.bl-text h2 {
+  margin-block: 48px 12px;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.bl-text p {
+  margin-bottom: 20px;
+}
+
+.bl-text ul {
+  margin-bottom: 20px;
+  padding-inline-start: 22px;
+  list-style: disc;
+}
+
+.bl-text li {
+  margin-bottom: 8px;
+}
+
+.bl-text strong {
+  font-weight: 600;
+}
+
+.bl-contents ul {
+  position: sticky;
+  top: 112px;
+  display: grid;
+  border-inline-start: 2px solid rgb(123 42 230 / 0.28);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.bl-contents a {
+  display: block;
+  padding: 10px 16px;
+  color: #544d5f;
+  text-decoration: none;
+}
+
+.bl-contents a:hover {
+  color: #17111f;
+  text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+  .bl-list,
+  .bl-list li:first-child a,
+  .bl-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bl-list li:first-child img {
+    order: 0;
+  }
+
+  .bl-list li:first-child a {
+    gap: 8px;
+  }
+
+  .bl-list li:first-child a > div {
+    padding: 16px 12px;
+    gap: 4px;
+  }
+
+  .bl-contents {
+    display: none;
+  }
+
+  .bl-text {
+    grid-column: 1;
+  }
+
+  .bl-picture {
+    aspect-ratio: 4 / 3;
+  }
+}

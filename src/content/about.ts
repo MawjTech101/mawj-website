@@ -7,6 +7,7 @@ interface AboutContent {
   intro: string;
   people: { name: string; role: string; text: string; photo: string; alt: string }[];
   facts: { title: string; text: string }[];
+  built: string;
   end: { title: string; text: string; action: string };
 }
 
@@ -37,6 +38,7 @@ export const ABOUT: Both<AboutContent> = {
       { title: "In Istanbul", text: "This is where we work." },
       { title: "موج", text: "Our name in Arabic. It means waves." },
     ],
+    built: "Plant AI is built with",
     end: { title: "Say hello", text: "We read every mail.", action: "Write to us" },
   },
   ar: {
@@ -65,6 +67,7 @@ export const ABOUT: Both<AboutContent> = {
       { title: "في إسطنبول", text: "هنا نعمل." },
       { title: "Mawj", text: "هكذا نكتب اسمنا بالحروف اللاتينية." },
     ],
+    built: "بنينا Plant AI باستخدام",
     end: { title: "راسلنا", text: "نقرأ كل رسالة.", action: "اكتب إلينا" },
   },
 };

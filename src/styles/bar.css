@@ -252,6 +252,20 @@
   --corner: 100%;
 }
 
+/* After a light page the footer arrives on a wave. Everywhere else the last wave already leads into it. */
+.foot-edge {
+  display: none;
+  color: var(--night);
+}
+
+body:has(:is(.paper, .blog)) .foot-edge {
+  display: block;
+}
+
+body:has(:is(.paper, .blog)) .foot-edge .edge {
+  inset-inline: 0;
+}
+
 .foot-links {
   display: grid;
   grid-template-columns: repeat(3, auto);

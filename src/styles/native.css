@@ -1,6 +1,7 @@
 /* Native, in the colours of its own page: market paper and emerald. */
 
 .nt {
+  overflow-x: clip; /* the tray reaches over the edge on small windows */
   background: var(--market);
   color: var(--market-ink);
 }
@@ -59,20 +60,41 @@ html:lang(ar) .nt h1 {
   font-size: 16px;
 }
 
-.nt-phone {
-  justify-self: center;
-  text-align: center;
+/* A tray, a plate, and what the app says about it. */
+.nt-table {
+  position: relative;
+  width: min(100%, 500px);
+  aspect-ratio: 1;
+  justify-self: end;
+  container-type: inline-size;
 }
 
-.nt-phone img {
-  width: auto;
-  height: min(68svh, 640px);
+.nt-table::before {
+  content: "";
+  position: absolute;
+  inset: -4% -12% auto auto;
+  width: 108%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--market-green);
 }
 
-.nt-phone figcaption {
-  margin-top: 16px;
-  color: #525a52;
-  font-size: 16px;
+.nt-table img {
+  position: absolute;
+  height: auto;
+}
+
+.nt-plate {
+  left: 7%;
+  top: 4%;
+  width: 90%;
+}
+
+.nt-meal {
+  left: -10%;
+  bottom: 2%;
+  width: 72%;
+  filter: drop-shadow(0 3cqw 5cqw rgb(28 36 30 / 0.22));
 }
 
 .nt-hero :focus-visible {
@@ -114,7 +136,7 @@ html:lang(ar) .nt h2 {
 
 .nt-swaps ul {
   margin-top: 56px;
-  font-size: clamp(28px, 5.2vw, 76px);
+  font-size: clamp(28px, 4.2vw, 60px);
   font-weight: 500;
   line-height: 1.34;
   letter-spacing: -0.04em;
@@ -187,29 +209,146 @@ html:lang(ar) .nt-swaps ul {
   color: var(--market);
 }
 
-.nt-more dl {
+.nt-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px 48px;
-  padding-block: 72px calc(80px + 46svh);
+  gap: 24px;
+  padding-block: 88px calc(80px + 46svh);
   color: var(--market-ink);
 }
 
-.nt-more dt {
-  margin-bottom: 8px;
-  font-size: 26px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+/* Tall cards in the colours of a market: paper, emerald, pepper. */
+.nt-card {
+  --card: #fffdf6;
+  --card-2: #ebe4cd;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 32px 0;
+  border-radius: 28px;
+  background: linear-gradient(var(--card), var(--card-2));
+  overflow: hidden;
 }
 
-html:lang(ar) .nt-more dt {
-  font-weight: 700;
+.nt-card:nth-child(2) {
+  --card: #12a06d;
+  --card-2: #0a7a52;
+  color: #fff;
+}
+
+.nt-card:nth-child(3) {
+  --card: #f6d9a8;
+  --card-2: #f0b96c;
+}
+
+.nt .nt-card h2 {
+  max-width: none;
+  font-size: clamp(27px, 2.5vw, 36px);
+  letter-spacing: -0.03em;
+}
+
+html:lang(ar) .nt .nt-card h2 {
   letter-spacing: 0;
 }
 
-.nt-more dd {
-  max-width: 32ch;
-  color: #525a52;
+.nt-card p {
+  max-width: 30ch;
+  margin-block: 10px 28px;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.nt-scene {
+  position: relative;
+  aspect-ratio: 1 / 1.06;
+  margin: auto -8px 0;
+  container-type: inline-size;
+}
+
+.nt-scene img {
+  position: absolute;
+  height: auto;
+}
+
+.nt-scene img:first-child {
+  left: 12%;
+  top: 0;
+  width: 84%;
+}
+
+.nt-scene img:last-child:not(:first-child) {
+  left: -2%;
+  top: 62%;
+  width: 80%;
+  filter: drop-shadow(0 3cqw 5cqw rgb(28 36 30 / 0.24));
+}
+
+.nt-card:nth-child(2) .nt-scene img {
+  left: 15%;
+  width: 70%;
+}
+
+.nt-swaps-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  column-gap: 48px;
+}
+
+.nt-swaps-in > * {
+  grid-column: 1;
+}
+
+.nt-swaps-in > .nt-turn {
+  grid-area: 1 / 2 / 5 / 3;
+  align-self: center;
+}
+
+/* The plate turns over while the words change. */
+.nt-turn {
+  position: sticky;
+  top: 24svh;
+  display: grid;
+  width: 100%;
+  perspective: 1600px;
+}
+
+.nt-turn img {
+  grid-area: 1 / 1;
+  width: 100%;
+}
+
+.nt-turn img:first-child {
+  display: none;
+}
+
+@supports (animation-timeline: view()) {
+  .motion .nt-swaps-in {
+    view-timeline: --swaps block;
+  }
+
+  .motion .nt-turn img:first-child {
+    display: block;
+    animation: nt-away linear both;
+    animation-timeline: --swaps;
+    animation-range: cover 34% cover 43%;
+  }
+
+  .motion .nt-turn img:last-child {
+    animation: nt-back linear both;
+    animation-timeline: --swaps;
+    animation-range: cover 43% cover 52%;
+  }
+}
+
+@keyframes nt-away {
+  to {
+    transform: rotateY(-90deg);
+  }
+}
+
+@keyframes nt-back {
+  from {
+    transform: rotateY(90deg);
+  }
 }
 
 .nt .end h2 {
@@ -223,16 +362,30 @@ html:lang(ar) .nt-more dt {
     padding-block: 120px 130px;
   }
 
-  .nt-phone img {
-    width: 66vw;
-    height: auto;
+  .nt-table {
+    width: 82%;
+    justify-self: center;
   }
 
-  .nt-more dl {
+  .nt-table::before {
+    inset-inline-end: -8%;
+  }
+
+  .nt-cards,
+  .nt-swaps-in {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .nt-swaps-in > .nt-turn {
+    position: relative;
+    top: 0;
+    grid-area: auto;
+    justify-self: center;
+    width: 76%;
+    margin-top: 48px;
+  }
+
   .nt-swaps > .nt-in {
-    padding-bottom: 180px;
+    padding-bottom: 160px;
   }
 }

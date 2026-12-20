@@ -2,8 +2,9 @@
 export function Edge() {
   return (
     <svg className="edge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-      <path className="edge-back" d="M0 120V74C260 34 520 8 800 8 1060 8 1260 36 1440 66V120Z" />
-      <path d="M0 120V84C220 46 420 24 640 24 920 24 1180 66 1440 96V120Z" />
+      {/* Wider than the window on both sides, so that they can drift. */}
+      <path className="edge-back" d="M-200 120V92C60 50 480 8 800 8 1120 8 1400 50 1640 96V120Z" />
+      <path className="edge-front" d="M-200 120V108C40 64 380 24 640 24 960 24 1300 78 1640 112V120Z" />
     </svg>
   );
 }

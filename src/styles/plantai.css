@@ -125,83 +125,51 @@ html:lang(ar) .pa-hero h1 {
   font-size: 16px;
 }
 
-.pa-hero-phone {
-  justify-self: center;
-  width: auto;
-  height: min(70svh, 680px);
+/* What the app says about the leaf behind it. */
+.pa-found {
+  display: grid;
+  justify-items: end;
+  gap: 20px;
+  padding-top: 8vh;
+}
+
+.pa-found img:first-child {
+  width: clamp(120px, 13vw, 190px);
+  margin-inline-end: 30%;
+}
+
+.pa-found img:last-child {
+  width: min(100%, 470px);
+  filter: drop-shadow(0 28px 48px rgb(0 24 14 / 0.45));
+}
+
+.motion .pa-found img {
+  animation: found 800ms var(--ease) 500ms backwards;
+}
+
+.motion .pa-found img:last-child {
+  animation-delay: 750ms;
+}
+
+@keyframes found {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
 }
 
 /* ---------- Free, Premium ---------- */
 
 .pa-free,
 .pa-premium,
-.pa-notes,
 .pa-end {
   position: relative;
 }
 
 /* The wave front of a part takes the colour of the part, the text its own. */
-.pa-free,
-.pa-notes {
+.pa-free {
   background: var(--paper);
   color: var(--paper);
-}
-
-.pa-free > .pa-in,
-.pa-notes > .pa-in {
-  color: var(--paper-ink);
-}
-
-.pa-free > .pa-in {
-  padding-block: 72px 240px;
-}
-
-.pa-features {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 56px 40px;
-  margin-top: 56px;
-}
-
-.pa-features img {
-  width: min(100%, 300px);
-  filter: drop-shadow(0 24px 40px rgb(3 40 27 / 0.16));
-}
-
-/* The notification is wider than the phone, so this picture is wider by as much. */
-.pa-features [data-screen="reminder"] img {
-  width: min(108.2%, 325px);
-  max-width: none;
-  margin-inline-start: -12px;
-}
-
-/* The three stand on a wave, not on a line. */
-@media (min-width: 761px) {
-  .pa-free .pa-features li:nth-child(2) {
-    margin-top: 72px;
-  }
-
-  .pa-free .pa-features li:nth-child(3) {
-    margin-top: 24px;
-  }
-}
-
-.pa-features h3 {
-  margin-block: 28px 6px;
-  font-size: 26px;
-  line-height: 1.2;
-}
-
-.pa-features p {
-  max-width: 30ch;
-  color: var(--paper-ink-2);
-}
-
-.pa-limits {
-  max-width: 44ch;
-  margin-top: 64px;
-  font-size: clamp(20px, 2vw, 26px);
-  line-height: 1.4;
 }
 
 .pa-premium {
@@ -209,72 +177,114 @@ html:lang(ar) .pa-hero h1 {
   color: var(--leaf-deep);
 }
 
-.pa-premium-in {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-  align-items: center;
-  gap: 64px;
-  padding-block: 56px 240px;
+.pa-free > .pa-in {
+  padding-block: 88px 200px;
+  color: var(--paper-ink);
+}
+
+.pa-premium > .pa-in {
+  padding-block: 72px 200px;
   color: var(--leaf-cream);
+}
+
+.pa-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 56px;
 }
 
 .pa-premium .pa-features {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 0;
 }
 
-.pa-premium .pa-features p {
-  color: #d5dfcf;
+/* Tall cards, each with a green of its own from the logo of the app. */
+.pa-card {
+  --card: #033e2b;
+  --card-2: #0d7350;
+  --card-text: #fbf6e6;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 32px 28px;
+  border-radius: 28px;
+  background: linear-gradient(var(--card-2), var(--card) 66%);
+  color: var(--card-text);
+  overflow: hidden;
 }
 
-.pa-premium .pa-features img {
-  filter: none;
+.pa-card[data-scene="water"] {
+  --card: #9fd873;
+  --card-2: #d3f0a4;
+  --card-text: #0d2b1c;
+}
+
+.pa-card[data-scene="remind"] {
+  --card: #e3e7d8;
+  --card-2: #f3f0dc;
+  --card-text: #14261c;
+}
+
+.pa-card[data-scene="diagnose"] {
+  --card: #0a5c40;
+  --card-2: #12845d;
+}
+
+.pa-card[data-scene="ask"] {
+  --card: #b4e285;
+  --card-2: #def3b8;
+  --card-text: #0d2b1c;
+}
+
+.pa-card h3 {
+  font-size: clamp(27px, 2.5vw, 36px);
+  line-height: 1.12;
+}
+
+html:lang(ar) .pa-card h3 {
+  line-height: 1.4;
+}
+
+.pa-card p {
+  max-width: 34ch;
+  margin-block: 10px 24px;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.pa-card .scene {
+  width: calc(100% + 32px);
+  margin: auto -16px 0;
+}
+
+.pa-premium .pa-card .scene {
+  width: min(100%, 480px);
+  margin-inline: auto;
+}
+
+.pa-limits,
+.pa-trial {
+  max-width: 44ch;
+  margin-top: 48px;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.4;
+}
+
+.pa-trial {
+  margin-top: 28px;
 }
 
 .pa-list {
-  margin-block: 32px 28px;
-  font-size: clamp(19px, 1.7vw, 23px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 56px;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.35;
 }
 
 .pa-list li {
-  padding-block: 14px;
-  border-top: 1px solid rgb(251 246 230 / 0.18);
-}
-
-.pa-list li:last-child {
-  border-bottom: 1px solid rgb(251 246 230 / 0.18);
-}
-
-/* ---------- Good to know ---------- */
-
-.pa-notes > .pa-in {
-  padding-block: 56px calc(64px + 44svh);
-}
-
-.pa-notes dl {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr;
-  gap: 32px 48px;
-  margin-block: 48px 32px;
-}
-
-.pa-notes dt {
-  margin-bottom: 6px;
-  font-size: 20px;
-  font-weight: 600;
-}
-
-html:lang(ar) .pa-notes dt {
-  font-weight: 700;
-}
-
-.pa-notes dd {
-  max-width: 42ch;
-  color: var(--paper-ink-2);
-}
-
-.pa-notes :focus-visible {
-  outline-color: var(--leaf-deep);
+  padding-top: 16px;
+  border-top: 1px solid rgb(251 246 230 / 0.24);
 }
 
 /* ---------- The test ---------- */
@@ -329,40 +339,44 @@ html:lang(ar) .pa-notes dt {
 @media (max-width: 760px) {
   .pa-hero-in {
     grid-template-columns: minmax(0, 1fr);
-    padding-block: 112px 0;
+    align-content: start;
+    gap: 24px;
+    padding-block: 112px 120px;
   }
 
   .pa-hero::after {
-    background: linear-gradient(var(--leaf-deep) 46%, rgb(3 62 43 / 0.35) 78%, rgb(3 62 43 / 0.6));
+    background: linear-gradient(var(--leaf-deep) 44%, rgb(3 62 43 / 0.3) 78%, rgb(3 62 43 / 0.6));
   }
 
   .pa-hero-leaf {
     object-position: 50% 100%;
   }
 
-  .pa-hero-phone {
-    width: 74vw;
-    height: auto;
-    margin-bottom: -50vw;
+  .pa-found {
+    justify-items: start;
+    gap: 14px;
+    padding-top: 0;
+  }
+
+  .pa-found img:first-child {
+    margin-inline: 8% 0;
   }
 
   .pa-features,
-  .pa-premium .pa-features,
-  .pa-premium-in,
-  .pa-notes dl {
+  .pa-premium .pa-features {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .pa-features img {
-    width: 70vw;
+  .pa-card {
+    padding: 28px 24px 20px;
   }
 
-  .pa-features [data-screen="reminder"] img {
-    width: 75.7vw;
+  .pa-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .pa-free > .pa-in,
   .pa-premium > .pa-in {
-    padding-bottom: 160px;
+    padding-bottom: 140px;
   }
 }

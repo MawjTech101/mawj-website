@@ -11,6 +11,9 @@ export const NAV: { path: string; label: Both<string> }[] = [
   { path: "/contact", label: { en: "Contact", ar: "تواصل" } },
 ];
 
+/** Stands in the menu as soon as there is a post. */
+export const BLOG_NAV = { path: "/blog", label: { en: "Blog", ar: "المدونة" } };
+
 export const LEGAL_NAV: { path: string; label: Both<string> }[] = [
   { path: "/plantai/support", label: { en: "Help", ar: "المساعدة" } },
   { path: "/plantai/privacy", label: { en: "Privacy", ar: "الخصوصية" } },

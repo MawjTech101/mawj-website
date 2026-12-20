@@ -1,9 +1,10 @@
 /**
  * The wave of Mawj, drawn by one fragment shader: one long, calm swell across the whole width.
  *
- * One swell runs through, slowly enough to be calm and fast enough to be seen: a crest crosses the screen in ten seconds. The height depends on the width of the window, so the slopes stay gentle on
- * a phone. `fill` lets a thin line swell into the wave, `flood` lifts it over the screen. Above the water the picture is
- * transparent, so the wave can wash over whatever lies behind the canvas.
+ * One swell runs through, slowly enough to be calm and fast enough to be seen: a crest crosses the screen in ten seconds.
+ * The height depends on the width of the window, so the slopes stay gentle on a phone. `fill` lets a thin line swell into
+ * the wave, `flood` lifts it over the screen. Above the water the picture is transparent, so the wave can wash over
+ * whatever lies behind the canvas.
  */
 export const VERTEX = `
 attribute vec2 p;

@@ -1,0 +1,485 @@
+/* ---------- A light part that says what the app does not do ---------- */
+
+.honest {
+  position: relative;
+  background: #fbfbf8;
+  color: #fbfbf8;
+}
+
+.honest-ground {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 340px);
+}
+
+/* Soft colours, far apart. They drift with the scroll. */
+.honest-sky {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(38% 42% at 14% 58%, rgb(150 214 170 / 0.62), transparent 70%),
+    radial-gradient(42% 52% at 90% 48%, rgb(157 110 240 / 0.5), transparent 70%),
+    radial-gradient(30% 26% at 58% 8%, rgb(214 238 170 / 0.5), transparent 70%);
+}
+
+.honest-in {
+  position: relative;
+  width: var(--page);
+  margin-inline: auto;
+  padding-block: 96px calc(64px + 44svh);
+  color: #17111f;
+  text-align: center;
+}
+
+.honest h2 {
+  max-width: 20ch;
+  margin-inline: auto;
+  line-height: 1.16;
+}
+
+html:lang(ar) .honest h2 {
+  max-width: 26ch;
+  line-height: 1.6;
+}
+
+/* One phrase on a strip that sweeps in behind it. */
+.swept {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  padding-inline: 0.16em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.swept:not(:lang(ar)) {
+  font-style: oblique 9deg;
+}
+
+.swept::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.06em 0 -0.02em;
+  border-radius: 0.06em;
+  background: #7b2ae6;
+  transform-origin: 0 50%;
+}
+
+[dir="rtl"] .swept::before {
+  transform-origin: 100% 50%;
+}
+
+.honest-lead {
+  margin-top: 20px;
+  color: #4d4559;
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+
+.honest-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1080px;
+  margin: 56px auto 40px;
+}
+
+/* A line with a dot over each card. */
+.honest-dot {
+  position: relative;
+  display: block;
+  margin-bottom: 24px;
+  padding-top: 32px;
+  color: #5c00c1;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.honest-dot::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #7b2ae6;
+  box-shadow: 0 0 0 6px rgb(123 42 230 / 0.2);
+}
+
+.honest-cards li:not(:last-child) .honest-dot::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  inset-inline-start: 50%;
+  width: calc(100% + 24px);
+  height: 2px;
+  background: rgb(123 42 230 / 0.45);
+  transform-origin: 0 50%;
+}
+
+[dir="rtl"] .honest-cards li:not(:last-child) .honest-dot::after {
+  transform-origin: 100% 50%;
+}
+
+.honest :focus-visible {
+  outline-color: #7b2ae6;
+}
+
+/* ---------- The card that turns ---------- */
+
+.turn {
+  --card: #033e2b;
+  --card-2: #0d7350;
+  --card-text: #fbf6e6;
+  position: relative;
+  perspective: 1800px;
+  color: var(--card-text);
+}
+
+.turn[data-world="night"] {
+  --card: #1c0a38;
+  --card-2: #6d28d9;
+  --card-text: #f6f2fb;
+}
+
+.turn[data-world="lime"] {
+  --card: #9fd873;
+  --card-2: #d3f0a4;
+  --card-text: #0d2b1c;
+}
+
+.turn-card {
+  display: grid;
+  aspect-ratio: 1 / 1.42;
+  transform-style: preserve-3d;
+  transition: transform 700ms var(--ease);
+}
+
+.turn[data-turned] .turn-card {
+  transform: rotateY(180deg);
+}
+
+.turn-front,
+.turn-back {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  padding: 40px 24px 28px;
+  border-radius: 28px;
+  background: linear-gradient(var(--card-2), var(--card) 62%);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.turn-back {
+  justify-content: center;
+  background: var(--card);
+  transform: rotateY(180deg);
+}
+
+.turn h3 {
+  max-width: 11ch;
+  font-size: clamp(25px, 2.3vw, 33px);
+  line-height: 1.14;
+}
+
+html:lang(ar) .turn h3 {
+  max-width: 14ch;
+  line-height: 1.4;
+}
+
+.turn-back p {
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.5;
+}
+
+.turn-scene {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  margin-top: 24px;
+  container-type: size;
+}
+
+.turn-scene img {
+  position: absolute;
+  height: auto;
+  max-width: none;
+}
+
+.turn-button {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  width: 100%;
+  padding: 18px;
+  border: 0;
+  border-radius: 28px;
+  background: none;
+  color: var(--card-text);
+  cursor: pointer;
+}
+
+.turn-button svg {
+  opacity: 0.75;
+  transition: opacity 160ms var(--ease), transform 460ms var(--ease);
+}
+
+.turn-button:hover svg {
+  opacity: 1;
+  transform: rotate(60deg);
+}
+
+.turn-button:focus-visible {
+  outline: 3px solid #7b2ae6;
+  border-radius: 28px;
+}
+
+.ho-photo {
+  --side: min(96cqw, 84cqh);
+  left: calc(50% - var(--side) / 2);
+  top: 0;
+  width: var(--side);
+  aspect-ratio: 1 / 0.94;
+  border-radius: 20px;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+
+.ho-tag {
+  left: 12cqw;
+  top: calc(min(96cqw, 84cqh) * 0.94 - 16cqw);
+  width: 31cqw;
+}
+
+.ho-line {
+  left: -2cqw;
+  bottom: 2cqh;
+  width: 104cqw;
+  filter: drop-shadow(0 10px 18px rgb(0 24 14 / 0.3));
+}
+
+.ho-screen {
+  left: 16cqw;
+  top: 10cqh;
+  width: 68cqw;
+  opacity: 0.55;
+  mask-image: linear-gradient(#000 30cqh, transparent 84cqh);
+}
+
+.ho-note {
+  left: -2cqw;
+  top: 34cqh;
+  width: 104cqw;
+  filter: drop-shadow(0 16px 28px rgb(10 2 24 / 0.55));
+}
+
+.ho-grid {
+  --side: min(100cqw, 94cqh);
+  left: calc(50% - var(--side) / 2);
+  top: 0;
+  width: var(--side);
+  border-radius: 20px;
+}
+
+/* ---------- Built with ---------- */
+
+.built {
+  margin-top: 112px;
+}
+
+.built h2 {
+  color: var(--text-2);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.built-track {
+  margin-top: 16px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  overflow: hidden;
+}
+
+.built ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 48px;
+  padding: 22px 40px;
+  font-family: var(--font-latin), sans-serif;
+  font-size: clamp(20px, 1.9vw, 27px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+/* ---------- A picture whose upper edge is cut in the line of the logo ---------- */
+
+.wave-cut {
+  /* The line is 52 by 40 units, its ends lie 14.477 units from the top. */
+  --line-w: 208px;
+  --line-h: 160px;
+  --edge: 57.9px;
+  --r: 28px;
+  --side: calc(50% - var(--line-w) / 2 + 1px);
+  border-radius: 0 0 var(--r) var(--r);
+  mask-repeat: no-repeat;
+  mask-image:
+    url("/wave-cut.svg"),
+    linear-gradient(#000 0 0),
+    linear-gradient(#000 0 0),
+    linear-gradient(#000 0 0),
+    linear-gradient(#000 0 0),
+    linear-gradient(#000 0 0),
+    radial-gradient(circle at 100% 100%, #000 calc(var(--r) - 0.5px), transparent var(--r)),
+    radial-gradient(circle at 0 100%, #000 calc(var(--r) - 0.5px), transparent var(--r));
+  mask-size:
+    var(--line-w) var(--line-h),
+    calc(var(--line-w) + 2px) calc(100% - var(--line-h) + 2px),
+    calc(var(--side) - var(--r)) var(--r),
+    calc(var(--side) - var(--r)) var(--r),
+    var(--side) calc(100% - var(--edge) - var(--r) + 1px),
+    var(--side) calc(100% - var(--edge) - var(--r) + 1px),
+    var(--r) var(--r),
+    var(--r) var(--r);
+  mask-position:
+    50% 0,
+    50% 100%,
+    var(--r) var(--edge),
+    calc(100% - var(--r)) var(--edge),
+    0 100%,
+    100% 100%,
+    0 var(--edge),
+    100% var(--edge);
+}
+
+/* ---------- Motion ---------- */
+
+@supports (animation-timeline: view()) {
+  .motion .honest-sky {
+    animation: drift linear both;
+    animation-timeline: view(block);
+  }
+
+  .motion .swept::before {
+    animation: sweep linear both;
+    animation-timeline: view(block);
+    animation-range: entry 100% cover 36%;
+  }
+
+  .motion .swept {
+    animation: sweep-ink linear both;
+    animation-timeline: view(block);
+    animation-range: entry 100% cover 30%;
+  }
+
+  /* The cards open one after the other, like pages. */
+  .motion :is(.honest-cards .turn, .pa-card, .nt-card) {
+    animation: open linear both;
+    animation-timeline: view(block);
+    animation-range: entry calc(var(--i) * 12%) entry calc(64% + var(--i) * 14%);
+  }
+
+  .motion .honest-dot::after {
+    animation: sweep linear both;
+    animation-timeline: view(block);
+    animation-range: cover 12% cover 40%;
+  }
+
+  .motion .built ul {
+    flex-wrap: nowrap;
+    width: max-content;
+    animation: pass linear both;
+    animation-timeline: view(block);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-7%, 6%, 0);
+  }
+  to {
+    transform: translate3d(7%, -6%, 0);
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes sweep-ink {
+  from {
+    color: #17111f;
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: perspective(1800px) rotateY(-58deg) translateY(70px);
+  }
+}
+
+@keyframes pass {
+  from {
+    transform: translateX(8%);
+  }
+  to {
+    transform: translateX(-8%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn-card {
+    transition: none;
+  }
+}
+
+/* Without JavaScript nobody can turn a card, so both sides are open. */
+html:not(.js) .turn-card {
+  aspect-ratio: auto;
+}
+
+html:not(.js) .turn-scene {
+  min-height: 300px;
+}
+
+html:not(.js) .turn-back {
+  grid-area: auto;
+  margin-top: 12px;
+  transform: none;
+}
+
+html:not(.js) :is(.turn-button, .honest-lead) {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .honest-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+    max-width: 340px;
+  }
+
+  .honest-cards li:not(:last-child) .honest-dot::after {
+    display: none;
+  }
+
+  .wave-cut {
+    --line-w: 156px;
+    --line-h: 120px;
+    --edge: 43.4px;
+  }
+}

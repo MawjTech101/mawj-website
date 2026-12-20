@@ -1,8 +1,15 @@
 import type { MetadataRoute } from "next";
+import { readPosts } from "@/lib/blog";
 import { LANGS, to } from "@/lib/lang";
 import { LEGAL_NAV, NAV, SITE_URL } from "@/lib/site";
 
-const PATHS = ["/", ...NAV.map((item) => item.path), ...LEGAL_NAV.map((item) => item.path)];
+const POSTS = readPosts().map((post) => `/blog/${post.slug}`);
+const PATHS = [
+  "/",
+  ...NAV.map((item) => item.path),
+  ...(POSTS.length > 0 ? ["/blog", ...POSTS] : []),
+  ...LEGAL_NAV.map((item) => item.path),
+];
 
 const address = (path: string) => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
 

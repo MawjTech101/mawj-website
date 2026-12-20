@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * Reads the legal texts in content/plantai. They use a small part of Markdown: one title, "##" sections, paragraphs,
+ * Reads the legal texts in content/plantai and the posts in content/blog. They use a small part of Markdown: one title, "##" sections, paragraphs,
  * "- " lists, **bold** and links. Anything else stops the build, so that a new text cannot go online half read.
  */
 export type Block = { kind: "text"; text: string } | { kind: "list"; items: string[] };
@@ -35,7 +35,11 @@ function blockOf(chunk: string): Block {
 }
 
 export function readPaper(file: string): Paper {
-  const source = readFileSync(join(FOLDER, file), "utf8").replace(/\r\n/g, "\n").trim();
+  return parsePaper(file, readFileSync(join(FOLDER, file), "utf8"));
+}
+
+export function parsePaper(file: string, text: string): Paper {
+  const source = text.replace(/\r\n/g, "\n").trim();
   const unknown = UNKNOWN.exec(source);
   if (unknown) throw new Error(`${file}: "${unknown[0]}" is not supported, see src/lib/paper.ts`);
 

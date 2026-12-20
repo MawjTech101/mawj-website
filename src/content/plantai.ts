@@ -1,9 +1,8 @@
+import type { SceneName } from "@/components/site/Scene";
 import type { Both } from "@/lib/lang";
 
-type Screen = "identify" | "today" | "reminder" | "diagnose" | "doctor";
-
 export interface Feature {
-  screen: Screen;
+  scene: SceneName;
   title: string;
   text: string;
   alt: string;
@@ -19,7 +18,14 @@ interface PlantAiContent {
   heroAlt: string;
   free: { title: string; features: Feature[]; limits: string };
   premium: { title: string; features: Feature[]; limits: string[]; trial: string };
-  notes: { title: string; items: { title: string; text: string }[]; policy: string };
+  honest: {
+    headline: { before: string; swept: string };
+    lead: string;
+    turn: string;
+    back: string;
+    cards: Record<"guess" | "data" | "plants", { name: string; title: string; text: string }>;
+    policy: string;
+  };
   end: { title: string; text: string };
   /** Only where the page is not in the language of the app. */
   appLanguage?: string;
@@ -34,27 +40,27 @@ export const PLANT_AI: Both<PlantAiContent> = {
     intro: "Plant AI names a plant from a photo, plans its watering and reminds you.",
     join: "Join the Android test",
     status: "Finished, but not in the stores yet. The Android test is about to start, iPhone comes after it.",
-    heroAlt: "Plant AI: My Plants, with photos of three plants and the day each one needs water",
+    heroAlt: "The marker 94% match, and the list of plants it could be: peacock plant, rattlesnake plant, zebra plant",
     free: {
       title: "What is free",
       features: [
         {
-          screen: "identify",
+          scene: "name",
           title: "Its name",
           text: "Take a photo and compare the closest matches.",
-          alt: "A peacock plant recognised from a photo, with two other plants it could be",
+          alt: "A photo of striped leaves with the marker 94% match, and the plants it could be: peacock plant, rattlesnake plant, zebra plant",
         },
         {
-          screen: "today",
+          scene: "water",
           title: "A watering plan",
           text: "Every plant you save gets one, and care notes.",
-          alt: "The Today page with three plants to water and a Done button",
+          alt: "A peace lily with the task Water Lily and a Done button, and two more plants to water",
         },
         {
-          screen: "reminder",
+          scene: "remind",
           title: "Reminders",
           text: "The app tells you on the day a plant needs water.",
-          alt: "A reminder to water the plant Ziggy, above the page of that plant",
+          alt: "A plant in a pot and the reminder to water it",
         },
       ],
       limits: "3 identifications in all, and 5 plants. You can also add a plant by its name.",
@@ -63,16 +69,16 @@ export const PLANT_AI: Both<PlantAiContent> = {
       title: "What Premium adds",
       features: [
         {
-          screen: "diagnose",
+          scene: "diagnose",
           title: "Diagnose",
           text: "Photograph the sick leaf and find out what is wrong.",
-          alt: "A yellow leaf diagnosed as nutrient deficiency, with four steps to fix it",
+          alt: "A yellow leaf with the marker 72% likely, and four steps to fix it",
         },
         {
-          screen: "doctor",
+          scene: "ask",
           title: "Plant Doctor",
           text: "Ask about your own plant. It knows the plant, how you water it and its last diagnosis.",
-          alt: "A chat with Plant Doctor about the brown leaf edges of a peace lily",
+          alt: "The question why the leaf edges are brown, and the answer of Plant Doctor",
         },
       ],
       limits: [
@@ -83,16 +89,28 @@ export const PLANT_AI: Both<PlantAiContent> = {
       ],
       trial: "The yearly plan starts with a 7-day free trial. The store shows the price.",
     },
-    notes: {
-      title: "Good to know",
-      items: [
-        {
-          title: "It can be wrong",
-          text: "Names and diagnoses come from Plant.id by Kindwise, and the answers of Plant Doctor from an AI. Check them before you rely on them.",
+    honest: {
+      headline: { before: "We tell you what it does, and", swept: "what it doesn't" },
+      lead: "Turn a card to read more.",
+      turn: "Read more",
+      back: "Turn back",
+      cards: {
+        guess: {
+          name: "The guess",
+          title: "It doesn't pretend to know",
+          text: "Names and diagnoses come from Plant.id by Kindwise, the answers of Plant Doctor from an AI. They can be wrong, and the app says so where you read them.",
         },
-        { title: "No account needed", text: "You can use it as a guest." },
-        { title: "No ads", text: "And we do not sell your data." },
-      ],
+        data: {
+          name: "Your data",
+          title: "It doesn't sell your data",
+          text: "There are no ads either. You can use Plant AI as a guest, without a name and without an email address.",
+        },
+        plants: {
+          name: "Your plants",
+          title: "It doesn't delete your plants",
+          text: "When Premium ends, the 5 plants you added first stay open. The others are locked, not deleted. They open again when you have Premium again.",
+        },
+      },
       policy: "Read the Privacy Policy",
     },
     end: {
@@ -107,27 +125,27 @@ export const PLANT_AI: Both<PlantAiContent> = {
     intro: "يتعرف Plant AI على النبتة من صورة، ويضع خطة لسقيها ويذكّرك بها.",
     join: "انضم إلى اختبار أندرويد",
     status: "التطبيق جاهز، لكنه ليس في المتاجر بعد. يبدأ اختباره على أندرويد قريبًا، ثم يأتي دور iPhone.",
-    heroAlt: "Plant AI: صفحة نباتاتي، وفيها صور ثلاث نباتات ويوم سقي كل منها",
+    heroAlt: "علامة تطابق 94%، وقائمة النباتات المحتملة",
     free: {
       title: "المجاني",
       features: [
         {
-          screen: "identify",
+          scene: "name",
           title: "اسمها",
           text: "التقط صورة وقارن بين أقرب النتائج.",
-          alt: "نبتة الطاووس كما تعرّف عليها التطبيق من صورة، مع نبتتين محتملتين",
+          alt: "صورة أوراق مخططة عليها علامة تطابق 94%، مع قائمة النباتات المحتملة",
         },
         {
-          screen: "today",
+          scene: "water",
           title: "خطة للسقي",
           text: "لكل نبتة تحفظها، ومعها ملاحظات للعناية بها.",
-          alt: "صفحة اليوم، وفيها ثلاث نباتات تحتاج إلى السقي",
+          alt: "زنبق السلام مع مهمة السقي وزر الإنجاز، ونبتتان أخريان للسقي",
         },
         {
-          screen: "reminder",
+          scene: "remind",
           title: "تذكير",
           text: "يخبرك التطبيق في اليوم الذي تحتاج فيه النبتة إلى الماء.",
-          alt: "تذكير بسقي نبتة اسمها Ziggy فوق صفحتها",
+          alt: "نبتة في أصيص وتذكير بسقيها",
         },
       ],
       limits: "3 عمليات تعرّف إجمالًا، و5 نباتات. ويمكنك أيضًا إضافة نبتة باسمها.",
@@ -136,31 +154,43 @@ export const PLANT_AI: Both<PlantAiContent> = {
       title: "ما يضيفه Premium",
       features: [
         {
-          screen: "diagnose",
+          scene: "diagnose",
           title: "التشخيص",
           text: "صوّر الورقة المريضة واعرف ما أصابها.",
-          alt: "ورقة صفراء شُخّصت بنقص في المغذيات، مع أربع خطوات للعلاج",
+          alt: "ورقة صفراء عليها علامة احتمال 72%، مع أربع خطوات للعلاج",
         },
         {
-          screen: "doctor",
+          scene: "ask",
           title: "Plant Doctor",
           text: "اسأل عن نبتتك أنت. فهو يعرف النبتة وكيف تسقيها وآخر تشخيص لها.",
-          alt: "محادثة مع Plant Doctor عن أطراف الأوراق البنية",
+          alt: "سؤال عن سبب اسمرار أطراف الأوراق، وجواب Plant Doctor",
         },
       ],
       limits: ["30 عملية تعرّف في الشهر", "10 تشخيصات في الشهر", "200 رسالة إلى Plant Doctor في الشهر", "حتى 1,000 نبتة"],
       trial: "يبدأ الاشتراك السنوي بفترة تجريبية مجانية مدتها 7 أيام. والسعر يظهر في المتجر.",
     },
-    notes: {
-      title: "من المفيد أن تعرف",
-      items: [
-        {
-          title: "قد يخطئ",
-          text: "الأسماء والتشخيصات من خدمة Plant.id من Kindwise، وأجوبة Plant Doctor من ذكاء اصطناعي. تحقق منها قبل أن تعتمد عليها.",
+    honest: {
+      headline: { before: "نقول لك ما يفعله التطبيق،", swept: "وما لا يفعله" },
+      lead: "اقلب البطاقة لتقرأ المزيد.",
+      turn: "اقرأ المزيد",
+      back: "اقلبها من جديد",
+      cards: {
+        guess: {
+          name: "التخمين",
+          title: "لا يدّعي أنه يعرف كل شيء",
+          text: "الأسماء والتشخيصات من خدمة Plant.id من Kindwise، وأجوبة Plant Doctor من ذكاء اصطناعي. وقد تكون خاطئة، والتطبيق يقول ذلك حيث تقرؤها.",
         },
-        { title: "لا حاجة إلى حساب", text: "يمكنك استخدامه ضيفًا." },
-        { title: "لا إعلانات", text: "ولا نبيع بياناتك." },
-      ],
+        data: {
+          name: "بياناتك",
+          title: "لا يبيع بياناتك",
+          text: "ولا إعلانات فيه أيضًا. يمكنك استخدام Plant AI ضيفًا، بلا اسم وبلا بريد إلكتروني.",
+        },
+        plants: {
+          name: "نباتاتك",
+          title: "لا يحذف نباتاتك",
+          text: "حين ينتهي Premium تبقى أول 5 نباتات أضفتها مفتوحة. أما البقية فتُقفل ولا تُحذف، وتُفتح من جديد حين تعود إلى Premium.",
+        },
+      },
       policy: "اقرأ سياسة الخصوصية",
     },
     end: {

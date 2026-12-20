@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { to, withoutLang, type Lang } from "@/lib/lang";
-import { EMAIL, NAV, mailto } from "@/lib/site";
+import { EMAIL, mailto, type NAV } from "@/lib/site";
 import { Logo } from "./Logo";
 
 const FOLD_AFTER_PX = 80;
@@ -25,7 +25,12 @@ function isOnLight(): boolean {
   return under?.dataset.ground === "light";
 }
 
-export function Bar({ lang }: { lang: Lang }) {
+interface BarProps {
+  lang: Lang;
+  nav: typeof NAV;
+}
+
+export function Bar({ lang, nav }: BarProps) {
   const path = withoutLang(usePathname());
   const [folded, setFolded] = useState(false);
   const [light, setLight] = useState(false);
@@ -81,7 +86,7 @@ export function Bar({ lang }: { lang: Lang }) {
         </button>
         <div id="bar-nav" className="bar-menu">
           <nav className="bar-nav" aria-label={t.main}>
-            {NAV.map((item) => (
+            {nav.map((item) => (
               <Link
                 key={item.path}
                 href={to(lang, item.path)}

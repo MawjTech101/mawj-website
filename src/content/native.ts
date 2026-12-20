@@ -8,9 +8,8 @@ interface NativeContent {
   action: string;
   status: string;
   previewAlt: string;
-  preview: string;
   swaps: { title: string; text: string; becomes: string; list: { from: string; to: string }[] };
-  more: { title: string; text: string }[];
+  more: { title: string; text: string; alt: string }[];
   end: { title: string; text: string };
 }
 
@@ -21,9 +20,8 @@ export const NATIVE: Both<NativeContent> = {
     headline: "Meals from the food sold where you live",
     intro: "Native is a nutrition app. It builds your plan from what you can really buy and cook, not from a Western food list.",
     action: "Get early access",
-    status: "Not out yet. It starts in Türkiye.",
-    previewAlt: "Preview of Native: a day with shakshuka, lentil soup and grilled fish, and a field to log a meal in your own words",
-    preview: "A preview of the app",
+    status: "Not out yet, so what you see here is a preview. It starts in Türkiye.",
+    previewAlt: "A pan of shakshuka, and the breakfast in Native: shakshuka and flatbread, 445 kcal",
     swaps: {
       title: "It swaps what your market does not sell",
       text: "For something that is on the shelf.",
@@ -38,9 +36,21 @@ export const NATIVE: Both<NativeContent> = {
       ],
     },
     more: [
-      { title: "Honest portions", text: "Counted the way food is served where you live." },
-      { title: "Plain words", text: "Write “two eggs, some bread and tea”, and the meal is logged." },
-      { title: "Your own cuisine", text: "The plan is made of dishes you already cook." },
+      {
+        title: "Honest portions",
+        text: "Counted the way food is served where you live.",
+        alt: "A bowl of lentil soup, and the lunch in Native: lentil soup and rice, 480 kcal, with a swap for chickpea stew",
+      },
+      {
+        title: "Your own cuisine",
+        text: "The plan is made of dishes you already cook.",
+        alt: "A day in Native with shakshuka, lentil soup and grilled fish",
+      },
+      {
+        title: "Plain words",
+        text: "Write what you ate the way you would say it, and the meal is logged.",
+        alt: "The field in Native: Log it in your words, two eggs, bread, and tea",
+      },
     ],
     end: { title: "Be there when it starts", text: "Leave your email on the page of Native." },
   },
@@ -50,9 +60,8 @@ export const NATIVE: Both<NativeContent> = {
     headline: "وجبات من الطعام الذي يباع حيث تعيش",
     intro: "‏Native تطبيق تغذية يبني خطتك مما تستطيع شراءه وطبخه فعلًا، لا من قائمة طعام غربية.",
     action: "سجّل للوصول المبكر",
-    status: "لم يصدر بعد، ويبدأ من تركيا.",
-    previewAlt: "معاينة من Native: يوم فيه شكشوكة وشوربة عدس وسمك مشوي، وحقل لتسجيل الوجبة بكلماتك",
-    preview: "معاينة من التطبيق",
+    status: "لم يصدر بعد، وما تراه هنا معاينة. يبدأ من تركيا.",
+    previewAlt: "مقلاة شكشوكة، وفطور اليوم في Native: شكشوكة وخبز، 445 سعرة",
     swaps: {
       title: "يستبدل ما لا يباع في سوقك",
       text: "بشيء موجود على الرف.",
@@ -65,9 +74,21 @@ export const NATIVE: Both<NativeContent> = {
       ],
     },
     more: [
-      { title: "حصص واقعية", text: "محسوبة كما يُقدَّم الطعام حيث تعيش." },
-      { title: "بكلماتك", text: "اكتب «بيضتان وقليل من الخبز وشاي»، فتُسجَّل الوجبة." },
-      { title: "مطبخك أنت", text: "الخطة من أطباق تطبخها أصلًا." },
+      {
+        title: "حصص واقعية",
+        text: "محسوبة كما يُقدَّم الطعام حيث تعيش.",
+        alt: "صحن شوربة عدس، وغداء اليوم في Native: شوربة عدس وأرز، 480 سعرة، مع بديل",
+      },
+      {
+        title: "مطبخك أنت",
+        text: "الخطة من أطباق تطبخها أصلًا.",
+        alt: "يوم في Native فيه شكشوكة وشوربة عدس وسمك مشوي",
+      },
+      {
+        title: "بكلماتك",
+        text: "اكتب ما أكلته كما تقوله، فتُسجَّل الوجبة.",
+        alt: "حقل في Native لكتابة الوجبة بكلماتك",
+      },
     ],
     end: { title: "كن معنا حين يبدأ", text: "اترك بريدك الإلكتروني في صفحة Native." },
   },

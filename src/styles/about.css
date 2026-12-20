@@ -37,12 +37,11 @@ html:lang(ar) .ab h1 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 56px 40px;
-  margin-top: 88px;
+  margin-top: 40px;
 }
 
 .ab-people img {
   width: 100%;
-  border-radius: 28px;
 }
 
 /* One stands higher, one lower, like the two crests of the logo. */

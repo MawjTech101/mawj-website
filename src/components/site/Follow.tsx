@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { follow } from "./progress";
 
 /** Runs before the first paint: motion only for people who did not ask for less. */
-export const BEFORE_PAINT = `(function(){var c=document.documentElement.classList;
+export const BEFORE_PAINT = `(function(){var c=document.documentElement.classList;c.add("js");
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("motion")})()`;
 
 /** Connects the pinned parts of a page with the scroll. */

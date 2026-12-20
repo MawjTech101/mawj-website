@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Built } from "@/components/site/Built";
 import { End } from "@/components/site/End";
 import { ABOUT } from "@/content/about";
 import { to, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
+import "@/styles/cards.css";
 import "@/styles/end.css";
 import "@/styles/about.css";
 
@@ -18,7 +20,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   const t = ABOUT[lang];
 
   return (
-    <div className="ab">
+    <div className="ab" data-ground="dark">
       <div className="ab-in">
         <h1>
           {t.headline.before} <span className="accent">{t.headline.accent}</span>
@@ -27,7 +29,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         <ul className="ab-people">
           {t.people.map((person) => (
             <li key={person.photo}>
-              <Image src={person.photo} alt={person.alt} width={760} height={760} loading="eager" sizes="(max-width: 760px) 100vw, 560px" />
+              <Image className="wave-cut" src={person.photo} alt={person.alt} width={760} height={760} loading="eager" sizes="(max-width: 760px) 100vw, 560px" />
               <h2>{person.name}</h2>
               <p className="ab-role">{person.role}</p>
               <p>{person.text}</p>
@@ -42,6 +44,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
             </div>
           ))}
         </dl>
+        <Built title={t.built} />
       </div>
       <End id="hello" title={t.end.title}>
         <p>{t.end.text}</p>
