@@ -1,0 +1,103 @@
+/* The password page of Plant AI: one small card on the night, as calm as the dashboard's door. */
+
+.rp {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 24px;
+  background: var(--night);
+  color: var(--text);
+}
+
+.rp-card {
+  width: min(420px, 100%);
+  padding: 36px 28px 32px;
+  border-radius: 24px;
+  background: var(--night-raised);
+  text-align: center;
+}
+
+.rp-logo {
+  width: 96px;
+  margin-inline: auto;
+}
+
+.rp-card h1 {
+  margin-top: 28px;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.rp-card h1 + p {
+  margin-top: 12px;
+  color: var(--text-2);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.rp-card form {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+  text-align: start;
+}
+
+.rp-field {
+  display: grid;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+.rp-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid #3a2f4a;
+  border-radius: 14px;
+  background: var(--night);
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+}
+
+.rp-field input:focus-visible {
+  outline: 2px solid var(--purple-text);
+  outline-offset: 2px;
+}
+
+.rp-show {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--text-2);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.rp-show input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--purple);
+}
+
+.rp-problem {
+  min-height: 1.5em;
+  color: #ffb4ab;
+  font-size: 15px;
+}
+
+.rp-button {
+  width: 100%;
+  border: 0;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rp-button[aria-disabled] {
+  cursor: progress;
+  opacity: 0.7;
+}
