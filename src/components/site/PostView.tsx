@@ -1,8 +1,11 @@
 import Image from "next/image";
 import type { BlogContent } from "@/content/blog";
 import type { Post } from "@/lib/blog";
+import { parseInline, plainText } from "@/lib/inline";
 import { dirOf, type Lang } from "@/lib/lang";
 import { PaperText } from "./PaperText";
+
+const POST_RULES = { italic: true };
 
 /** Latin digits also in Arabic, as on the rest of the website. */
 const LOCALES: Record<Lang, string> = { en: "en-GB", ar: "ar-u-nu-latn" };
@@ -48,7 +51,7 @@ export function PostView({ post, t }: PostProps) {
             <ul>
               {post.sections.map((section) => (
                 <li key={section.id}>
-                  <a href={`#${section.id}`}>{section.title}</a>
+                  <a href={`#${section.id}`}>{plainText(parseInline(section.title))}</a>
                 </li>
               ))}
             </ul>
@@ -62,11 +65,11 @@ export function PostView({ post, t }: PostProps) {
               {t.by} {post.author}
             </span>
           </p>
-          <PaperText blocks={post.intro} />
+          <PaperText blocks={post.intro} rules={POST_RULES} />
           {post.sections.map((section) => (
             <section key={section.id} aria-labelledby={section.id}>
-              <h2 id={section.id}>{section.title}</h2>
-              <PaperText blocks={section.blocks} />
+              <h2 id={section.id}>{plainText(parseInline(section.title))}</h2>
+              <PaperText blocks={section.blocks} rules={POST_RULES} />
             </section>
           ))}
         </div>

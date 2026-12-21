@@ -2,7 +2,27 @@
  * Reads the legal texts in content/plantai and the posts of the blog. They use a small part of Markdown: one title, "##"
  * sections, paragraphs, "- " lists, **bold** and links. Anything else is refused, so that no text goes online half read.
  */
-export type Block = { kind: "text"; text: string } | { kind: "list"; items: string[] };
+export type Block =
+  | { kind: "text"; text: string }
+  | { kind: "list"; items: string[] }
+  /** Only in posts, see post-text.ts. */
+  | { kind: "ordered"; items: string[] }
+  | { kind: "subheading"; text: string }
+  | { kind: "quote"; text: string }
+  | { kind: "rule" }
+  | ({ kind: "picture" } & Picture);
+
+/** A picture in the text of a post. */
+export interface Picture {
+  /** A path in the bucket, posts/<uuid>.webp. */
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+  /** As wide as the page, not only as the text. */
+  wide: boolean;
+}
 
 export interface Section {
   id: string;
@@ -18,7 +38,7 @@ export interface Paper {
 
 const UNKNOWN = /^(\||>|#{3,}|```|\d+\. |\* |[ \t]+[-*] )|\{\{|<[a-z!/]/im;
 
-const idOf = (title: string) =>
+export const idOf = (title: string) =>
   title
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, "-")

@@ -1,6 +1,6 @@
 import { plantAi, troubleOf, type Result, type Trouble } from "../plantai-admin";
 import { pictureAddress, type PostText } from "../blog";
-import { readAdminPosts, refusalOf, type AdminPost, type Objection } from "./posts";
+import { picturesOf, readAdminPosts, refusalOf, type AdminPost, type Objection } from "./posts";
 
 const BUCKET = "website";
 const A_YEAR = "31536000";
@@ -41,15 +41,21 @@ export async function setPostStatus(id: string, to: AdminPost["status"]): Promis
   return data === true ? { ok: true, id } : { ok: false, trouble: "gone" };
 }
 
-/** The picture goes with the post, unless it is one of the website or another post shows it as well. */
+/**
+ * Deletes pictures of the bucket that no other post shows. When this fails, pictures that nobody sees are left over, and
+ * nothing else happens.
+ */
+export async function removePictures(paths: readonly string[], others: readonly AdminPost[]): Promise<void> {
+  const used = new Set(others.flatMap(picturesOf));
+  const away = [...new Set(paths)].filter((path) => path.startsWith("posts/") && !used.has(path));
+  if (away.length > 0) await plantAi().storage.from(BUCKET).remove(away);
+}
+
+/** The pictures go with the post, unless another post shows them as well. */
 export async function deletePost(post: AdminPost, others: readonly AdminPost[]): Promise<Result<true>> {
   const { error, status } = await plantAi().rpc("delete_post", { p_id: post.id });
   if (error) return { ok: false, trouble: troubleOf(status, error.code) };
-  const isOnlyHere = !others.some((other) => other.id !== post.id && other.picture === post.picture);
-  if (post.picture.startsWith("posts/") && isOnlyHere) {
-    // When this fails, a picture that nobody sees is left over. The post is gone all the same.
-    await plantAi().storage.from(BUCKET).remove([post.picture]);
-  }
+  await removePictures(picturesOf(post), others.filter((other) => other.id !== post.id));
   return { ok: true, value: true };
 }
 

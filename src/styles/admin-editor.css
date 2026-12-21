@@ -1,0 +1,675 @@
+/* Writing a post: the page of the post itself, with a few quiet tools that come when they are needed. */
+
+.ad-head:has(.ad-write-title) {
+  padding-bottom: 150px;
+}
+
+.ad-night:has(.ad-write-title) {
+  min-height: 0;
+}
+
+.ad-head h1.ad-write-title {
+  max-width: 28ch;
+  margin-top: 14px;
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.15;
+}
+
+.ad-page {
+  width: min(1080px, 100vw - 48px);
+  margin-inline: auto;
+  padding-block: 32px 200px;
+  background: none;
+}
+
+/* ---------- The cover ---------- */
+
+.ad-cover-frame {
+  position: relative;
+}
+
+.ad-cover-empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 1;
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 90% at 20% 110%, #7428dc, transparent 60%),
+    linear-gradient(160deg, #1c0a38, #3b1180);
+  color: #dccbf8;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 500;
+}
+
+.ad-cover-frame .ad-picture-tools {
+  position: absolute;
+  inset-block-end: 20px;
+  inset-inline-start: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ad-cover-field[data-empty] .ad-cover-frame .ad-picture-tools {
+  inset-block-end: 28px;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+}
+
+.admin .ad-cover-field .ad-quiet {
+  display: inline-flex;
+  align-items: center;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--ink);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.admin .ad-cover-field .ad-quiet:hover {
+  background: #fff;
+}
+
+.ad-cover-field input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.ad-cover-field label:has(:focus-visible) {
+  outline: 2px solid var(--sea-light);
+  outline-offset: 3px;
+}
+
+.ad-cover-field > .ad-problem:not(:empty) {
+  margin-top: 12px;
+}
+
+.ad-ours {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ad-ours button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+}
+
+.ad-ours button[aria-pressed="true"] {
+  outline: 3px solid var(--sea-light);
+  outline-offset: 2px;
+}
+
+.ad-ours img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.ad-alt-label {
+  display: block;
+  margin-top: 16px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.admin .ad-alt-input {
+  width: min(680px, 100%);
+  margin-top: 6px;
+  padding: 10px 14px;
+  border: 1.5px solid #c9bdd8;
+  border-radius: 14px;
+  background: #fff;
+}
+
+/* ---------- Title, description and text, as on the page ---------- */
+
+.admin .ad-page :is(.ad-title-field, .ad-lead-field) {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  resize: none;
+  outline: none;
+  field-sizing: content;
+}
+
+.admin .ad-page .ad-title-field {
+  font-family: var(--font-latin), sans-serif;
+  font-size: clamp(34px, 4.4vw, 56px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.admin .ad-page .ad-title-field:lang(ar) {
+  font-family: var(--font-arabic), sans-serif;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.admin .ad-page .ad-lead-field {
+  margin-bottom: 28px;
+  color: #544d5f;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.ad-page :is(.ad-title-field, .ad-lead-field)::placeholder {
+  color: #9d93aa;
+}
+
+.ad-page .bl-by {
+  margin-block: 16px 20px;
+}
+
+.ad-page .ad-problem:empty {
+  display: none;
+}
+
+.ad-body-anchor {
+  height: 0;
+  outline: none;
+}
+
+.ad-writing-text {
+  position: relative;
+}
+
+.ad-rich {
+  min-height: 40svh;
+  outline: none;
+  caret-color: #7b2ae6;
+}
+
+.ad-rich-waiting {
+  min-height: 40svh;
+}
+
+.ad-rich > :first-child {
+  margin-top: 0;
+}
+
+.ad-rich p.is-empty::before,
+.ad-rich :is(h2, h3).is-empty::before {
+  content: attr(data-placeholder);
+  float: inline-start;
+  height: 0;
+  color: #9d93aa;
+  pointer-events: none;
+}
+
+.ad-rich h2 {
+  margin-block: 48px 12px;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.ad-rich ::selection {
+  background: #d9c2fa;
+  color: inherit;
+}
+
+.ad-rich a {
+  color: #5418a8;
+  text-decoration-thickness: 1.5px;
+}
+
+.ad-rich .ProseMirror-selectednode:not(figure) {
+  outline: 2px solid #7b2ae6;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* A picture in the text, with what can be done with it. */
+.ad-figure {
+  position: relative;
+}
+
+.ad-figure img {
+  cursor: grab;
+}
+
+.ad-figure[data-selected] img {
+  outline: 3px solid #7b2ae6;
+  outline-offset: 3px;
+}
+
+.ad-figure-tools {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-end: 12px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 18px;
+  background: rgb(23 17 31 / 0.82);
+  opacity: 0;
+  transition: opacity 160ms var(--ease);
+}
+
+.ad-figure:hover .ad-figure-tools,
+.ad-figure[data-selected] .ad-figure-tools,
+.ad-figure-tools:focus-within {
+  opacity: 1;
+}
+
+.ad-figure-tools button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: #fff;
+  font-family: var(--font-latin), sans-serif;
+  font-size: 14px;
+}
+
+.ad-figure-tools button[aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.18);
+}
+
+.ad-figure-tools .ad-figure-away {
+  color: #ffb4ab;
+}
+
+.admin .ad-caption {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: #5f5869;
+  font-size: 15px;
+  text-align: center;
+  outline: none;
+}
+
+.ad-caption::placeholder {
+  color: #a89fb3;
+}
+
+.ad-alt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 680px;
+  margin: 8px auto 0;
+  color: var(--ink-2);
+  font-family: var(--font-latin), sans-serif;
+  font-size: 14px;
+}
+
+.admin .ad-alt input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 12px;
+  border: 1px solid #d5cae2;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.ad-alt[data-missing] span {
+  color: var(--alarm);
+}
+
+/* ---------- The quiet tools ---------- */
+
+/* Beside the part under the mouse. */
+.ad-grip {
+  position: absolute;
+  inset-inline-start: -40px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #a89fb3;
+  cursor: grab;
+  translate: 0 2px;
+}
+
+.ad-grip:hover {
+  background: #ebe4f3;
+  color: var(--ink);
+}
+
+/* The "+" of an empty line. */
+.ad-plus {
+  z-index: 35;
+}
+
+.ad-plus-in {
+  position: relative;
+  translate: -48px 0;
+}
+
+[dir="rtl"] .ad-plus-in {
+  translate: 48px 0;
+}
+
+.ad-plus-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1.5px solid #c9bdd8;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink-2);
+  transition: rotate 200ms var(--ease), border-color 160ms var(--ease);
+}
+
+.ad-plus-button[aria-expanded="true"] {
+  border-color: var(--sea-light);
+  color: var(--sea);
+  rotate: 45deg;
+}
+
+.ad-plus-list,
+.ad-slash {
+  display: grid;
+  min-width: 220px;
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-latin), sans-serif;
+}
+
+.ad-plus-list {
+  position: absolute;
+  inset-block-start: 40px;
+  inset-inline-start: 0;
+}
+
+.ad-plus-list[data-up] {
+  inset-block: auto 40px;
+}
+
+.ad-plus-list button,
+.ad-slash button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  text-align: start;
+}
+
+.ad-plus-list button:hover,
+.ad-slash button[aria-selected="true"] {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.ad-slash {
+  position: fixed;
+  z-index: 45;
+  width: 300px;
+}
+
+.ad-slash strong {
+  font-weight: 500;
+}
+
+.ad-slash span {
+  grid-column: 1;
+  color: #cfc4dd;
+  font-size: 14px;
+}
+
+.ad-slash kbd {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  color: #a99bb8;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* Above marked words. */
+.ad-bubble {
+  z-index: 20;
+  display: flex;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-latin), sans-serif;
+}
+
+.ad-bubble [role="toolbar"] {
+  display: flex;
+}
+
+.ad-bubble button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font-size: 16px;
+}
+
+.ad-bubble button:hover,
+.ad-bubble button[aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.ad-bubble button[aria-pressed="true"] {
+  color: #d9c2fa;
+}
+
+.ad-bubble-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-width: 340px;
+}
+
+.admin .ad-bubble-link input {
+  width: 240px;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  outline: none;
+}
+
+.ad-bubble-link p {
+  padding: 4px 8px;
+  color: #ffb4ab;
+  font-size: 14px;
+}
+
+/* On a phone, above the keyboard. */
+.ad-phone-bar {
+  position: fixed;
+  inset-inline: 0;
+  z-index: 50;
+  display: flex;
+  gap: 2px;
+  padding: 6px 8px max(6px, env(safe-area-inset-bottom));
+  overflow-x: auto;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-latin), sans-serif;
+}
+
+.ad-phone-bar button {
+  flex: 1 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+}
+
+.admin .ad-phone-bar input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+}
+
+.ad-phone-bar button[aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.16);
+}
+
+body:has(.ad-phone-bar) .ad-dock {
+  display: none;
+}
+
+/* ---------- The details ---------- */
+
+.ad-sheet {
+  width: min(480px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+[dir="rtl"] .ad-sheet {
+  margin: 0 auto 0 0;
+}
+
+.ad-sheet::backdrop {
+  background: rgb(10 7 16 / 0.5);
+}
+
+.motion .ad-sheet[open] {
+  animation: ad-sheet-in 360ms var(--ease);
+}
+
+@keyframes ad-sheet-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+
+.ad-sheet-in {
+  display: grid;
+  gap: 28px;
+  padding: 36px 32px 48px;
+}
+
+.ad-sheet h2 {
+  font-size: 32px;
+  letter-spacing: -0.03em;
+}
+
+.ad-sheet .ad-details {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ad-sheet .ad-field > label:first-child {
+  display: block;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.admin .ad-sheet .ad-field input[type="text"] {
+  width: 100%;
+  margin-block: 10px 6px;
+  padding: 12px 16px;
+  border: 1.5px solid #94869f;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.ad-sheet .ad-choices > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ad-sheet .ad-address {
+  display: grid;
+}
+
+.ad-sheet .ad-address span {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.ad-sheet .ad-address input[readonly] {
+  border-color: transparent;
+  background: #ebe4f3;
+}
+
+.ad-sheet .ad-away {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin .ad-quiet-danger {
+  color: var(--alarm);
+}
+
+.ad-sheet .ad-problem:empty {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .ad-page {
+    width: calc(100vw - 40px);
+    padding-top: 16px;
+  }
+
+  .ad-cover-empty {
+    aspect-ratio: 4 / 3;
+    border-radius: 22px;
+    place-items: start center;
+    padding-top: 22%;
+  }
+
+  .ad-cover-frame .ad-picture-tools {
+    inset-block-end: 14px;
+    inset-inline-start: 14px;
+  }
+
+  .ad-ours {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ad-grip {
+    display: none;
+  }
+
+  .ad-plus-in {
+    translate: 0 0;
+  }
+}

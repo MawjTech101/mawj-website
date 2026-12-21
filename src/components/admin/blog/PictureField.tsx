@@ -26,10 +26,11 @@ interface PictureFieldProps {
   text: PostText;
   onChange: (next: Partial<PostText>) => void;
   objectionAt: (field: keyof PostText) => Objection | null;
+  onUploaded: (path: string) => void;
 }
 
 /** The picture above the post: a new one, made smaller before it is sent, or one that the website has already. */
-export function PictureField({ text, onChange, objectionAt }: PictureFieldProps) {
+export function PictureField({ text, onChange, objectionAt, onUploaded }: PictureFieldProps) {
   const [state, setState] = useState<"sending" | typeof UNREADABLE | typeof NOT_SENT>();
   const [isChoosing, setIsChoosing] = useState(false);
 
@@ -39,11 +40,12 @@ export function PictureField({ text, onChange, objectionAt }: PictureFieldProps)
     if (!file || state === "sending") return;
     setState("sending");
     const smaller = await makeSmaller(file);
-    const picture = smaller && (await uploadPicture(smaller));
+    const picture = smaller && (await uploadPicture(smaller.blob));
     // The same file can be chosen again after it failed.
     input.value = "";
     setState(!smaller ? UNREADABLE : !picture ? NOT_SENT : undefined);
     if (picture) {
+      onUploaded(picture);
       setIsChoosing(false);
       // What stood there was about the picture before.
       onChange({ picture, picture_alt: "" });
@@ -59,21 +61,41 @@ export function PictureField({ text, onChange, objectionAt }: PictureFieldProps)
   const problem = state === undefined ? objectionAt("picture")?.text : state === "sending" ? undefined : state;
 
   return (
-    <div className="ad-field ad-picture">
-      <p className="ad-label" id="picture-label">
-        Picture
-      </p>
-      {text.picture && (
-        <Image key={text.picture} src={pictureAddress(text.picture)} alt={text.picture_alt} width={960} height={640} sizes="(max-width: 1100px) 100vw, 640px" />
-      )}
-      <div className="ad-picture-tools">
-        <label className="ad-quiet">
-          {state === "sending" ? "One moment" : text.picture ? "Upload another one" : "Upload a picture"}
-          <input id="post-picture" type="file" accept="image/*" aria-describedby="picture-problem" onChange={upload} />
-        </label>
-        <button type="button" className="ad-quiet" aria-expanded={isChoosing} onClick={() => setIsChoosing((value) => !value)}>
-          Take one of ours
-        </button>
+    <div className="ad-cover-field" data-empty={!text.picture || undefined}>
+      <div className="ad-cover-frame">
+        {text.picture ? (
+          <Image
+            key={text.picture}
+            className="bl-picture wave-cut"
+            src={pictureAddress(text.picture)}
+            alt={text.picture_alt}
+            width={1200}
+            height={800}
+            sizes="(max-width: 1080px) 100vw, 1080px"
+          />
+        ) : (
+          <p className="ad-cover-empty">The picture above the post</p>
+        )}
+        <div className="ad-picture-tools">
+          <label className="ad-quiet">
+            {state === "sending" ? "One moment" : text.picture ? "Another picture" : "Upload a picture"}
+            <input
+              id="post-picture"
+              type="file"
+              accept="image/*"
+              aria-describedby="picture-problem"
+              onChange={upload}
+            />
+          </label>
+          <button
+            type="button"
+            className="ad-quiet"
+            aria-expanded={isChoosing}
+            onClick={() => setIsChoosing((value) => !value)}
+          >
+            Take one of ours
+          </button>
+        </div>
       </div>
       <p id="picture-problem" className="ad-problem" role="alert">
         {problem}
@@ -91,10 +113,11 @@ export function PictureField({ text, onChange, objectionAt }: PictureFieldProps)
       )}
       {text.picture && (
         <>
-          <label htmlFor="post-picture_alt" className="ad-small-label">
+          <label htmlFor="post-picture_alt" className="ad-alt-label">
             What it shows, in a few words
           </label>
           <input
+            className="ad-alt-input"
             id="post-picture_alt"
             type="text"
             dir="auto"

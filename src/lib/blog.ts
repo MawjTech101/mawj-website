@@ -1,5 +1,9 @@
 import { PLANTAI_URL } from "./plantai.ts";
-import { parsePaper, unknownIn, type Paper } from "./paper.ts";
+import { plainText, parseInline } from "./inline.ts";
+import type { Paper } from "./paper.ts";
+import { obstacleIn, parseBody } from "./post-text.ts";
+
+export { obstacleIn, type Obstacle } from "./post-text.ts";
 import type { Lang } from "./lang.ts";
 
 /** What the owner writes, as the database keeps it. */
@@ -36,70 +40,12 @@ const BUCKET = `${PLANTAI_URL}/storage/v1/object/public/website/`;
 export const pictureAddress = (picture: string): string =>
   picture === "" || picture.startsWith("/") ? picture : `${BUCKET}${picture}`;
 
-/** Why a text cannot go online, and the line in which the reason stands, counted from 1. */
-export interface Obstacle {
-  line: number;
-  reason: string;
-}
-
-/** What the parser refuses, in words for somebody who writes. */
-const REASONS: [pattern: RegExp, reason: string][] = [
-  [/^#{3,}/, "Only one size of headings works: two signs, ## and a space."],
-  [/^\d+\. $/, "Numbered lists do not work. Begin each point with a dash and a space."],
-  [/^\* $/, "Begin a point of a list with a dash and a space, not with a star."],
-  [/^[ \t]+[-*] $/, "A list inside a list does not work. Take the spaces at the beginning away."],
-  [/^>/, "Quotes do not work."],
-  [/^\|/, "Tables do not work."],
-  [/^```/, "Blocks of code do not work."],
-  [/^</, "HTML does not work."],
-  [/^\{\{/, "Two curly brackets do not work."],
-];
-
-/** Things that the parser would show in an odd way. A post is written by hand, so they are refused as well. */
-const ODD: [pattern: RegExp, reason: string][] = [
-  [/^# /m, "The title stands above the text already. For a heading use two signs, ## and a space."],
-  [/!\[/, "Pictures inside the text do not work. There is one picture above it."],
-  [/\[[^\]\n]*\]\((?!https?:\/\/[^\s)]|\/(?!\/)|mailto:[^\s)])[^)\n]*\)/, "A link needs a whole address that begins with https://, or a page of ours such as /plantai."],
-  [/^\s*##\s*$/m, "This heading is empty."],
-];
-
-const lineOf = (text: string, index: number) => text.slice(0, index).split("\n").length;
-
-/** The first thing in a text that keeps it from going online. */
-export function obstacleIn(body: string): Obstacle | null {
-  const unknown = unknownIn(body);
-  const reason = unknown && (REASONS.find(([pattern]) => pattern.test(unknown.found))?.[1] ?? "This does not work here.");
-  const found = [
-    ...(unknown && reason ? [{ line: unknown.line, reason }] : []),
-    ...ODD.flatMap(([pattern, why]) => {
-      const match = pattern.exec(body);
-      return match ? [{ line: lineOf(body, match.index + (/^\s*/.exec(match[0])?.[0].lastIndexOf("\n") ?? -1) + 1), reason: why }] : [];
-    }),
-  ];
-  return found.sort((a, b) => a.line - b.line)[0] ?? null;
-}
-
-const kindOf = (line: string) => (line.startsWith("## ") ? "heading" : line.startsWith("- ") ? "list" : line.trim() === "" ? "gap" : "text");
-
-/** The parser wants an empty line between a heading, a list and a paragraph. Nobody has to think of that while writing. */
-function withGaps(body: string): string {
-  const lines = body.replace(/\r\n/g, "\n").split("\n").map((line) => line.trimEnd());
-  return lines
-    .flatMap((line, i) => {
-      const before = i === 0 ? "gap" : kindOf(lines[i - 1]);
-      const here = kindOf(line);
-      const isApart = before !== "gap" && here !== "gap" && (before !== here || here === "heading");
-      return isApart ? ["", line] : [line];
-    })
-    .join("\n");
-}
-
 /** Throws when the text cannot be shown. */
 export function toPost(text: PostText, date: string): Post {
   const obstacle = obstacleIn(text.body);
   if (obstacle) throw new Error(`${text.slug}, line ${obstacle.line}: ${obstacle.reason}`);
-  const { intro, sections } = parsePaper(text.slug, `# ${text.title || "-"}\n\n${withGaps(text.body)}`);
-  const words = text.body.split(/\s+/).filter(Boolean).length;
+  const { intro, sections } = parseBody(text.body);
+  const words = plainText(parseInline(text.body)).split(/\s+/).filter(Boolean).length;
   return {
     slug: text.slug,
     lang: text.lang,

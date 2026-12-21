@@ -35,21 +35,6 @@ html:lang(ar) .blog h1:lang(ar) {
   outline-color: #7b2ae6;
 }
 
-/* Inside the dashboard, next to the text. */
-body.blog {
-  display: flow-root;
-  min-height: 100vh;
-}
-
-.bl-post.bl-window {
-  width: calc(100vw - 40px);
-  padding-block: 0 64px;
-}
-
-.bl-window > .bl-body:first-child {
-  margin-top: 24px;
-}
-
 /* ---------- The list: the newest post is wide, the others stand in pairs ---------- */
 
 .bl-list {
@@ -224,6 +209,70 @@ body.blog {
   font-weight: 600;
 }
 
+.bl-text h3 {
+  margin-block: 36px 10px;
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.bl-text ol {
+  margin-bottom: 20px;
+  padding-inline-start: 26px;
+  list-style: decimal;
+}
+
+.bl-text blockquote {
+  margin-block: 32px;
+  padding-inline-start: 24px;
+  border-inline-start: 3px solid #7b2ae6;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.bl-text blockquote p {
+  margin: 0;
+}
+
+/* Between two parts: three quiet dots, as in a book. */
+.bl-text hr {
+  height: auto;
+  margin-block: 44px;
+  border: 0;
+  color: #8a7f96;
+  font-size: 24px;
+  letter-spacing: 0.6em;
+  text-align: center;
+}
+
+.bl-text hr::after {
+  content: "···";
+}
+
+.bl-figure {
+  margin-block: 36px;
+}
+
+.bl-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+/* As wide as the page: it reaches over the empty column beside the text. */
+.bl-figure[data-wide] {
+  width: min(1080px, 100vw - 48px);
+  margin-inline-start: calc(680px - min(1080px, 100vw - 48px));
+}
+
+.bl-figure figcaption {
+  margin-top: 10px;
+  color: #5f5869;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .bl-contents ul {
   position: sticky;
   top: 112px;
@@ -271,6 +320,11 @@ body.blog {
 
   .bl-text {
     grid-column: 1;
+  }
+
+  .bl-figure[data-wide] {
+    width: auto;
+    margin-inline: 0;
   }
 
   .bl-picture {

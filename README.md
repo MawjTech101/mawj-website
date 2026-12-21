@@ -42,8 +42,11 @@ database decides who is an admin (table `premium_admins`). Nobody else gets past
 
 A change of the website is online about a minute later, without a deploy (`src/lib/website.ts`). If the database does not
 answer, the pages stay as they were. The blog stands in the menu, the footer and the sitemap as long as one post is online.
-A post uses a small part of Markdown, see `src/lib/paper.ts`. The editor refuses the rest and names the line, and a post
-that got past it is left out on the website. `/post-preview` is the window next to the text.
+Posts are written in an editor like Medium's (Tiptap, `src/components/admin/blog/write`): on the page itself, a bar above
+marked words, a "+" on an empty line, "/" for the same choices, Markdown signs while typing, parts moved by dragging or with
+Alt and an arrow, pictures dropped, pasted or chosen. A draft saves itself. The database keeps the text as Markdown with
+exactly what the editor can make, see `src/lib/post-text.ts`; `src/lib/dashboard/rich.ts` goes between the two, and a test
+makes sure that nothing is lost on the way. A post with something else in it is left out on the website.
 
 The logic lies in `src/lib/dashboard`, its tests in `tests/dashboard`. The logic of codes and numbers comes from the folder
 `dashboard` of the app's repository. Another project can be set with

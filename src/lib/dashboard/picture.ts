@@ -11,8 +11,14 @@ async function toBlob(canvas: HTMLCanvasElement, quality: number): Promise<Blob 
   return null;
 }
 
+export interface SmallerPicture {
+  blob: Blob;
+  width: number;
+  height: number;
+}
+
 /** Makes a picture small enough for the website, upright as the camera held it. Null when the browser cannot read it. */
-export async function makeSmaller(file: Blob): Promise<Blob | null> {
+export async function makeSmaller(file: Blob): Promise<SmallerPicture | null> {
   let picture: ImageBitmap;
   try {
     picture = await createImageBitmap(file);
@@ -32,7 +38,7 @@ export async function makeSmaller(file: Blob): Promise<Blob | null> {
   picture.close();
   for (const quality of QUALITIES) {
     const blob = await toBlob(canvas, quality);
-    if (blob && blob.size <= MOST_BYTES) return blob;
+    if (blob && blob.size <= MOST_BYTES) return { blob, width: canvas.width, height: canvas.height };
   }
   return null;
 }

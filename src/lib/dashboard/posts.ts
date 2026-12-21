@@ -1,4 +1,5 @@
 import { obstacleIn, type PostText } from "../blog.ts";
+import { picturesIn, readPicture } from "../post-text.ts";
 import type { Lang } from "../lang.ts";
 
 /** A post as the dashboard knows it: also a draft in which something is missing. */
@@ -33,6 +34,12 @@ export function readAdminPosts(rows: unknown): AdminPost[] {
     };
   });
 }
+
+/** The pictures of the bucket that a post shows: its cover and those in its text. */
+export const picturesOf = (post: PostText): string[] => [
+  ...(post.picture.startsWith("posts/") ? [post.picture] : []),
+  ...picturesIn(post.body),
+];
 
 /** What the editor changes. */
 export const textOf = (post: PostText): PostText => ({
@@ -85,6 +92,8 @@ export function objectionTo(post: PostText, isOnline: boolean): Objection | null
   }
   const obstacle = obstacleIn(post.body);
   if (obstacle) return { field: "body", text: obstacle.reason, line: obstacle.line };
+  const unnamed = post.body.split("\n").findIndex((line) => readPicture(line)?.alt.trim() === "");
+  if (isOnline && unnamed >= 0) return { field: "body", text: "Say below each picture in the text what it shows.", line: unnamed + 1 };
   const missing = isOnline && MISSING.find(([field]) => post[field].trim() === "");
   return missing ? { field: missing[0], text: missing[1] } : null;
 }

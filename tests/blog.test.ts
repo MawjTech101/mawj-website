@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { obstacleIn, postAt, postsFor, readPosts, slugOf, toPost } from "../src/lib/blog.ts";
+import { postAt, postsFor, readPosts, slugOf, toPost } from "../src/lib/blog.ts";
 
 const ROW = {
   slug: "a-post",
@@ -56,20 +56,6 @@ test("each language has its own posts, and the other ones as long as it has none
   assert.equal(postAt("ar", "a-post", posts)?.lang, "ar");
   assert.equal(postAt("ar", "only-english", posts)?.lang, "en");
   assert.equal(postAt("en", "nothing", posts), undefined);
-});
-
-test("what cannot go online is named with its line", () => {
-  const line = (body: string) => obstacleIn(body)?.line ?? null;
-  assert.equal(line("Text with **bold**, [a link](https://example.com), [a page](/plantai) and [mail](mailto:a@b.co).\n\n## Part\n- a\n- b"), null);
-  assert.equal(line("one\n\n1. numbered"), 3);
-  assert.equal(line("one\n### small"), 2);
-  assert.equal(line("one\ntwo\n\n# big"), 4);
-  assert.equal(line("a\nb ![x](https://example.com/x.png)"), 2);
-  assert.equal(line("a\n\n[x](example.com)"), 3);
-  assert.equal(line("[x](//evil.example)"), 1);
-  assert.equal(line("a\n\n##\n\nb"), 3);
-  assert.equal(line("a\n\n> quote\n\n1. x"), 3);
-  assert.match(obstacleIn("* star")?.reason ?? "", /dash/);
 });
 
 test("nobody has to think of empty lines around headings and lists", () => {

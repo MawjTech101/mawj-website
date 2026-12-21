@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 import { PLANTAI_URL } from "./src/lib/plantai";
 
 /** The public site lives under app/[lang]. English has no prefix, so "/about" is served from "/en/about". */
-const ENGLISH_WITHOUT_PREFIX = "/:path((?!en$|en/|ar$|ar/|admin$|admin/|post-preview$|_next/|.*\\.[a-z0-9]+$).+)";
+const ENGLISH_WITHOUT_PREFIX = "/:path((?!en$|en/|ar$|ar/|admin$|admin/|_next/|.*\\.[a-z0-9]+$).+)";
 
 const nextConfig: NextConfig = {
   // Allow phones/other devices on the LAN to load dev assets (e.g. http://192.168.1.137:3000)
@@ -45,11 +45,8 @@ const nextConfig: NextConfig = {
 
   /** Things can be changed in the dashboard, so no other website may show it inside its own pages. */
   async headers() {
-    const framedBy = (who: string) => [{ key: "Content-Security-Policy", value: `frame-ancestors ${who}` }];
-    return [
-      { source: "/admin/:path*", headers: framedBy("'none'") },
-      { source: "/post-preview", headers: framedBy("'self'") },
-    ];
+    const headers = [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'" }];
+    return [{ source: "/admin/:path*", headers }];
   },
 
   async rewrites() {

@@ -37,8 +37,8 @@ decided by the owner: the cinematic way of codeway.co, with our own identity.
 - **The dashboard** (`/admin`) begins every page in the night, with the first thing to know above the water, said in a
   sentence with real numbers. The work lies on the paper below. Twelve phones stand in the water, because Google wants
   twelve testers: lit for who is in, half out of the water for who is invited. What can be taken along, such as a line for
-  Instagram or a new code, stands on a piece of purple water. Codes are tickets. The title of a post is written into the night, and beside the text stands the post as on
-  the website. No boxes with icons, no decoration
+  Instagram or a new code, stands on a piece of purple water. Codes are tickets. A post is written on the page itself, in the look of the website, with tools that only come
+  when they are needed. No boxes with icons, no decoration
   charts, and an empty page says what to do next.
 - **The line of the logo** cuts the upper edge of a few pictures with people or stories behind them (`.wave-cut`).
 - **Real pictures.** Their sources are in `pictures.md`. Preview pictures say so.
