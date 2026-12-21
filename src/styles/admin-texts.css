@@ -1,0 +1,224 @@
+/* The texts of the website: one column of real text at the size that it has on the page, and quiet lines. */
+
+.ad-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  max-width: 980px;
+  margin-top: 34px;
+}
+
+.ad-pages button {
+  position: relative;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: #bdb0ce;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 500;
+}
+
+.ad-pages button:hover {
+  color: #fff;
+}
+
+.ad-pages button[aria-pressed="true"] {
+  border-color: var(--purple-text);
+  color: #fff;
+}
+
+.ad-dot {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: -11px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--purple-text);
+}
+
+.ad-texts {
+  padding-block: 28px 200px;
+}
+
+.ad-texts-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 40px;
+}
+
+.ad-langs {
+  display: flex;
+  padding: 4px;
+  border-radius: 24px;
+  background: #e6dcf1;
+}
+
+.ad-langs button {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  font-weight: 500;
+}
+
+.ad-langs button:lang(ar) {
+  font-family: var(--font-arabic), sans-serif;
+}
+
+.ad-langs button[aria-pressed="true"] {
+  background: #fff;
+}
+
+.ad-page-texts section + section {
+  margin-top: 64px;
+}
+
+.ad-page-texts h2 {
+  margin-bottom: 12px;
+  color: var(--sea);
+}
+
+.ad-text-row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 32px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ad-text-row > label {
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.ad-text-row small {
+  display: block;
+  color: var(--sea);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ad-text-row[data-draft] small {
+  color: var(--alarm);
+}
+
+/* The text itself, as on the page: nothing that looks like a form, until it is used. */
+.admin .ad-text-row textarea {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 6px 10px;
+  margin-inline: -10px;
+  overflow: hidden;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  background: none;
+  font-size: 18px;
+  line-height: 1.45;
+  resize: none;
+  field-sizing: content;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.admin .ad-text-row textarea:hover {
+  background: rgb(255 255 255 / 0.7);
+}
+
+.admin .ad-text-row textarea:focus {
+  border-color: var(--sea-light);
+  background: #fff;
+  outline: none;
+}
+
+.ad-text-row[data-size="mid"] textarea {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.ad-text-row[data-size="big"] textarea {
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.ad-text-row textarea:lang(ar) {
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+
+.ad-text-row[data-size="big"] textarea:lang(ar) {
+  font-weight: 700;
+}
+
+.ad-text-row[data-own] textarea {
+  color: var(--sea);
+}
+
+.ad-original {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.ad-original .ad-quiet {
+  min-height: 36px;
+  margin-inline-start: 8px;
+  font-size: 14px;
+}
+
+.ad-unseen {
+  margin-top: 64px;
+}
+
+.ad-unseen summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ad-unseen summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin-inline-start: 14px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  translate: 0 -2px;
+}
+
+.ad-unseen[open] summary::after {
+  rotate: 225deg;
+  translate: 0 3px;
+}
+
+@media (max-width: 760px) {
+  .ad-pages {
+    gap: 0 20px;
+  }
+
+  .ad-text-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 14px;
+  }
+
+  .ad-text-row[data-size="big"] textarea {
+    font-size: 26px;
+  }
+}

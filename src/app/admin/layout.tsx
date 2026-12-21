@@ -10,6 +10,7 @@ import "@/styles/admin-overview.css";
 import "@/styles/admin-testers.css";
 import "@/styles/admin-codes.css";
 import "@/styles/admin-blog.css";
+import "@/styles/admin-texts.css";
 
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-latin", display: "swap" });
 /** For what the owner writes in Arabic. */

@@ -1,0 +1,411 @@
+/**
+ * The texts of the website in the order in which they stand on a page, with names for somebody who writes. A test makes
+ * sure that no text of src/content is missing here.
+ */
+
+/** About the size that a text has on the page. */
+export type Size = "big" | "mid" | "text";
+
+type One = [path: string, name: string, size?: Size];
+
+/** The same fields for every item of a list. "{n}" in a name is its number. An empty path is the item itself. */
+interface Each {
+  each: string;
+  fields: One[];
+}
+
+type Entry = One | Each;
+
+interface Group {
+  title: string;
+  entries: Entry[];
+}
+
+export interface PageFields {
+  name: string;
+  /** The address to look at it. */
+  path: string;
+  groups: Group[];
+  /** For Google, and for people who do not see the pictures. Folded at the end. */
+  unseen: Entry[];
+}
+
+const FOR_GOOGLE: Entry[] = [
+  ["title", "Title for Google"],
+  ["description", "Description for Google"],
+];
+
+const feature: One[] = [
+  ["title", "Card {n}", "mid"],
+  ["text", "Card {n}, text"],
+];
+
+const step: One[] = [
+  ["text", "Step {n}", "mid"],
+  ["name", "Step {n}, short"],
+];
+
+const honestCard = (card: string, name: string): One[] => [
+  [`honest.cards.${card}.name`, `${name}, label`],
+  [`honest.cards.${card}.title`, `${name}, front`, "mid"],
+  [`honest.cards.${card}.text`, `${name}, back`],
+];
+
+export const FIELDS = {
+  home: {
+    name: "Home",
+    path: "/",
+    groups: [
+      {
+        title: "First screen",
+        entries: [
+          ["opening", "Opening, and headline at the end", "mid"],
+          ["headline.before", "Headline, beginning", "big"],
+          ["headline.accent", "Headline, in purple", "big"],
+          ["headline.after", "Headline, end", "big"],
+          ["below", "On the water"],
+          ["toApps", "Link"],
+        ],
+      },
+      { title: "Who we are", entries: [{ each: "statement", fields: [["", "Line {n}", "mid"]] }] },
+      {
+        title: "Plant AI",
+        entries: [
+          ["plant.question", "Question on the leaf", "big"],
+          { each: "plant.steps", fields: step },
+          ["plant.premium", "Mark for Premium"],
+          ["plant.more", "Link"],
+        ],
+      },
+      {
+        title: "Native",
+        entries: [
+          { each: "native.steps", fields: step },
+          ["native.swap.from", "The food that is swapped"],
+          ["native.swap.to", "The food instead"],
+          ["native.note", "Below the steps"],
+          ["native.more", "Link"],
+        ],
+      },
+      {
+        title: "The end",
+        entries: [
+          ["end.text", "Above the button", "mid"],
+          ["plant.status", "Below the button"],
+        ],
+      },
+    ],
+    unseen: [
+      ...FOR_GOOGLE,
+      { each: "plant.steps", fields: [["alt", "Plant AI, picture {n}"]] },
+      { each: "native.steps", fields: [["alt", "Native, picture {n}"]] },
+      ["steps", "Name of the row of steps"],
+    ],
+  },
+  plantai: {
+    name: "Plant AI",
+    path: "/plantai",
+    groups: [
+      {
+        title: "First screen",
+        entries: [
+          ["headline", "Headline", "big"],
+          ["intro", "Below it", "mid"],
+          ["status", "Below the button"],
+          ["appLanguage", "About the language of the app"],
+        ],
+      },
+      {
+        title: "What is free",
+        entries: [["free.title", "Headline", "big"], { each: "free.features", fields: feature }, ["free.limits", "Below the cards"]],
+      },
+      {
+        title: "Premium",
+        entries: [
+          ["premium.title", "Headline", "big"],
+          { each: "premium.features", fields: feature },
+          { each: "premium.limits", fields: [["", "Limit {n}"]] },
+          ["premium.trial", "Below the list"],
+        ],
+      },
+      {
+        title: "What it does not do",
+        entries: [
+          ["honest.headline.before", "Headline, beginning", "big"],
+          ["honest.headline.swept", "Headline, on purple", "big"],
+          ["honest.lead", "Below it"],
+          ...honestCard("guess", "First card"),
+          ...honestCard("data", "Second card"),
+          ...honestCard("plants", "Third card"),
+          ["honest.turn", "Button on the front"],
+          ["honest.back", "Button on the back"],
+          ["honest.policy", "Link"],
+        ],
+      },
+      {
+        title: "The end",
+        entries: [
+          ["end.title", "Headline", "big"],
+          ["end.text", "Below it", "mid"],
+        ],
+      },
+    ],
+    unseen: [
+      ...FOR_GOOGLE,
+      ["heroAlt", "Picture on the first screen"],
+      { each: "free.features", fields: [["alt", "Free, picture {n}"]] },
+      { each: "premium.features", fields: [["alt", "Premium, picture {n}"]] },
+    ],
+  },
+  native: {
+    name: "Native",
+    path: "/native",
+    groups: [
+      {
+        title: "First screen",
+        entries: [
+          ["headline", "Headline", "big"],
+          ["intro", "Below it", "mid"],
+          ["action", "Button"],
+          ["status", "Below the button"],
+        ],
+      },
+      {
+        title: "What it swaps",
+        entries: [
+          ["swaps.title", "Headline", "big"],
+          ["swaps.text", "Below it", "mid"],
+          {
+            each: "swaps.list",
+            fields: [
+              ["from", "Swap {n}, from"],
+              ["to", "Swap {n}, to"],
+            ],
+          },
+        ],
+      },
+      { title: "Three cards", entries: [{ each: "more", fields: feature }] },
+      {
+        title: "The end",
+        entries: [
+          ["end.title", "Headline", "big"],
+          ["end.text", "Below it", "mid"],
+        ],
+      },
+    ],
+    unseen: [
+      ...FOR_GOOGLE,
+      ["previewAlt", "Picture on the first screen"],
+      ["swaps.becomes", "Between two foods, read aloud"],
+      { each: "more", fields: [["alt", "Card {n}, picture"]] },
+    ],
+  },
+  about: {
+    name: "About",
+    path: "/about",
+    groups: [
+      {
+        title: "First screen",
+        entries: [
+          ["headline.before", "Headline, beginning", "big"],
+          ["headline.accent", "Headline, in purple", "big"],
+          ["intro", "Below it", "mid"],
+        ],
+      },
+      {
+        title: "The two of you",
+        entries: [
+          {
+            each: "people",
+            fields: [
+              ["name", "Person {n}", "mid"],
+              ["role", "Person {n}, what they are"],
+              ["text", "Person {n}, what they do"],
+            ],
+          },
+        ],
+      },
+      {
+        title: "Facts",
+        entries: [
+          {
+            each: "facts",
+            fields: [
+              ["title", "Fact {n}", "mid"],
+              ["text", "Fact {n}, text"],
+            ],
+          },
+          ["built", "Above the names of the tools"],
+        ],
+      },
+      {
+        title: "The end",
+        entries: [
+          ["end.title", "Headline", "big"],
+          ["end.text", "Below it", "mid"],
+          ["end.action", "Button"],
+        ],
+      },
+    ],
+    unseen: [...FOR_GOOGLE, { each: "people", fields: [["alt", "Photo of person {n}"]] }],
+  },
+  contact: {
+    name: "Contact",
+    path: "/contact",
+    groups: [
+      {
+        title: "The page",
+        entries: [
+          ["headline", "Headline", "big"],
+          ["text", "Below it", "mid"],
+          ["help", "Link to the help"],
+        ],
+      },
+    ],
+    unseen: FOR_GOOGLE,
+  },
+  join: {
+    name: "Join the test",
+    path: "/plantai/test",
+    groups: [
+      { title: "On every page", entries: [["action", "Button", "mid"]] },
+      {
+        title: "The form",
+        entries: [
+          ["title", "Headline", "big"],
+          ["phone", "Question", "mid"],
+          ["phones.android.name", "First phone", "mid"],
+          ["phones.android.when", "First phone, since when"],
+          ["phones.iphone.name", "Second phone", "mid"],
+          ["phones.iphone.when", "Second phone, since when"],
+          ["email", "Above the address"],
+          ["phones.android.hint", "Below the address, Android"],
+          ["phones.iphone.hint", "Below the address, iPhone"],
+          ["send", "Button"],
+          ["sending", "Button while it sends"],
+          ["use", "Below the button"],
+          ["privacy", "Link"],
+        ],
+      },
+      {
+        title: "The thank-you",
+        entries: [
+          ["done", "Headline", "big"],
+          ["phones.android.thanks.before", "Android, before their address"],
+          ["phones.android.thanks.after", "Android, after it"],
+          ["phones.iphone.thanks.before", "iPhone, before their address"],
+          ["phones.iphone.thanks.after", "iPhone, after it"],
+          ["close", "Button"],
+          ["back", "Button on the page"],
+        ],
+      },
+      {
+        title: "When something is wrong",
+        entries: [
+          ["problems.empty", "No address"],
+          ["problems.invalid", "A wrong address"],
+          ["problems.busy", "Too many people at once"],
+          ["problems.failed", "No connection"],
+          ["orWrite", "Before your mail address"],
+        ],
+      },
+      {
+        title: "The page for links",
+        entries: [
+          ["page.headline", "Headline", "big"],
+          ["page.text", "Below it", "mid"],
+        ],
+      },
+    ],
+    unseen: [
+      ["page.title", "Title for Google"],
+      ["page.description", "Description for Google"],
+      ["page.noScript", "For browsers without JavaScript"],
+    ],
+  },
+  blog: {
+    name: "Blog",
+    path: "/blog",
+    groups: [
+      {
+        title: "The list of posts",
+        entries: [
+          ["headline", "Headline", "big"],
+          ["lead", "Below it", "mid"],
+          ["otherLanguage", "When the posts are only in the other language"],
+        ],
+      },
+      {
+        title: "A post",
+        entries: [
+          ["back", "Link to the list"],
+          ["toRead", "After \"3 minutes\""],
+          ["by", "Before the name"],
+        ],
+      },
+    ],
+    unseen: [...FOR_GOOGLE, ["contents", "Name of the list of headings"]],
+  },
+  shared: {
+    name: "Menu and footer",
+    path: "/",
+    groups: [
+      {
+        title: "The menu",
+        entries: [
+          ["menu.plantai", "First page", "mid"],
+          ["menu.native", "Second page", "mid"],
+          ["menu.about", "Third page", "mid"],
+          ["menu.contact", "Fourth page", "mid"],
+          ["menu.blog", "The blog", "mid"],
+          ["bar.open", "Button on a phone"],
+          ["bar.close", "The same button, when it is open"],
+        ],
+      },
+      {
+        title: "The footer",
+        entries: [
+          ["footer.mawj", "Above the pages"],
+          ["footer.app", "Above the pages of the app"],
+          ["legal.help", "Help"],
+          ["legal.privacy", "Privacy"],
+          ["legal.terms", "Terms"],
+          ["legal.deleteAccount", "Delete account"],
+          ["footer.mail", "Above your mail address"],
+          ["footer.place", "Place"],
+        ],
+      },
+    ],
+    unseen: [
+      ["bar.home", "The logo, read aloud"],
+      ["bar.main", "The menu, read aloud"],
+      ["bar.mail", "The letter, read aloud"],
+    ],
+  },
+} satisfies Record<string, PageFields>;
+
+/** One text that can be changed. */
+export interface Field {
+  key: string;
+  name: string;
+  size: Size;
+}
+
+/** The fields of a part, as many as the page has in this language. `texts` are all texts of the page by their key. */
+export function fieldsOf(page: string, entries: readonly Entry[], texts: ReadonlyMap<string, string>): Field[] {
+  return entries
+    .flatMap((entry) => (Array.isArray(entry) ? [toField(page, entry)] : eachOf(page, entry, texts)))
+    .filter(({ key }) => texts.has(key));
+}
+
+const toField = (page: string, [path, name, size = "text"]: One): Field => ({ key: `${page}.${path}`, name, size });
+
+function eachOf(page: string, { each, fields }: Each, texts: ReadonlyMap<string, string>): Field[] {
+  const start = `${page}.${each}.`;
+  const numbers = [...texts.keys()].filter((key) => key.startsWith(start)).map((key) => Number(key.slice(start.length).split(".")[0]));
+  return [...new Set(numbers)].flatMap((i) =>
+    fields.map(([path, name, size]) =>
+      toField(page, [[each, i, path].filter((part) => part !== "").join("."), name.replace("{n}", String(i + 1)), size]),
+    ),
+  );
+}

@@ -11,7 +11,7 @@ npm run build && npm test && npm run lint
 
 | Where | What |
 |---|---|
-| `src/content` | All texts, in both languages |
+| `src/content` | All texts, in both languages, as they were made. `src/lib/dashboard/fields.ts` names them for the dashboard |
 | `content/plantai` | Privacy, terms and help of Plant AI, the same files as in the app |
 | `src/lib/website.ts` | What the owner writes in the dashboard, read from the database once a minute |
 | `src/app/[lang]` | The pages. English has no prefix, see `next.config.ts` |
@@ -37,6 +37,7 @@ database decides who is an admin (table `premium_admins`). Nobody else gets past
 | Overview | The function `dashboard-stats` of Plant AI. It wants a second step: six digits from an authenticator app |
 | Testers | `test_signups` and the functions next to it |
 | Codes | The function `promo-admin`, with the same second step |
+| Texts | `site_texts` and `save_site_texts`. The originals stay in `src/content`; the database holds only what was changed |
 | Blog | `admin_posts`, `save_post`, `set_post_status`, `delete_post`, and the public bucket `website` for pictures |
 
 A change of the website is online about a minute later, without a deploy (`src/lib/website.ts`). If the database does not
