@@ -1,21 +1,20 @@
-import type { CSSProperties } from "react";
-
 interface RailProps {
   label: string;
-  steps: { name: string; at: number }[];
-  /** Where the part ends, as a share of its pinned scroll. The line is full there. */
-  end: number;
+  steps: readonly string[];
+  /** What stands on the keys, if it is not the name of the step. */
+  caps?: readonly string[];
+  className?: string;
 }
 
-/** Where you are in a pinned part and how much is left. A step can be tapped, see components/site/progress.ts. */
-export function Rail({ label, steps, end }: RailProps) {
+/** The steps of a part that stays in place, as keys. The one that is on is down. See components/site/progress.ts. */
+export function Rail({ label, steps, caps, className = "" }: RailProps) {
   return (
-    <nav className="rail" aria-label={label} style={{ "--start": steps[0].at, "--end": end } as CSSProperties}>
+    <nav className={`rail ${className}`} aria-label={label}>
       <ol>
         {steps.map((step, i) => (
-          <li key={i} style={{ "--at": step.at, "--x": (step.at - steps[0].at) / (end - steps[0].at) } as CSSProperties}>
-            <button type="button" data-go={step.at} aria-current={i === 0 ? "step" : undefined}>
-              {step.name}
+          <li key={i}>
+            <button type="button" data-go={+(i / steps.length).toFixed(4)} aria-current={i === 0 ? "step" : undefined} aria-label={caps && `${caps[i]}: ${step}`}>
+              {caps?.[i] ?? step}
             </button>
           </li>
         ))}

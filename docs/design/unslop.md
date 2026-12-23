@@ -9,25 +9,27 @@ decided by the owner: the cinematic way of codeway.co, with our own identity.
 
 - **Product.** The home of two engineers in Istanbul who make their own apps, for people who want to try them.
 - **Character.** Proud, plain, alive.
-- **World.** The sea at night. Mawj is Arabic for waves.
-- **Moment.** One wave, a long and calm swell. A thin line on black grows into it, it climbs over the headline, fills the
-  screen and runs out. At the end of the page it comes back. The owner asked for smooth: the first
-  version had several crests and was too noisy, the second stood almost still. Now one long swell crosses the screen in
-  about ten seconds.
-- **Signature.** Every new part of a page arrives on the front of such a swell, in its own colour.
+- **World.** A sea of 13,000 keys. Mawj is Arabic for waves, and keys are what two engineers have under their hands.
+- **Moment.** The keys rise into a wave that breaks next to the headline. With the scroll the camera goes through its
+  barrel, the keys spell the name in Arabic, grow into the plant of Plant AI, become the pan of Native, sink back at night
+  around one lit keyboard for the services, and at the end the sun comes up: it is an Enter key.
+- **Signature.** The sea is a keyboard. Type, and the keys you press jump out of the water. Enter opens what the last part
+  asks for, Escape leads home from an address that does not exist.
 
 ## Rules
 
-- **Three worlds.** Night and purple are Mawj. Deep green, off-white and Fraunces are Plant AI. Market paper and emerald
+- **The sea carries the page.** Text stands on the sky, never on moving keys. Small words on the water get a slip of
+  paper (`.slip`), long parts get solid ground (`.land`).
+- **Buttons are keys.** They have a side, they go down when pressed, and orange is only for Enter: the one thing to do.
+- **Three worlds.** Dawn, night and purple are Mawj. Deep green, off-white and Fraunces are Plant AI. Market paper and emerald
   are Native. A part has one world, never two.
-- **One accent on the night:** `#c084fc` for text, `#a855f7` in the water. No gradient text, no coloured shadows, no glow
-  outside the wave.
+- **No gradient text, no coloured shadows, no glow** except the lit keys at night.
 - **The logo is never drawn again.** The bar hides its wordmark on scroll. Over a light part of the page the word is dark
   and the wave has the deeper purple `#5c00c1`, as in the logo file for white ground.
-- **Type.** Space Grotesk and Tajawal, weight 500 at most, 700 for large Arabic. Arabic has no letter spacing and taller
-  lines.
-- **Motion means something.** The leaf gets smaller because the app takes it in. The phone turns because another screen
-  comes. A food is struck out because another one replaces it. Nothing moves only to move, except the water.
+- **Type.** Space Grotesk and Tajawal, 600 for headlines, 700 for keys and large Arabic. Arabic has no letter spacing and
+  taller lines, and its sea is mirrored: the wave breaks from right to left.
+- **Motion means something.** The plant hangs its leaves because it is dry. The
+  food in the pan changes because another one replaces it. Nothing moves only to move, except the water.
 - **The scroll answers.** A part that stays in place has a line of steps that fills (`Rail.tsx`). Something moves with
   every bit of scroll, and the end of a part can be seen coming. A step can be tapped.
 - **Pieces, not phones.** An app shows itself in pieces: the photo, the marker, the list, the reminder (`Scene.tsx`), or
@@ -47,8 +49,15 @@ decided by the owner: the cinematic way of codeway.co, with our own identity.
 ## How the motion works
 
 - `src/components/site/progress.ts` gives every `[data-pin]` the number `--p`, from 0 to 1. All choreography is CSS that
-  reads it, in `src/styles/home.css`. The scroll stays the one of the browser.
-- `src/components/site/wave-shader.ts` is the wave, one fragment shader without a library. `Wave.tsx` draws it only while
+  reads it, in `src/styles`. The scroll stays the one of the browser.
+- **The sea** (`src/components/ocean`) is one canvas behind all pages, made with three.js. It starts only on a page that
+  has a part with `data-shot`. The page tells it everything in its HTML: `data-shot` names the shot in `shots.ts` (camera,
+  light, colours, shape), `data-words` and `data-holds` say what the keyboard types, `data-word` what it types on hover,
+  `data-key` which link Enter or Escape opens. The shapes and keys come from Blender: `blender/build_keys.py`,
+  `build_shapes.py`, `build_legends.py`, `build_studio.py`, each with its command at the top.
+- Phones get fewer keys and no shadows. A computer without WebGL gets a picture (`public/ocean/still.jpg`) and plain
+  colours. On upright screens the text stands above the sea: the limit is `UPRIGHT` in `engine.ts` and `17/20` in the styles.
+- `src/components/site/wave-shader.ts` is the wave of the dashboard, one fragment shader without a library. `Wave.tsx` draws it only while
   it is on the screen and gives it fewer pixels on slow phones.
 - The still version comes first in the stylesheet. It is what people see who asked for less motion, and without
   JavaScript. Check it after every change: emulate `prefers-reduced-motion` in the browser.
@@ -61,8 +70,8 @@ Signs of the method's list, and what became of them:
 |---|---|
 | Typewriter headline "Ride the Wave of Innovation / Automation / …" | "We make our own apps" |
 | Uppercase labels with wide tracking above every part | gone |
-| Purple blobs and glows behind every hero, pulsing dots, breathing lines | one wave |
-| Nine centred parts on the home page, many with the same three columns | five parts, one idea each |
+| Purple blobs and glows behind every hero, pulsing dots, breathing lines | one sea |
+| Nine centred parts on the home page, many with the same three columns | seven parts, one idea each |
 | Icons in every list, a sparkle for AI | gone |
 | "4+ products shipped", "6-10 weeks", "Real users. Real revenue." | gone |
 | A loading screen of two seconds on every visit | an opening, once per visit, over a page that is already there |

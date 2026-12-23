@@ -19,9 +19,6 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
-      // Mawj makes its own apps now. Nothing is for sale any more.
-      { source: "/services", destination: "/", permanent: true },
-
       // Both apps have pages of their own.
       { source: "/portfolio/plant-ai", destination: "/plantai", permanent: true },
       { source: "/portfolio/native", destination: "/native", permanent: true },

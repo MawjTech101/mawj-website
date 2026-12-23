@@ -20,8 +20,8 @@ import { PageTexts } from "./PageTexts";
 const PAGES = Object.keys(FIELDS) as ContentName[];
 const LANGUAGES: Record<Lang, string> = { en: "English", ar: "العربية" };
 
-/** On every page, so all of them are opened again after a change. */
-const EVERYWHERE: ContentName[] = ["shared", "join"];
+/** On every page or on several, so all of them are opened again after a change. */
+const EVERYWHERE: ContentName[] = ["shared", "join", "services"];
 const EVERY_PATH = [...new Set(PAGES.map((page) => FIELDS[page].path)), "/plantai/privacy", "/plantai/terms", "/plantai/support", "/plantai/delete-account"];
 
 /** All texts in the code, by language and key. */

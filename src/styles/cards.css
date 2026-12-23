@@ -27,7 +27,7 @@
   position: relative;
   width: var(--page);
   margin-inline: auto;
-  padding-block: 96px calc(64px + 44svh);
+  padding-block: 110px 150px;
   color: #17111f;
   text-align: center;
 }

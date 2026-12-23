@@ -1,681 +1,121 @@
-/*
- * The home page. First the still version, which is also the one without JavaScript and for people who asked for
- * less motion. Below, under .motion, the same parts pinned and led by --p, see components/site/progress.ts.
- */
+/* The home page. What all pages with the sea have in common is in sea.css. */
 
-/* ---------- Opening, headline, wave ---------- */
+/* ---------- Dawn ---------- */
 
-.hero {
-  position: relative;
-  background: var(--night);
+.opening-copy {
+  width: min(46vw, 660px);
 }
 
-.hero-first {
-  position: relative;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: 96px 24px 38svh;
-  overflow: hidden;
-  text-align: center;
+/* Three short lines, so the wave has its place beside them. */
+.site .opening h1 {
+  max-width: 5.2em;
 }
 
-.hero-opening,
-.hero h1 {
-  grid-area: 1 / 1;
+.opening-line {
+  margin-bottom: 16px;
+  font-size: clamp(19px, 1.75vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
-.hero h1 {
-  max-width: 11ch;
-  font-size: clamp(50px, 9.4vw, 136px);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
-}
-
-html:lang(ar) .hero h1 {
-  max-width: 15ch;
-  font-weight: 700;
-  font-size: clamp(44px, 8vw, 116px);
-  line-height: 1.25;
+html:lang(ar) .opening-line {
   letter-spacing: 0;
 }
 
-/* The accent stays in one piece: the line breaks before it. */
-.hero h1 .accent {
-  white-space: nowrap;
-}
-
-.hero-opening {
-  display: none;
-}
-
-.hero-still,
-.hero-wave {
+.opening > .chapter-pin > .hint {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.hero-still {
-  inset-block: auto 0;
-  height: 14svh;
-  background: #5b21b6;
-  color: #5b21b6;
-}
-
-/* Without the flood, the water goes down into the next part by itself. */
-html:not(.motion) .hero-wave {
-  mask-image: linear-gradient(#000 74%, transparent);
-}
-
-.hero-first:has(.hero-wave[data-ready]) .hero-still {
-  display: none;
-}
-
-.hero-below {
-  position: absolute;
-  inset-inline: 24px;
-  bottom: max(16px, 2.6svh);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0 24px;
+  inset-inline-end: var(--gutter);
+  bottom: 36px;
+  padding: 9px 16px;
+  border-radius: 11px;
+  background: var(--deep);
+  box-shadow: 0 5px 0 #000;
   color: #fff;
-  font-size: 17px;
-}
-
-/* There is more below, and this is the way to it. */
-.hero-below a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 48px;
   font-weight: 500;
-  text-decoration: none;
 }
 
-.hero-below a:hover {
-  text-decoration: underline;
+.motion .opening-copy {
+  opacity: calc(1 - clamp(0, (var(--p) - 0.55) / 0.35, 1));
 }
 
-.hero-statement {
+/* ---------- Inside the wave, and the name in the sea ---------- */
+
+.barrel-copy {
+  justify-self: end;
+  width: min(34vw, 460px);
+  font-size: clamp(36px, 4.6vw, 72px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.who-copy {
   display: grid;
-  align-content: center;
-  gap: 0.5em;
-  width: var(--page);
-  margin-inline: auto;
-  padding-block: 96px 160px;
-  font-size: clamp(29px, 4.3vw, 62px);
+  gap: 0.6em;
+  font-size: clamp(25px, 2.6vw, 40px);
   font-weight: 500;
-  line-height: 1.14;
+  line-height: 1.16;
   letter-spacing: -0.03em;
 }
 
-html:lang(ar) .hero-statement {
+html:lang(ar) :is(.barrel-copy, .who-copy) {
   line-height: 1.45;
   letter-spacing: 0;
 }
 
-.hero-statement p {
-  max-width: 21ch;
+.motion .lit {
+  opacity: clamp(0.16, (var(--p) - var(--at)) / 0.05, 1);
 }
 
 /* ---------- The two apps ---------- */
 
-.plant,
-.native {
-  position: relative;
-}
-
 .plant {
-  --stage: var(--leaf-deep);
-  --rail: var(--leaf-light);
-  z-index: 1;
-  /* "See the apps" leads to the whole part, not to a part below the bar. */
-  scroll-margin-top: -96px;
-  background: var(--leaf-deep);
-  color: var(--leaf-deep);
-}
-
-.native {
-  --stage: var(--market);
-  --rail: var(--market-green);
-  z-index: 2;
-  background: var(--market);
-  color: var(--market);
-}
-
-.plant-stage,
-.native-stage {
-  position: relative;
-  width: var(--page);
-  margin-inline: auto;
-  padding-block: 96px 180px;
-}
-
-.plant-stage {
-  color: var(--leaf-cream);
-}
-
-.native-stage {
-  padding-bottom: calc(64px + 46svh);
-  color: var(--market-ink);
-}
-
-.native :focus-visible {
-  outline-color: var(--market-green);
-}
-
-.plant-leaf {
-  width: 100%;
-  aspect-ratio: 16 / 7;
-  border-radius: 28px;
-  object-fit: cover;
-}
-
-.plant-question {
-  margin-block: 56px 40px;
-  font-size: clamp(40px, 7vw, 104px);
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-html:lang(ar) .plant-question {
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: 0;
+  --ink: #06291c;
+  --key-side: #9cc79a;
 }
 
 .plant-logo {
-  width: 152px;
-  margin-inline-start: -10px;
+  width: 158px;
+  margin-inline-start: -11px;
+  margin-bottom: 14px;
+}
+
+.native {
+  --ink: var(--market-ink);
+  --key-side: #e3bd74;
 }
 
 .native-logo img {
-  width: 116px;
+  width: 148px;
 }
 
-.part-steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 24px 32px;
-  margin-block: 28px;
-  font-size: 22px;
-  line-height: 1.3;
-}
-
-.part-steps small {
-  display: block;
-  margin-top: 8px;
-  color: var(--leaf-light);
-  font-size: 16px;
-  letter-spacing: 0;
-}
-
-.part-scenes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 40px 32px;
-  margin-top: 48px;
-}
-
-.plate {
-  inset: 4% auto auto 7%;
-  width: 86%;
-}
-
-.native-card {
-  left: 18%;
-  bottom: 4%;
-  width: 78%;
-  filter: drop-shadow(0 3cqw 5cqw rgb(28 36 30 / 0.22));
-}
-
-.plate-from {
-  width: 44%;
-}
-
-.plate-to {
-  left: 38%;
-  top: 24%;
-  width: 58%;
-}
-
-.native-swap {
-  position: absolute;
-  left: 12%;
-  bottom: 5%;
-  display: flex;
-  gap: 0.5em;
-  padding: 0.35em 0.8em;
-  border-radius: 4cqw;
-  background: #fff;
-  box-shadow: 0 3cqw 7cqw rgb(28 36 30 / 0.2);
-  font-size: 8.4cqw;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.03em;
-}
-
-html:lang(ar) .native-swap {
-  letter-spacing: 0;
-}
-
-.native-swap span {
-  position: relative;
-  color: #6c7269;
-}
-
-.native-swap span::after {
-  content: "";
-  position: absolute;
-  inset-inline: -0.08em;
-  top: 55%;
-  height: 0.07em;
-  border-radius: 1em;
-  background: var(--market-green);
-  transform-origin: 0 50%;
-}
-
-[dir="rtl"] .native-swap span::after {
-  transform-origin: 100% 50%;
-}
-
-.native-swap b {
-  color: var(--market-green);
-  font-weight: 500;
-}
-
-.native-note .text-link {
-  margin-inline-start: 12px;
-}
-
-/* ====================================================================== */
-/* With motion                                                            */
-/* ====================================================================== */
-
-.motion .hero-stage,
-.motion .plant-stage,
-.motion .native-stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-}
-
-/* Each pinned part is one window longer than it needs: in that time the next one slides over it. */
-.motion .plant,
-.motion .native,
-.motion .native + .end {
-  margin-top: -100vh;
-  margin-top: -100svh;
-}
-
-/* ---------- Opening ---------- */
-
-.motion .hero {
-  height: 380vh;
-  height: 380svh;
-}
-
-.motion .hero-first {
-  position: absolute;
-  inset: 0;
-}
-
-.motion .hero h1 {
-  --away: clamp(0, var(--p) / 0.16, 1);
-  opacity: calc(1 - clamp(0, (var(--p) - 0.1) / 0.1, 1));
-  transform: translateY(calc(var(--away) * 3svh)) scale(calc(1 - var(--away) * 0.04));
-}
-
-.motion .hero-below {
-  opacity: calc(1 - clamp(0, (var(--p) - 0.03) / 0.08, 1));
-}
-
-.motion:not(.seen) .hero-opening {
-  display: block;
-  font-size: clamp(22px, 2.4vw, 34px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  animation: say 1.9s linear both;
-}
-
-html.motion:lang(ar) .hero-opening {
-  letter-spacing: 0;
-}
-
-.motion:not(.seen) .hero h1 {
-  animation: come 900ms var(--ease) 1.75s backwards;
-}
-
-.motion:not(.seen) .hero-below {
-  animation: come 900ms var(--ease) 2.1s backwards;
-}
-
-.motion:not(.seen) .hero-still {
-  animation: come 900ms var(--ease) 1.9s backwards;
-}
-
-/* Not from zero: a browser does not count text as painted that begins invisible. */
-@keyframes say {
-  0% {
-    opacity: 0.02;
-  }
-  16%,
-  78% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes come {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-}
-
-.motion .hero-statement {
-  position: absolute;
-  inset-block: 0;
-  inset-inline: max(24px, (100vw - 1200px) / 2);
-  width: auto;
-  padding-block: 88px 24px;
-  /* It lies over the first screen before it can be seen, and must not take the click on the link there. */
-  pointer-events: none;
-}
-
-.motion .lit {
-  opacity: clamp(0, (var(--p) - var(--at)) / 0.035, 1);
-}
-
-/* ---------- The two apps ---------- */
-
-.motion .plant {
-  height: 460vh;
-  height: 460svh;
-}
-
-.motion .native {
-  height: 370vh;
-  height: 370svh;
-}
-
-.motion :is(.plant-stage, .native-stage) {
-  --in-view: 0.055;
-  width: auto;
-  padding: 0;
-}
-
-/* The photo comes out of the green of the wave that brings it. */
-.motion .plant-stage::before {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  inset: 0 0 auto;
-  height: 46svh;
-  background: linear-gradient(var(--leaf-deep), rgb(3 62 43 / 0.72) 30%, transparent);
-  opacity: calc(1 - clamp(0, (var(--p) - 0.01) / 0.07, 1));
-  pointer-events: none;
-}
-
-/* From the plant into the app: the picture fills the window and lands in the first scene. */
-.motion .plant-leaf {
-  --w: max(106vw, 106vh * 1.15);
-  --land: clamp(0, (var(--p) - 0.015) / 0.14, 1);
-  --glide: calc(var(--land) * var(--land) * (3 - 2 * var(--land)));
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: 50%;
-  width: var(--w);
-  max-width: none;
-  height: auto;
-  aspect-ratio: 751 / 653;
-  margin: calc(var(--w) * -0.4348) 0 0 calc(var(--w) * -0.5);
-  border-radius: 6.4vw;
-  opacity: calc((0.5 + 0.5 * var(--land)) * (1 - clamp(0, (var(--p) - 0.158) / 0.012, 1)));
-  transform: translate(calc(var(--glide) * var(--dx, 0) * 1px), calc(var(--glide) * var(--dy, 0) * 1px))
-    scale(calc(1 - var(--glide) * (1 - var(--s, 1))));
-  will-change: transform, opacity;
-}
-
-.motion .plant-question {
-  position: absolute;
-  z-index: 4;
-  inset-inline: 24px;
-  top: 50%;
-  margin: 0;
-  text-align: center;
-  opacity: calc(1 - clamp(0, (var(--p) - 0.02) / 0.06, 1));
-  transform: translateY(calc(-50% - clamp(0, var(--p) / 0.09, 1) * 8svh));
-}
-
-/* ---------- The text beside it ---------- */
-
-.motion .part-side {
-  position: absolute;
-  z-index: 1;
-  inset-block: 0 60px;
-  inset-inline-start: max(24px, (100vw - 1200px) / 2);
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  width: min(42vw, 520px);
-}
-
-.motion .plant .part-side {
-  opacity: clamp(0, (var(--p) - 0.11) / 0.05, 1);
-}
-
-.motion .plant .part-side:focus-within {
-  opacity: 1;
-}
-
-.motion .part-steps {
-  grid-template-columns: minmax(0, 1fr);
-  margin-block: 20px 16px;
-  font-size: clamp(30px, 3.6vw, 52px);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-}
-
-html.motion:lang(ar) .part-steps {
-  line-height: 1.4;
-  letter-spacing: 0;
-}
-
-.motion .part-steps li {
-  --in: clamp(0, (var(--p) - var(--from) - 0.018) / 0.03, 1);
-  --out: clamp(0, (var(--p) - var(--until) + 0.012) / 0.028, 1);
-  grid-area: 1 / 1;
-  opacity: calc(var(--in) * (1 - var(--out)));
-  transform: translateY(calc((1 - var(--in)) * 24px - var(--out) * 24px));
-}
-
-.motion .part-steps li:first-child {
-  --in: 1;
-}
-
-.motion .part-steps li:last-child {
-  --out: 0;
-}
-
-/* ---------- The scenes ---------- */
-
-.motion .part-scenes {
-  position: absolute;
-  z-index: 1;
-  inset-block: 24px 84px;
-  inset-inline-end: max(16px, (100vw - 1240px) / 2);
-  display: block;
-  width: min(48vw, 74svh, 660px);
-  height: min(48vw, 74svh, 660px);
-  margin: auto 0;
-}
-
-.motion .scene {
-  --in: clamp(0, (var(--p) - var(--from)) / var(--in-view), 1);
-  --out: clamp(0, (var(--p) - var(--until)) / var(--in-view), 1);
-  /* Where this scene is in its own time, from -0.5 to 0.5: its pieces never stand quite still. */
-  --drift: calc((var(--p) - var(--from)) / (var(--until) - var(--from)) - 0.5);
-  position: absolute;
-  inset: 0;
-  perspective: 1800px;
-}
-
-.motion .scene:last-child {
-  --out: 0;
-}
-
-/* The big picture turns like a card: the old one goes away over its edge, the new one comes from there. */
-.motion .scene :is(.sc-photo, .sc-strip, .plate) {
-  --turn-in: clamp(0, (var(--in) - 0.5) * 2, 1);
-  --turn-out: clamp(0, var(--out) * 2, 1);
-  opacity: calc(clamp(0, var(--turn-in) * 99, 1) * clamp(0, (1 - var(--turn-out)) * 99, 1));
-  transform: rotateY(calc((1 - var(--turn-in)) * 90deg - var(--turn-out) * 90deg));
-  will-change: transform;
-}
-
-/* The photo and its green strip turn as one. */
-.motion .scene-water .sc-strip {
-  transform-origin: 50% -320%;
-}
-
-/* Then the pieces of the app come in, each from its own side. */
-.motion .scene :is(.sc-tag, .sc-one, .sc-two, .native-card, .native-swap) {
-  --t: clamp(0, (var(--in) - 0.55) / 0.45, 1);
-  --gone: clamp(0, var(--out) * 2.4, 1);
-  opacity: calc(var(--t) * (1 - var(--gone)));
-  transform: translate(calc((1 - var(--t)) * var(--x, 0) * 1cqw), calc((1 - var(--t)) * var(--y, 8) * 1cqw - var(--drift) * var(--float, 3) * 1cqw - var(--gone) * 5cqw));
-  will-change: transform, opacity;
-}
-
-.motion .sc-tag {
-  --y: 10;
-  --float: 0;
-}
-
-.motion .sc-one {
-  --x: 14;
-  --y: 4;
-  --float: 4;
-}
-
-.motion .sc-two {
-  --y: -14;
-  --float: -3;
-}
-
-.motion .scene-water .sc-one {
-  --x: -14;
-}
-
-.motion .scene-ask .sc-two {
-  --x: -8;
-  --y: 10;
-  --float: 4;
-}
-
-/* The first scene is there when the leaf has landed. */
-.motion .plant .scene:first-child .sc-photo {
-  opacity: calc(clamp(0, (var(--p) - 0.15) * 999, 1) * clamp(0, (1 - var(--turn-out)) * 99, 1));
-  transform: rotateY(calc(var(--turn-out) * -90deg));
-}
-
-.motion .native .scene:first-child {
-  --in: 1;
-}
-
-/* A tray behind the plates. */
-.motion .native-table::before {
-  content: "";
-  position: absolute;
-  inset: -7% -9% auto auto;
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--market-green);
-}
-
-.motion .plate {
-  inset: 2% auto auto 10%;
-  width: 84%;
-}
-
-.motion .native-card {
-  left: 0;
-  bottom: 6%;
-  width: 66%;
-}
-
-.motion .native-swap {
-  left: 2%;
-  bottom: 8%;
-  font-size: 7.4cqw;
-}
-
-/* The swap itself: the plate turns a second time, the word is struck out, the other one comes. */
-.motion .scene-swap {
-  --swap: clamp(0, (var(--p) - 0.26) / 0.07, 1);
-}
-
-.motion .scene-swap .plate-from {
-  --turn-out: clamp(0, var(--swap) * 2, 1);
-}
-
-.motion .scene-swap .plate-to {
-  --turn-in: clamp(0, (var(--swap) - 0.5) * 2, 1);
-}
-
-.motion .native-swap span::after {
-  transform: scaleX(var(--swap));
-}
-
-.motion .native-swap b {
-  opacity: clamp(0, (var(--swap) - 0.3) / 0.5, 1);
-  transform: translateY(calc((1 - clamp(0, (var(--swap) - 0.3) / 0.5, 1)) * 0.4em));
-}
-
-/* ---------- Phones ---------- */
-
-@media (max-width: 760px) {
-  .motion .part-side {
-    inset-block: 88px auto;
-    inset-inline: 24px;
+@media (max-width: 760px), (max-aspect-ratio: 17/20) {
+  .opening-copy {
     width: auto;
   }
 
-  .motion .plant-logo,
-  .motion .native-logo {
+  .site .opening h1 {
+    max-width: none;
+  }
+
+  .opening > .chapter-pin > .hint {
+    inset-inline: 24px auto;
+    bottom: 26px;
+  }
+
+  .barrel > .chapter-pin {
+    align-content: end;
+    padding-bottom: 72px;
+  }
+
+  .barrel-copy {
+    width: auto;
+    justify-self: start;
+    color: #fff;
+    text-shadow: 0 2px 26px rgb(35 4 88 / 0.85);
+  }
+
+  .plant-logo {
     display: none;
-  }
-
-  .motion .part-steps {
-    min-height: 4.5em;
-    margin-block: 8px 0;
-    font-size: clamp(26px, 7.6vw, 36px);
-  }
-
-  .motion .part-scenes {
-    inset-block: auto 92px;
-    inset-inline: 0;
-    width: min(92vw, 54svh);
-    height: min(92vw, 54svh);
-    margin: 0 auto;
-  }
-
-  .motion .native-table::before {
-    inset: -5% -2% auto auto;
   }
 }

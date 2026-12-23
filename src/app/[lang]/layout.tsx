@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Tajawal } from "next/font/google";
 import { notFound } from "next/navigation";
 import { JoinDialog } from "@/components/join/JoinDialog";
+import { OceanCanvas } from "@/components/ocean/OceanCanvas";
 import { Bar } from "@/components/site/Bar";
 import { BEFORE_PAINT, Follow } from "@/components/site/Follow";
 import { Footer } from "@/components/site/Footer";
@@ -10,8 +11,9 @@ import { BLOG_NAV, EMAIL, NAV, SITE_URL } from "@/lib/site";
 import { contentOf, sitePosts } from "@/lib/website";
 import "@/styles/base.css";
 import "@/styles/bar.css";
-import "@/styles/contact.css";
 import "@/styles/join.css";
+import "@/styles/sea.css";
+import "@/styles/sea-bar.css";
 
 // Only what every page needs is loaded ahead. Other letters, and Arabic, come when a page has them.
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-latin", display: "swap" });
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
   applicationName: "Mawj",
 };
 
-export const viewport: Viewport = { themeColor: "#0a0710", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#17053a", colorScheme: "dark" };
 
 /** What search engines are told about Mawj. */
 const ORGANIZATION = JSON.stringify({
@@ -56,11 +58,12 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
 
   return (
     <html lang={lang} dir={dirOf(lang)} className={`${spaceGrotesk.variable} ${tajawal.variable}`} suppressHydrationWarning>
-      <body>
+      <body className="site">
         <script dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }} />
         <a className="skip" href="#main">
           {SKIP[lang]}
         </a>
+        <OceanCanvas lang={lang} />
         <Bar lang={lang} nav={nav} t={shared} />
         <main id="main">{children}</main>
         <Footer lang={lang} nav={nav} t={shared} />

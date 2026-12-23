@@ -1,0 +1,278 @@
+/* Pieces of an app around the thing that stands in the sea. Measured by the free half of the window. */
+
+.floats {
+  display: grid;
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.pieces {
+  display: grid;
+  gap: 12px;
+}
+
+.pieces img {
+  width: auto;
+  max-width: min(100%, 400px);
+  filter: drop-shadow(0 16px 26px rgb(20 30 10 / 0.26));
+}
+
+/* The plant marker is a pin, it stands on what it means. */
+.pieces :is([src*="piece-tag"]) {
+  max-width: 112px;
+}
+
+.pieces-swap p {
+  display: flex;
+  gap: 0.5em;
+  width: fit-content;
+  padding: 0.3em 0.7em;
+  border-radius: 0.5em;
+  background: #fff;
+  box-shadow: 0 0.2em 0 #e0c48d, 0 0.7em 1.4em rgb(80 50 10 / 0.22);
+  color: var(--market-ink);
+  font-size: clamp(26px, 2.8vw, 42px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+html:lang(ar) .pieces-swap p {
+  letter-spacing: 0;
+}
+
+.pieces-swap span {
+  position: relative;
+  color: #6c7269;
+}
+
+.pieces-swap span::after {
+  content: "";
+  position: absolute;
+  inset-inline: -0.08em;
+  top: 55%;
+  height: 0.08em;
+  border-radius: 1em;
+  background: var(--market-green);
+  transform-origin: 0 50%;
+}
+
+[dir="rtl"] .pieces-swap span::after {
+  transform-origin: 100% 50%;
+}
+
+.pieces-swap b {
+  color: var(--market-green);
+  font-weight: 600;
+}
+
+/* ---------- With motion ---------- */
+
+.motion .floats {
+  position: absolute;
+  inset-block: 88px 24px;
+  inset-inline-end: 0;
+  width: 58vw;
+  margin: 0;
+  pointer-events: none;
+  container-type: size;
+}
+
+.motion .pieces {
+  --in: clamp(0, (var(--p) - var(--from) - 0.012) / 0.05, 1);
+  --out: clamp(0, (var(--p) - var(--until) + 0.03) / 0.028, 1);
+  --drift: calc((var(--p) - var(--from)) / (var(--until) - var(--from)) - 0.5);
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.motion .floats .pieces:first-child {
+  --in: 1;
+}
+
+.motion .floats .pieces:last-child {
+  --out: 0;
+}
+
+.motion .pieces > * {
+  position: absolute;
+  inset-inline-start: var(--x);
+  top: var(--y);
+  width: var(--w);
+  max-width: none;
+  opacity: calc(var(--in) * (1 - var(--out)));
+  transform: translateY(calc((1 - var(--in)) * 9cqh - var(--drift) * var(--float, 5) * 1cqh - var(--out) * 7cqh)) scale(calc(0.9 + 0.1 * var(--in)));
+  will-change: transform, opacity;
+}
+
+.motion .pieces > :nth-child(2) {
+  --float: 9;
+}
+
+.motion .pieces-name > :first-child {
+  --x: 36cqw;
+  --y: 4cqh;
+  --w: clamp(84px, 13cqw, 116px);
+}
+
+.motion .pieces-name > :last-child {
+  --x: 55cqw;
+  --y: 58cqh;
+  --w: clamp(240px, 42cqw, 380px);
+}
+
+.motion .pieces-water > :first-child {
+  --x: 40cqw;
+  --y: 6cqh;
+  --w: clamp(260px, 52cqw, 430px);
+}
+
+.motion .pieces-water > :last-child {
+  --x: 58cqw;
+  --y: 66cqh;
+  --w: clamp(230px, 38cqw, 350px);
+}
+
+.motion .pieces-diagnose > :first-child {
+  --x: 63cqw;
+  --y: 27cqh;
+  --w: clamp(84px, 13cqw, 116px);
+}
+
+.motion .pieces-diagnose > :last-child {
+  --x: 56cqw;
+  --y: 56cqh;
+  --w: clamp(230px, 40cqw, 350px);
+}
+
+.motion .pieces-ask > :first-child {
+  --x: 58cqw;
+  --y: 5cqh;
+  --w: clamp(210px, 38cqw, 330px);
+}
+
+.motion .pieces-ask > :last-child {
+  --x: 50cqw;
+  --y: 62cqh;
+  --w: clamp(250px, 46cqw, 410px);
+}
+
+.motion .pieces-breakfast > * {
+  --x: 50cqw;
+  --y: 70cqh;
+  --w: clamp(250px, 46cqw, 400px);
+}
+
+.motion .pieces-log > * {
+  --x: 46cqw;
+  --y: 76cqh;
+  --w: clamp(260px, 50cqw, 430px);
+}
+
+.motion .pieces-swap > p {
+  --x: 40cqw;
+  --y: 78cqh;
+  --w: max-content;
+  /* The same moment as in components/ocean/shots.ts. */
+  --swap: clamp(0, (var(--p) - 0.45) / 0.1, 1);
+}
+
+.motion .pieces-swap span::after {
+  transform: scaleX(var(--swap));
+}
+
+.motion .pieces-swap b {
+  opacity: clamp(0, (var(--swap) - 0.4) / 0.4, 1);
+  transform: translateY(calc((1 - clamp(0, (var(--swap) - 0.4) / 0.4, 1)) * 0.4em));
+}
+
+/* The plant itself is not mirrored in Arabic, so its pins are placed anew. */
+[dir="rtl"].motion .pieces-name > :first-child {
+  --x: 46cqw;
+}
+
+[dir="rtl"].motion .pieces-diagnose > :first-child {
+  --x: 23cqw;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 17/20) {
+  .motion .floats {
+    inset-block: auto 12px;
+    width: 100vw;
+    height: 54svh;
+  }
+
+  .motion .pieces-name > :first-child {
+    --x: 31cqw;
+    --y: -1cqh;
+    --w: 84px;
+  }
+
+  /* The first plant of its own page stands lower, below more text. */
+  .motion .pa-first .pieces-name > :first-child {
+    display: none;
+  }
+
+  .motion .pieces-diagnose > :first-child {
+    --x: 60cqw;
+    --y: 26cqh;
+    --w: 84px;
+  }
+
+  [dir="rtl"].motion .pieces-name > :first-child {
+    --x: 48cqw;
+  }
+
+  [dir="rtl"].motion .pieces-diagnose > :first-child {
+    --x: 17cqw;
+  }
+
+  .motion .pieces-name > :last-child,
+  .motion .pieces-diagnose > :last-child,
+  .motion .pieces-water > :last-child {
+    --x: 38cqw;
+    --y: 64cqh;
+    --w: min(58cqw, 330px);
+  }
+
+  .motion .pieces-diagnose > :last-child {
+    --y: 56cqh;
+  }
+
+  .motion .pieces-water > :first-child {
+    --x: 20cqw;
+    --y: 8cqh;
+    --w: min(74cqw, 400px);
+  }
+
+  .motion .pieces-ask > :first-child {
+    --x: 34cqw;
+    --y: 4cqh;
+    --w: min(62cqw, 320px);
+  }
+
+  .motion .pieces-ask > :last-child {
+    --x: 22cqw;
+    --y: 62cqh;
+    --w: min(72cqw, 390px);
+  }
+
+  .motion :is(.pieces-breakfast, .pieces-log) > * {
+    --x: 16cqw;
+    --y: 72cqh;
+    --w: min(76cqw, 390px);
+  }
+
+  .motion .pieces-swap > p {
+    --x: 16cqw;
+    --y: 78cqh;
+  }
+}
+
+/* A short phone has room for the text and the sea, not for more. */
+@media (max-width: 760px) and (max-height: 700px) {
+  .motion :is([data-shot="leaf"], [data-shot="table"]) .floats {
+    display: none;
+  }
+}

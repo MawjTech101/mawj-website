@@ -1,33 +1,21 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { JoinLink } from "@/components/join/JoinLink";
-import { Edge } from "@/components/site/Edge";
+import { Chapter, during } from "@/components/site/Chapter";
 import { End } from "@/components/site/End";
 import { Lit } from "@/components/site/Lit";
+import { Pieces, type PiecesName } from "@/components/site/Pieces";
 import { Rail } from "@/components/site/Rail";
-import { Scene, type SceneName } from "@/components/site/Scene";
-import { Wave } from "@/components/site/Wave";
 import { to, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
+import { KIND_WORDS } from "@/lib/services";
 import { contentOf } from "@/lib/website";
-import "@/styles/end.css";
-import "@/styles/scene.css";
+import "@/styles/pieces.css";
 import "@/styles/home.css";
+import "@/styles/kinds.css";
 
-/**
- * Each pinned part runs from 0 to 1. Its last stretch belongs to the next part, which slides over it.
- * The same numbers are in src/styles/home.css.
- */
-const FLOOD_UNTIL = 0.33;
-const WORDS = { from: 0.3, until: 0.6 };
-const PLANT = { scenes: ["name", "water", "diagnose", "ask"] as SceneName[], at: [0.17, 0.31, 0.45, 0.59], end: 0.72 };
-const NATIVE = { at: [0, 0.17, 0.4], end: 0.63 };
-
-/** When a step comes and when it makes room for the next one. */
-const during = (part: { at: number[]; end: number }, i: number) =>
-  ({ "--from": part.at[i], "--until": part.at[i + 1] ?? part.end }) as CSSProperties;
+const PLANT_PIECES: PiecesName[] = ["name", "water", "diagnose", "ask"];
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = (await params) as { lang: Lang };
@@ -35,130 +23,123 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   return pageMeta({ lang, path: "/", title, description, alone: true });
 }
 
+/** One day at sea: dawn, a green morning, noon over grain, night, and the next sunrise. */
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = (await params) as { lang: Lang };
-  const t = await contentOf("home", lang);
+  const [t, { kinds }] = await Promise.all([contentOf("home", lang), contentOf("services", lang)]);
+  const [meaning, ...people] = t.statement;
+  const { plant, native } = t;
 
   return (
     <>
-      <section className="hero" data-pin data-ground="dark">
-        <div className="hero-stage">
-          <div className="hero-first">
-            <p className="hero-opening">{t.opening}</p>
-            <h1>
-              {t.headline.before} <span className="accent">{t.headline.accent}</span> {t.headline.after}
-            </h1>
-            <div className="hero-still" aria-hidden="true">
-              <Edge />
-            </div>
-            <Wave kind="rise" floodUntil={FLOOD_UNTIL} className="hero-wave" />
-            <p className="hero-below">
-              <span>{t.below}</span>
-              <a href="#apps" data-seen-at="0">
-                {t.toApps}
-                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
-                  <path d="M8 2v12M3 9l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
-            </p>
-          </div>
-          <div className="hero-statement">
-            <Lit lines={t.statement} {...WORDS} />
-          </div>
-        </div>
-      </section>
-
-      <section className="plant" id="apps" data-pin data-ground="dark" aria-labelledby="plant-title">
-        <Edge />
-        <div className="plant-stage">
-          <Image
-            className="plant-leaf"
-            data-land=""
-            src="/plantai/leaf-2000.webp"
-            alt=""
-            width={2000}
-            height={1739}
-            sizes="(max-width: 760px) 160vw, max(100vw, 115vh)"
-            loading="eager"
-            fetchPriority="low"
-          />
-          <h2 id="plant-title" className="plant-question">
-            {t.plant.question}
-          </h2>
-
-          <div className="part-side">
-            <Image className="plant-logo" src="/plantai/plant-ai-name-beside-on-dark.svg" alt="Plant AI" width={2098} height={790} unoptimized />
-            <ol className="part-steps">
-              {t.plant.steps.map((step, i) => (
-                <li key={i} style={during(PLANT, i)}>
-                  <p>{step.text}</p>
-                  {step.premium && <small>{t.plant.premium}</small>}
-                </li>
-              ))}
-            </ol>
-            <Link className="text-link" href={to(lang, "/plantai")}>
-              {t.plant.more}
+      <Chapter shot="hero" ground="light" length={1.7} className="opening">
+        <div className="opening-copy">
+          <p className="opening-line">{t.opening}</p>
+          <h1>
+            {t.headline.before} {t.headline.accent} {t.headline.after}
+          </h1>
+          <p className="lead">{t.below}</p>
+          <p className="keys">
+            <a className="button key" href="#apps">
+              {t.toApps}
+            </a>
+            <Link className="button key key-paper" href={to(lang, "/services")}>
+              {t.toServices}
             </Link>
-          </div>
-
-          <div className="part-scenes" data-slot="">
-            {PLANT.scenes.map((scene, i) => (
-              <Scene key={scene} name={scene} alt={t.plant.steps[i].alt} style={during(PLANT, i)} sizes="(max-width: 760px) 64vw, 460px" />
-            ))}
-          </div>
-
-          <Rail label={`Plant AI: ${t.steps}`} steps={t.plant.steps.map((step, i) => ({ name: step.name, at: PLANT.at[i] }))} end={PLANT.end} />
+          </p>
         </div>
-      </section>
+        <p className="hint">
+          <span className="for-keys">{t.hint.keys}</span>
+          <span className="for-touch">{t.hint.touch}</span>
+        </p>
+      </Chapter>
 
-      <section className="native" data-pin data-ground="light" aria-labelledby="native-title">
-        <Edge />
-        <div className="native-stage">
-          <div className="part-side">
-            <h2 id="native-title" className="native-logo">
-              <Image src="/native/logo.webp" alt="Native" width={470} height={122} />
-            </h2>
-            <ol className="part-steps">
-              {t.native.steps.map((step, i) => (
-                <li key={i} style={during(NATIVE, i)}>
-                  <p>{step.text}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="native-note">
-              {t.native.note}{" "}
-              <Link className="text-link" href={to(lang, "/native")}>
-                {t.native.more}
-              </Link>
+      <Chapter shot="barrel" ground="light" length={2.2} className="barrel">
+        <p className="barrel-copy">{meaning}</p>
+      </Chapter>
+
+      <Chapter shot="name" ground="light" length={2.4} className="who">
+        <div className="side who-copy">
+          <Lit lines={people} from={0} until={0.72} />
+        </div>
+      </Chapter>
+
+      <Chapter shot="plant" ground="light" length={5} id="apps" className="plant" labelledBy="plant-title">
+        <div className="side">
+          <Image className="plant-logo" src="/plantai/plant-ai-name-beside-on-light.svg" alt="Plant AI" width={2098} height={790} unoptimized />
+          <h2 id="plant-title">{plant.question}</h2>
+          <ol className="steps">
+            {plant.steps.map((step, i) => (
+              <li key={i} style={during(i, plant.steps.length)}>
+                <p>{step.text}</p>
+                {step.premium && <small className="slip">{plant.premium}</small>}
+              </li>
+            ))}
+          </ol>
+          <Rail label={`Plant AI: ${t.steps}`} steps={plant.steps.map(({ name }) => name)} />
+          <Link className="text-link slip" href={to(lang, "/plantai")}>
+            {plant.more}
+          </Link>
+        </div>
+        <div className="floats">
+          {PLANT_PIECES.map((name, i) => (
+            <Pieces key={name} name={name} alt={plant.steps[i].alt} style={during(i, PLANT_PIECES.length)} />
+          ))}
+        </div>
+      </Chapter>
+
+      <Chapter shot="pan" ground="light" length={4.4} className="native" labelledBy="native-title">
+        <div className="side">
+          <h2 id="native-title" className="native-logo">
+            <Image src="/native/logo.webp" alt="Native" width={470} height={122} />
+          </h2>
+          <ol className="steps">
+            {native.steps.map((step, i) => (
+              <li key={i} style={during(i, native.steps.length)}>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <Rail label={`Native: ${t.steps}`} steps={native.steps.map(({ name }) => name)} />
+          <p className="native-note slip">
+            {native.note}{" "}
+            <Link className="text-link" href={to(lang, "/native")}>
+              {native.more}
+            </Link>
+          </p>
+        </div>
+        <div className="floats">
+          <Pieces name="breakfast" alt={native.steps[0].alt} style={during(0, 3)} />
+          <div className="pieces pieces-swap" role="img" aria-label={native.steps[1].alt} style={during(1, 3)}>
+            <p>
+              <span>{native.swap.from}</span> <b>{native.swap.to}</b>
             </p>
           </div>
-
-          <div className="part-scenes native-table">
-            <div className="scene" role="img" aria-label={t.native.steps[0].alt} style={during(NATIVE, 0)}>
-              <Image className="plate" src="/native/plate-shakshuka.webp" alt="" width={900} height={900} sizes="440px" />
-              <Image className="native-card" src="/native/piece-breakfast.webp" alt="" width={810} height={279} sizes="360px" />
-            </div>
-            <div className="scene scene-swap" role="img" aria-label={t.native.steps[1].alt} style={during(NATIVE, 1)}>
-              <Image className="plate plate-from" src="/native/plate-quinoa.webp" alt="" width={900} height={900} sizes="440px" />
-              <Image className="plate plate-to" src="/native/plate-bulgur.webp" alt="" width={900} height={900} sizes="440px" />
-              <p className="native-swap">
-                <span>{t.native.swap.from}</span> <b>{t.native.swap.to}</b>
-              </p>
-            </div>
-            <div className="scene" role="img" aria-label={t.native.steps[2].alt} style={during(NATIVE, 2)}>
-              <Image className="plate" src="/native/plate-soup.webp" alt="" width={900} height={900} sizes="440px" />
-              <Image className="native-card" src="/native/piece-log.webp" alt="" width={810} height={171} sizes="360px" />
-            </div>
-          </div>
-
-          <Rail label={`Native: ${t.steps}`} steps={t.native.steps.map((step, i) => ({ name: step.name, at: NATIVE.at[i] }))} end={NATIVE.end} />
+          <Pieces name="log" alt={native.steps[2].alt} style={during(2, 3)} />
         </div>
-      </section>
+      </Chapter>
 
-      <End id="test" title={t.opening}>
-        <p>{t.end.text}</p>
-        <JoinLink lang={lang} className="button" />
-        <p className="end-status">{t.plant.status}</p>
+      <Chapter shot="night" ground="dark" length={3.8} id="services" className="kinds" words={KIND_WORDS} labelledBy="kinds-title">
+        <div className="side">
+          <h2 id="kinds-title">{kinds.title}</h2>
+          <p className="lead">{kinds.lead}</p>
+          <Rail className="rail-names" label={kinds.title} steps={kinds.list.map(({ name }) => name)} />
+          <ol className="steps">
+            {kinds.list.map((kind, i) => (
+              <li key={i} style={during(i, kinds.list.length)}>
+                <h3>{kind.name}</h3>
+                <p>{kind.text}</p>
+              </li>
+            ))}
+          </ol>
+          <Link className="button key" href={to(lang, "/services")}>
+            {kinds.more}
+          </Link>
+        </div>
+      </Chapter>
+
+      <End lang={lang} id="test" title={t.opening} text={t.end.text} status={plant.status}>
+        <JoinLink lang={lang} className="button key" onEnter />
       </End>
     </>
   );

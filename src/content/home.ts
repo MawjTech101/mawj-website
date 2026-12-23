@@ -7,6 +7,9 @@ interface HomeContent {
   headline: { before: string; accent: string; after: string };
   below: string;
   toApps: string;
+  toServices: string;
+  /** What a visitor can do with the water, with a keyboard and without one. */
+  hint: { keys: string; touch: string };
   /** Lights up word by word with the scroll. */
   statement: string[];
   plant: {
@@ -30,11 +33,13 @@ interface HomeContent {
 export const HOME: Both<HomeContent> = {
   en: {
     title: "Mawj, a small studio in Istanbul that makes its own apps",
-    description: "Two engineers and their own apps: Plant AI, which you can test now, and Native.",
+    description: "Two engineers and their own apps: Plant AI, which you can test now, and Native. They build for others, too.",
     opening: "Every wave starts small.",
     headline: { before: "We make", accent: "our own", after: "apps" },
-    below: "Two people in Istanbul. Two apps.",
+    below: "Two people in Istanbul. Two apps, and room for yours.",
     toApps: "See the apps",
+    toServices: "Work with us",
+    hint: { keys: "Go on, type your name.", touch: "Go on, tap the water." },
     steps: "Steps",
     statement: [
       "Mawj is Arabic for wave.",
@@ -45,10 +50,10 @@ export const HOME: Both<HomeContent> = {
     plant: {
       question: "What plant is this?",
       steps: [
-        { name: "Name", text: "Take a photo, and Plant AI tells you its name.", alt: "A photo of striped leaves with a marker, 94% match, and the list of plants it could be: peacock plant, rattlesnake plant, zebra plant" },
-        { name: "Water", text: "It plans the watering and reminds you on the day.", alt: "A peace lily in a pot with the task Water Lily and a Done button, two more plants to water, and a reminder" },
-        { name: "Diagnose", text: "It finds out what is wrong with a sick plant.", premium: true, alt: "A yellow leaf with a marker, 72% likely, and four steps to fix it" },
-        { name: "Ask", text: "And Plant Doctor answers your questions about it.", premium: true, alt: "A peace lily, the question why its leaf edges are brown, and the answer of Plant Doctor" },
+        { name: "Name", text: "Take a photo, and Plant AI tells you its name.", alt: "A plant with striped leaves, the marker 94% match, and the list of plants it could be: peacock plant, rattlesnake plant, zebra plant" },
+        { name: "Water", text: "It plans the watering and reminds you on the day.", alt: "The plant lets its leaves hang and rises again when it is watered, next to a list of plants to water and a reminder" },
+        { name: "Diagnose", text: "It finds out what is wrong with a sick plant.", premium: true, alt: "One leaf of the plant turns yellow, with the marker 72% likely and four steps to fix it" },
+        { name: "Ask", text: "And Plant Doctor answers your questions about it.", premium: true, alt: "The plant is green again, next to the question why leaf edges turn brown and the answer of Plant Doctor" },
       ],
       premium: "Part of Premium",
       more: "More about Plant AI",
@@ -64,12 +69,12 @@ export const HOME: Both<HomeContent> = {
         {
           name: "Swap",
           text: "What your market does not sell, it swaps.",
-          alt: "A plate of quinoa turns into a plate of bulgur",
+          alt: "A pan of quinoa turns into a pan of bulgur",
         },
         {
           name: "Log",
           text: "Write what you ate in your own words, and it is counted.",
-          alt: "A bowl of lentil soup, and the field in Native to write down a meal in your own words",
+          alt: "The pan of shakshuka, and the field in Native to write down a meal in your own words",
         },
       ],
       swap: { from: "quinoa", to: "bulgur" },
@@ -82,11 +87,13 @@ export const HOME: Both<HomeContent> = {
   },
   ar: {
     title: "موج، استوديو صغير في إسطنبول يصنع تطبيقاته بنفسه",
-    description: "مهندسان وتطبيقاتهما: Plant AI الذي يمكنك اختباره الآن، وNative.",
+    description: "مهندسان وتطبيقاتهما: Plant AI الذي يمكنك اختباره الآن، وNative. ويبنيان للآخرين أيضًا.",
     opening: "كل موجة تبدأ صغيرة.",
     headline: { before: "نصنع", accent: "تطبيقاتنا", after: "بأنفسنا" },
-    below: "شخصان في إسطنبول. تطبيقان.",
+    below: "شخصان في إسطنبول. تطبيقان، ومكان لتطبيقك.",
     toApps: "شاهد التطبيقين",
+    toServices: "اعمل معنا",
+    hint: { keys: "جرّب، اكتب اسمك.", touch: "جرّب، المس الماء." },
     steps: "الخطوات",
     statement: [
       "اسمنا موج.",
@@ -97,10 +104,10 @@ export const HOME: Both<HomeContent> = {
     plant: {
       question: "ما هذه النبتة؟",
       steps: [
-        { name: "الاسم", text: "صوّرها، فيخبرك Plant AI باسمها.", alt: "صورة أوراق مخططة وعليها علامة تطابق 94%، مع قائمة النباتات المحتملة" },
-        { name: "السقي", text: "يضع خطة للسقي ويذكّرك في يومه.", alt: "زنبق السلام في أصيص مع مهمة السقي، ونبتتان أخريان، وتذكير" },
-        { name: "التشخيص", text: "يعرف ما أصاب النبتة المريضة.", premium: true, alt: "ورقة صفراء عليها علامة احتمال 72%، مع أربع خطوات للعلاج" },
-        { name: "السؤال", text: "ويجيب Plant Doctor عن أسئلتك عنها.", premium: true, alt: "زنبق السلام، وسؤال عن سبب اسمرار أطراف أوراقه، وجواب Plant Doctor" },
+        { name: "الاسم", text: "صوّرها، فيخبرك Plant AI باسمها.", alt: "نبتة أوراقها مخططة، وعلامة تطابق 94%، وقائمة النباتات المحتملة" },
+        { name: "السقي", text: "يضع خطة للسقي ويذكّرك في يومه.", alt: "تتدلى أوراق النبتة ثم ترتفع حين تُسقى، وبجانبها قائمة نباتات للسقي وتذكير" },
+        { name: "التشخيص", text: "يعرف ما أصاب النبتة المريضة.", premium: true, alt: "تصفرّ إحدى أوراق النبتة، ومعها علامة احتمال 72% وأربع خطوات للعلاج" },
+        { name: "السؤال", text: "ويجيب Plant Doctor عن أسئلتك عنها.", premium: true, alt: "النبتة خضراء من جديد، وبجانبها سؤال عن سبب اسمرار أطراف الأوراق وجواب Plant Doctor" },
       ],
       premium: "ضمن Premium",
       more: "المزيد عن Plant AI",
@@ -116,12 +123,12 @@ export const HOME: Both<HomeContent> = {
         {
           name: "البديل",
           text: "وما لا يباع في سوقك، يجد له بديلًا.",
-          alt: "طبق من الكينوا يتحول إلى طبق من البرغل",
+          alt: "مقلاة كينوا تتحول إلى مقلاة برغل",
         },
         {
           name: "التسجيل",
           text: "اكتب ما أكلته بكلماتك، فيحسبه.",
-          alt: "صحن شوربة عدس، وحقل في Native لكتابة الوجبة بكلماتك",
+          alt: "مقلاة الشكشوكة، وحقل في Native لكتابة الوجبة بكلماتك",
         },
       ],
       swap: { from: "الكينوا", to: "البرغل" },

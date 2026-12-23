@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { Chapter, during } from "@/components/site/Chapter";
 import { Edge } from "@/components/site/Edge";
 import { End } from "@/components/site/End";
+import { LandFoot } from "@/components/site/LandFoot";
+import { Pieces } from "@/components/site/Pieces";
+import { Rail } from "@/components/site/Rail";
 import type { Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
 import { NATIVE_URL } from "@/lib/site";
 import { contentOf } from "@/lib/website";
 import "@/styles/cards.css";
-import "@/styles/end.css";
+import "@/styles/pieces.css";
 import "@/styles/native.css";
 
 /** Pieces of the preview of Native and the food they talk about, one list for each card. */
@@ -33,47 +37,43 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/native">):
 export default async function NativePage({ params }: PageProps<"/[lang]/native">) {
   const { lang } = (await params) as { lang: Lang };
   const t = await contentOf("native", lang);
+  const swaps = t.swaps.list;
 
   return (
     <div className="nt">
-      <section className="nt-hero" data-ground="light">
-        <div className="nt-in nt-hero-in">
-          <div>
-            <Image className="nt-logo" src="/native/logo.webp" alt="Native" width={470} height={122} loading="eager" />
-            <h1>{t.headline}</h1>
-            <p className="nt-intro">{t.intro}</p>
-            <a className="button nt-button" href={NATIVE_URL}>
+      <Chapter shot="table" ground="light" length={1.3}>
+        <div className="side">
+          <Image className="nt-logo" src="/native/logo.webp" alt="Native" width={470} height={122} loading="eager" />
+          <h1>{t.headline}</h1>
+          <p className="lead">{t.intro}</p>
+          <p className="keys">
+            <a className="button key key-green" href={NATIVE_URL}>
               {t.action}
             </a>
-            <p className="nt-status">{t.status}</p>
-          </div>
-          <div className="nt-table" role="img" aria-label={t.previewAlt}>
-            <Image className="nt-plate" src="/native/plate-shakshuka.webp" alt="" width={900} height={900} loading="eager" sizes="(max-width: 760px) 70vw, 460px" />
-            <Image className="nt-meal" src="/native/piece-breakfast.webp" alt="" width={810} height={279} loading="eager" sizes="(max-width: 760px) 62vw, 380px" />
-          </div>
+          </p>
+          <p className="nt-status slip">{t.status}</p>
         </div>
-      </section>
+        <div className="floats">
+          <Pieces name="breakfast" alt={t.previewAlt} eager style={during(0, 1)} />
+        </div>
+      </Chapter>
 
-      <section className="nt-swaps" data-ground="dark" aria-labelledby="swaps">
-        <Edge />
-        <div className="nt-in nt-swaps-in">
+      <Chapter shot="foods" ground="light" length={swaps.length * 0.6 + 1} steps={swaps.length} className="nt-swaps" labelledBy="swaps">
+        <div className="side">
           <h2 id="swaps">{t.swaps.title}</h2>
-          <p>{t.swaps.text}</p>
-          <ul>
-            {t.swaps.list.map((swap, i) => (
-              <li key={i}>
+          <p className="lead">{t.swaps.text}</p>
+          <ol className="steps">
+            {swaps.map((swap, i) => (
+              <li key={i} style={during(i, swaps.length)}>
                 <span className="nt-from">{swap.from}</span>
                 <span className="only-read"> {t.swaps.becomes} </span>
                 <span className="nt-to">{swap.to}</span>
               </li>
             ))}
-          </ul>
-          <div className="nt-turn" aria-hidden="true">
-            <Image src="/native/plate-quinoa.webp" alt="" width={900} height={900} sizes="(max-width: 760px) 60vw, 440px" />
-            <Image src="/native/plate-bulgur.webp" alt="" width={900} height={900} sizes="(max-width: 760px) 60vw, 440px" />
-          </div>
+          </ol>
+          <Rail label={t.swaps.title} steps={swaps.map((swap) => swap.to)} />
         </div>
-      </section>
+      </Chapter>
 
       <section className="nt-more" data-ground="light">
         <Edge />
@@ -90,11 +90,11 @@ export default async function NativePage({ params }: PageProps<"/[lang]/native">
             </li>
           ))}
         </ul>
+        <LandFoot />
       </section>
 
-      <End id="early" title={t.end.title}>
-        <p>{t.end.text}</p>
-        <a className="button" href={NATIVE_URL}>
+      <End lang={lang} id="early" title={t.end.title} text={t.end.text}>
+        <a className="button key" href={NATIVE_URL} data-key="Enter">
           {t.action}
         </a>
       </End>

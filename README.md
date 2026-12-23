@@ -1,7 +1,7 @@
 # mawjtech.com
 
-The website of Mawj: the home page, Plant AI with its help and legal pages, Native, about and contact, in English and
-Arabic (`/ar`). Next.js 16, static. It has no database of its own and needs no environment variables.
+The website of Mawj: the home page, Plant AI with its help and legal pages, Native, services, about and contact, in English
+and Arabic (`/ar`). Next.js 16, static. It has no database of its own and needs no environment variables.
 
 ```
 npm ci
@@ -16,6 +16,7 @@ npm run build && npm test && npm run lint
 | `src/lib/website.ts` | What the owner writes in the dashboard, read from the database once a minute |
 | `src/app/[lang]` | The pages. English has no prefix, see `next.config.ts` |
 | `src/styles`, `src/components/site` | The design, see `docs/design/unslop.md` |
+| `src/components/ocean`, `public/ocean`, `blender` | The sea of keys behind the pages, what it loads, and the Blender scripts that make it |
 | `archive` | Hidden pages, see its README |
 
 **New legal texts:** `node scripts/copy-legal.mjs <the app>/docs/legal`, then `npm test` and `npm run build`.

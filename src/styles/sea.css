@@ -1,0 +1,633 @@
+/* The public website stands in a sea of keys. The dashboard and the page for a new password do not load this. */
+
+.site {
+  --ink: #210647;
+  --ink-2: #4d3673;
+  --paper: #f7f1ff;
+  --deep: #17053a;
+  --violet: #8a12f0;
+  --enter: #ea4600;
+  --enter-side: #a52f00;
+  --gutter: max(24px, (100vw - 1280px) / 2);
+}
+
+/* ---------- The sea ---------- */
+
+.ocean {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  display: none;
+  background: linear-gradient(#d9c6ff, #fbf2ff);
+}
+
+.site:has(main [data-shot]) .ocean {
+  display: block;
+}
+
+.site > :is(main, footer) {
+  position: relative;
+  z-index: 1;
+}
+
+.ocean canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.ocean[data-state="live"] canvas {
+  opacity: 1;
+}
+
+/* Until the sea is there, its place has the colour of the first part. */
+.site:has(main [data-shot]:first-child[data-ground="dark"]) .ocean {
+  background: linear-gradient(var(--deep), #4b12a0);
+}
+
+.site:has(main [data-shot="leaf"]) .ocean {
+  background: linear-gradient(#b9e6b4, #fbf6e6);
+}
+
+.site:has(main [data-shot="table"]) .ocean {
+  background: linear-gradient(#ffe09a, #fffaf0);
+}
+
+/* A computer that cannot draw it gets a picture of it, and the parts that are not dawn a colour of their own. */
+.site .ocean[data-state="still"] {
+  background: url("/ocean/still.jpg") 60% 50% / cover no-repeat;
+}
+
+.site:has(.ocean[data-state="still"]) [data-shot],
+html:not(.js) .site [data-shot] {
+  background: var(--without, none);
+}
+
+.chapter[data-ground="dark"] {
+  --without: linear-gradient(var(--deep), #35107c);
+}
+
+.chapter:is([data-shot="plant"], [data-shot="leaf"]) {
+  --without: linear-gradient(#b9e6b4, #fbf6e6);
+}
+
+.chapter:is([data-shot="pan"], [data-shot="table"], [data-shot="foods"]) {
+  --without: linear-gradient(#ffe09a, #fffaf0);
+}
+
+[data-shot="grove"] {
+  --without: linear-gradient(#022a1d, #0a5c40);
+}
+
+.chapter[data-shot="name"] {
+  --without: linear-gradient(#d9c6ff, #fbf2ff);
+}
+
+.chapter[data-shot="sunrise"] {
+  --without: linear-gradient(#b9a0ff, #ffe0cf);
+}
+
+.site:has(.ocean[data-state="still"]) .end-way,
+html:not(.js) .site .end-way {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+/* The big Enter key can be pressed. */
+html[data-over-key] body {
+  cursor: pointer;
+}
+
+/* ---------- Parts that stay in place ---------- */
+
+.chapter {
+  position: relative;
+  color: var(--ink);
+}
+
+.chapter[data-ground="dark"] {
+  color: #f6f2fb;
+}
+
+.chapter-pin {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 112px var(--gutter) 56px;
+}
+
+.motion .chapter {
+  height: calc(var(--length) * 100vh);
+  height: calc(var(--length) * 100svh);
+}
+
+.motion .chapter-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* The last part stays where it is while the footer comes over it. The footer is a little higher than --under. */
+.motion main .chapter:last-child {
+  --under: 480px;
+  height: calc(var(--length) * 100vh + var(--under));
+  height: calc(var(--length) * 100svh + var(--under));
+  margin-bottom: calc(-1 * var(--under));
+}
+
+@media (max-width: 960px) {
+  .motion main .chapter:last-child {
+    --under: 660px;
+  }
+}
+
+.site:not(:has(.foot)) main .chapter:last-child {
+  --under: 0px;
+}
+
+/* At night every legend shines, so the water behind the text is calmed. */
+.chapter[data-ground="dark"] > .chapter-pin::before {
+  --side: to right;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--side), rgb(18 4 46 / 0.88), rgb(18 4 46 / 0.62) 30%, transparent 54%);
+  -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+}
+
+[dir="rtl"] .chapter[data-ground="dark"] > .chapter-pin::before {
+  --side: to left;
+}
+
+.chapter-pin > * {
+  position: relative;
+}
+
+.site :is(.chapter, .land) :is(h1, h2) {
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.site .chapter h1 {
+  font-size: clamp(50px, 7.4vw, 118px);
+  line-height: 0.95;
+}
+
+.site .chapter h2 {
+  font-size: clamp(38px, 4.9vw, 76px);
+}
+
+html:lang(ar) .site :is(.chapter, .land) :is(h1, h2) {
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.side {
+  width: min(43vw, 560px);
+}
+
+.lead {
+  max-width: 30ch;
+  margin-top: 20px;
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.45;
+}
+
+.site .chapter :focus-visible {
+  outline-color: currentColor;
+}
+
+/* ---------- Steps: one after the other in the same place ---------- */
+
+.steps {
+  display: grid;
+  gap: 24px;
+  margin-block: 24px;
+  font-size: clamp(22px, 2.1vw, 31px);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+html:lang(ar) .steps {
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.steps p {
+  max-width: 23ch;
+}
+
+/* Small words on the water stand on a slip of paper. */
+.slip {
+  display: block;
+  width: fit-content;
+  max-width: 48ch;
+  padding: 8px 14px;
+  border-radius: 11px;
+  background: rgb(255 255 255 / 0.8);
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.steps .slip {
+  margin-top: 12px;
+  padding-block: 4px;
+  font-size: 15px;
+}
+
+.motion .steps li {
+  --in: clamp(0, (var(--p) - var(--from) + 0.004) / 0.026, 1);
+  --out: clamp(0, (var(--p) - var(--until) + 0.026) / 0.022, 1);
+  grid-area: 1 / 1;
+  opacity: calc(var(--in) * (1 - var(--out)));
+  transform: translateY(calc((1 - var(--in)) * 20px - var(--out) * 20px));
+}
+
+.motion .steps li:first-child {
+  --in: 1;
+}
+
+.motion .steps li:last-child {
+  --out: 0;
+}
+
+/* Without motion all steps are there at once, and the text gets longer than the sky is high. */
+html:not(.motion) .chapter[data-ground="light"] .side:has(.steps) {
+  padding: 28px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.82);
+}
+
+/* ---------- Keys ---------- */
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 14px;
+  margin-top: 32px;
+}
+
+.site .button.key {
+  --top: var(--enter);
+  --under: var(--enter-side);
+  --word: #fff;
+  min-height: 54px;
+  padding: 0 24px;
+  border-radius: 14px;
+  background: var(--top);
+  box-shadow: 0 7px 0 var(--under), inset 0 2px 0 rgb(255 255 255 / 0.28);
+  color: var(--word);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  transition: transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1.4), box-shadow 160ms var(--ease), filter 160ms var(--ease);
+}
+
+html:lang(ar) .site .button.key {
+  letter-spacing: 0;
+}
+
+.site .button.key-paper {
+  --top: #fff;
+  --under: #bfa5e6;
+  --word: var(--ink);
+}
+
+.site .button.key-violet {
+  --top: #9d10ff;
+  --under: #5f05a3;
+}
+
+.site .button.key-green {
+  --top: var(--market-green);
+  --under: #054a31;
+}
+
+.site .button.key:hover {
+  background: var(--top);
+  filter: brightness(1.06);
+  transform: translateY(1px);
+  box-shadow: 0 6px 0 var(--under), inset 0 2px 0 rgb(255 255 255 / 0.28);
+}
+
+.site .button.key:active {
+  transform: translateY(6px);
+  box-shadow: 0 1px 0 var(--under), inset 0 2px 0 rgb(255 255 255 / 0.28);
+  transition-duration: 40ms;
+}
+
+.for-touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .for-touch {
+    display: inline;
+  }
+
+  .for-keys {
+    display: none;
+  }
+}
+
+/* ---------- The steps as keys ---------- */
+
+.rail {
+  display: none;
+}
+
+.motion .rail {
+  display: block;
+  margin-block: 8px 20px;
+}
+
+.rail ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 8px;
+}
+
+.rail button {
+  min-width: 48px;
+  height: 44px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 6px 0 var(--key-side, #bfa5e6);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 120ms var(--ease), box-shadow 120ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.rail button[aria-current] {
+  background: var(--enter);
+  box-shadow: 0 1px 0 var(--enter-side);
+  color: #fff;
+  transform: translateY(5px);
+}
+
+/* The same steps as a list of names. */
+.rail-names ol {
+  display: grid;
+  justify-items: start;
+  gap: 0;
+}
+
+.rail-names button {
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font-size: clamp(24px, 2.5vw, 36px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-align: start;
+  opacity: 0.58;
+}
+
+html:lang(ar) .rail-names button {
+  letter-spacing: 0;
+}
+
+.rail-names button:hover {
+  opacity: 0.85;
+}
+
+.rail-names button[aria-current] {
+  background: none;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- The end: the sun is an Enter key ---------- */
+
+.end > .chapter-pin {
+  align-content: space-between;
+  justify-items: center;
+  padding-block: clamp(92px, 13svh, 140px) 26px;
+  text-align: center;
+}
+
+.end-text {
+  display: grid;
+  justify-items: center;
+}
+
+.site .end h2 {
+  font-size: clamp(38px, min(7vw, 12svh), 108px);
+}
+
+.end-text > p {
+  max-width: 64ch;
+  margin-top: 16px;
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.45;
+}
+
+/* The way on stands in the water, below the key. */
+.end-way {
+  display: grid;
+  gap: 18px;
+  color: #fff;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgb(35 4 88 / 0.7), 0 1px 16px rgb(35 4 88 / 0.9);
+}
+
+.end-way .keys {
+  justify-content: center;
+  margin-top: 0;
+}
+
+.end-way .button {
+  text-shadow: none;
+}
+
+/* ---------- Solid ground ---------- */
+
+.land {
+  position: relative;
+  background: var(--paper);
+  color: var(--paper);
+}
+
+/* Its lower edge lies on the part below. */
+:has(> .land-foot) {
+  z-index: 1;
+}
+
+.land-in {
+  position: relative;
+  padding: clamp(80px, 11vw, 150px) var(--gutter);
+  color: var(--ink);
+}
+
+.site .land h2 {
+  font-size: clamp(36px, 4.6vw, 72px);
+}
+
+.land :focus-visible {
+  outline-color: var(--violet);
+}
+
+/* Solid ground ends in a wave as well, seen from the other side. */
+.land-foot {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 0;
+  transform: scaleY(-1);
+}
+
+/* ---------- The 404 page ---------- */
+
+.lost-logo {
+  width: 132px;
+  margin-bottom: 40px;
+}
+
+.lost p:last-child {
+  width: fit-content;
+  margin-top: 36px;
+  font-family: var(--font-arabic), sans-serif;
+}
+
+/* ---------- Phones and upright tablets: the text above, the sea below. The engine has the same limit (UPRIGHT). ---------- */
+
+@media (max-width: 760px), (max-aspect-ratio: 17/20) {
+  .chapter-pin {
+    align-content: start;
+    padding: 96px 24px 32px;
+  }
+
+  .side {
+    width: auto;
+  }
+
+  .chapter[data-ground="dark"] > .chapter-pin::before {
+    background: linear-gradient(rgb(18 4 46 / 0.92), rgb(18 4 46 / 0.66) 46%, transparent 64%);
+    -webkit-mask-image: linear-gradient(transparent, #000 12%);
+    mask-image: linear-gradient(transparent, #000 12%);
+  }
+
+  .lead {
+    margin-top: 12px;
+  }
+
+  .steps {
+    gap: 16px;
+    margin-block: 14px;
+  }
+
+  .keys {
+    margin-top: 22px;
+  }
+
+  .rail button {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+
+  .rail-names button {
+    padding: 0;
+    min-height: 40px;
+    font-size: 25px;
+  }
+
+  .end > .chapter-pin {
+    padding-block: 104px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ocean canvas,
+  .site .button.key,
+  .rail button {
+    transition-duration: 1ms;
+  }
+}
+
+/* A phone on its side. */
+@media (max-height: 520px) and (min-aspect-ratio: 17/20) {
+  .chapter-pin {
+    align-content: center;
+    padding-block: 74px 12px;
+  }
+
+  .site .chapter :is(h1, h2),
+  .site .chapter.opening h1 {
+    max-width: none;
+    font-size: clamp(26px, 3.9vw, 38px);
+  }
+
+  .side {
+    width: 46vw;
+  }
+
+  .lead,
+  .end-text > p {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+
+  .steps {
+    margin-block: 8px;
+    font-size: 18px;
+  }
+
+  .keys {
+    margin-top: 14px;
+  }
+
+  .site .button.key {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .kinds .rail-names button {
+    min-height: 26px;
+    font-size: 17px;
+  }
+
+  .kinds .lead {
+    display: none;
+  }
+
+  .motion .kinds .steps {
+    margin-block: 0 12px;
+    font-size: 16px;
+  }
+
+  .kinds .rail-names,
+  .motion .rail {
+    margin-block: 6px;
+  }
+
+  .end > .chapter-pin {
+    padding-block: 74px 12px;
+  }
+
+  .end-way {
+    gap: 8px;
+  }
+}

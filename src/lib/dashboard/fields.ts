@@ -59,19 +59,22 @@ export const FIELDS = {
       {
         title: "First screen",
         entries: [
-          ["opening", "Opening, and headline at the end", "mid"],
+          ["opening", "Above it, and headline at the end", "mid"],
           ["headline.before", "Headline, beginning", "big"],
-          ["headline.accent", "Headline, in purple", "big"],
+          ["headline.accent", "Headline, middle", "big"],
           ["headline.after", "Headline, end", "big"],
-          ["below", "On the water"],
-          ["toApps", "Link"],
+          ["below", "Below it", "mid"],
+          ["toApps", "Button to the apps"],
+          ["toServices", "Button to the services"],
+          ["hint.keys", "In the corner, on a computer"],
+          ["hint.touch", "In the corner, on a phone"],
         ],
       },
       { title: "Who we are", entries: [{ each: "statement", fields: [["", "Line {n}", "mid"]] }] },
       {
         title: "Plant AI",
         entries: [
-          ["plant.question", "Question on the leaf", "big"],
+          ["plant.question", "Question", "big"],
           { each: "plant.steps", fields: step },
           ["plant.premium", "Mark for Premium"],
           ["plant.more", "Link"],
@@ -199,6 +202,58 @@ export const FIELDS = {
       ["swaps.becomes", "Between two foods, read aloud"],
       { each: "more", fields: [["alt", "Card {n}, picture"]] },
     ],
+  },
+  services: {
+    name: "Services",
+    path: "/services",
+    groups: [
+      {
+        title: "First screen",
+        entries: [
+          ["headline", "Headline", "big"],
+          ["intro", "Below it", "mid"],
+        ],
+      },
+      {
+        title: "Three ways",
+        entries: [
+          { each: "ways", fields: [["name", "Way {n}", "mid"], ["text", "Way {n}, text"], ["skills", "Way {n}, what it can involve"]] },
+          ["gets", "Above the lists"],
+          { each: "ways.0.gets", fields: [["", "Way 1, point {n}"]] },
+          { each: "ways.1.gets", fields: [["", "Way 2, point {n}"]] },
+          { each: "ways.2.gets", fields: [["", "Way 3, point {n}"]] },
+          ["skills", "Above what it can involve"],
+          ["unsure.title", "Below the three", "mid"],
+          ["unsure.text", "Below the three, text"],
+          ["unsure.action", "Below the three, button"],
+        ],
+      },
+      {
+        title: "What we build, also on the home page",
+        entries: [
+          ["kinds.title", "Headline", "big"],
+          ["kinds.lead", "Below it", "mid"],
+          { each: "kinds.list", fields: [["name", "Part {n}", "mid"], ["text", "Part {n}, text"]] },
+          ["kinds.more", "Button on the home page"],
+        ],
+      },
+      {
+        title: "How it goes",
+        entries: [
+          ["process.title", "Headline", "big"],
+          { each: "process.steps", fields: [["name", "Step {n}", "mid"], ["text", "Step {n}, text"]] },
+        ],
+      },
+      {
+        title: "The end",
+        entries: [
+          ["end.title", "Headline", "big"],
+          ["end.text", "Below it", "mid"],
+          ["end.action", "Button"],
+        ],
+      },
+    ],
+    unseen: FOR_GOOGLE,
   },
   about: {
     name: "About",
@@ -355,8 +410,9 @@ export const FIELDS = {
         entries: [
           ["menu.plantai", "First page", "mid"],
           ["menu.native", "Second page", "mid"],
-          ["menu.about", "Third page", "mid"],
-          ["menu.contact", "Fourth page", "mid"],
+          ["menu.services", "Third page", "mid"],
+          ["menu.about", "Fourth page", "mid"],
+          ["menu.contact", "Fifth page", "mid"],
           ["menu.blog", "The blog", "mid"],
           ["bar.open", "Button on a phone"],
           ["bar.close", "The same button, when it is open"],
@@ -373,6 +429,7 @@ export const FIELDS = {
           ["legal.deleteAccount", "Delete account"],
           ["footer.mail", "Above your mail address"],
           ["footer.place", "Place"],
+          ["enter", "Next to the last button of a page"],
         ],
       },
     ],
@@ -380,6 +437,7 @@ export const FIELDS = {
       ["bar.home", "The logo, read aloud"],
       ["bar.main", "The menu, read aloud"],
       ["bar.mail", "The letter, read aloud"],
+      ["bar.sound", "The button for the sound, read aloud"],
     ],
   },
 } satisfies Record<string, PageFields>;

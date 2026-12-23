@@ -6,6 +6,7 @@ import type { SharedContent } from "@/content/shared";
 import { to, withoutLang, type Lang } from "@/lib/lang";
 import { EMAIL, mailto, type NAV } from "@/lib/site";
 import { Logo } from "./Logo";
+import { SoundButton } from "./SoundButton";
 import { useGround, useMenu } from "./use-bar";
 
 /** Each language is named in itself. */
@@ -70,6 +71,7 @@ export function Bar({ lang, nav, t }: BarProps) {
               {EMAIL}
             </span>
           </a>
+          <SoundButton name={t.bar.sound} />
         </div>
       </div>
     </header>

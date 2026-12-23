@@ -252,17 +252,17 @@
   --corner: 100%;
 }
 
-/* After a page without a wave of its own the footer brings one. Everywhere else the last wave already leads into it. */
+/* The footer brings a wave of its own. */
 .foot-edge {
   display: none;
   color: var(--night);
 }
 
-body:has(:is(.paper, .blog, .jp-in)) .foot-edge {
+body:has(:is(.paper, .blog, .jp-in, main .chapter)) .foot-edge {
   display: block;
 }
 
-body:has(:is(.paper, .blog, .jp-in)) .foot-edge .edge {
+body:has(:is(.paper, .blog, .jp-in, main .chapter)) .foot-edge .edge {
   inset-inline: 0;
 }
 

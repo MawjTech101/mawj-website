@@ -1,6 +1,6 @@
 # Hidden, not deleted
 
-Mawj makes its own apps now. What sold work to clients is gone, and what we built before is hidden. It lies here as it
+Mawj makes its own apps now, and what we built before is hidden. It lies here as it
 was on 20 December 2026, so that it can come back. Nothing in this folder is built, checked or served.
 
 | Here | What it was | Where the address leads now |
@@ -8,7 +8,7 @@ was on 20 December 2026, so that it can come back. Nothing in this folder is bui
 | `src/app/portfolio`, `src/components/portfolio`, `src/lib/portfolio-data.ts` | The earlier work | home; Plant AI and Native to their own pages |
 | `src/app/blog`, `src/components/blog` | The old blog with three articles | the new blog. Its old addresses answer 404 |
 | `src/app/agents`, `src/components/agents`, `src/components/adam`, `src/agent`, `src/app/api/adam` | Adam, Mira and the chat | home; the chat answers 404 |
-| `src/app/services`, `src/components/services` | The services | home, for good |
+| `src/app/services`, `src/components/services` | The old services | the new `/services`, with new texts |
 | `src/app/about`, `src/components/about` | The old page about us, with the timeline | the new `/about` |
 | `src/app/api`, `src/controllers`, `src/services`, `src/lib` | Reading from and writing to the database for these pages | 404 |
 | `src/app/admin`, `src/components/admin`, `src/app/auth`, `src/proxy.ts`, `supabase-*.sql` | The old admin area, which edited these pages, and its database | the list of testers at `/admin` |

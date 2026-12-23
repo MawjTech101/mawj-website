@@ -3,14 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { JoinLink } from "@/components/join/JoinLink";
+import { Chapter, during } from "@/components/site/Chapter";
 import { Edge } from "@/components/site/Edge";
+import { End } from "@/components/site/End";
+import { LandFoot } from "@/components/site/LandFoot";
+import { Pieces } from "@/components/site/Pieces";
 import { Scene } from "@/components/site/Scene";
 import { TurnCard } from "@/components/site/TurnCard";
-import { Wave } from "@/components/site/Wave";
 import type { Feature } from "@/content/plantai";
 import { to, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
 import { contentOf } from "@/lib/website";
+import "@/styles/pieces.css";
 import "@/styles/scene.css";
 import "@/styles/cards.css";
 import "@/styles/plantai.css";
@@ -85,32 +89,23 @@ export default async function PlantAiPage({ params }: PageProps<"/[lang]/plantai
 
   return (
     <>
-      <section className="pa-hero" data-ground="dark">
-        <Image className="pa-hero-leaf" src="/plantai/leaf-2000.webp" alt="" fill preload sizes="100vw" />
-        <div className="pa-hero-in">
-          <div>
-            <Image
-              className="pa-logo"
-              src="/plantai/plant-ai-name-beside-on-dark.svg"
-              alt="Plant AI"
-              width={2098}
-              height={790}
-              unoptimized
-            />
-            <h1>{t.headline}</h1>
-            <p className="pa-intro">{t.intro}</p>
-            <JoinLink lang={lang} className="button pa-button" />
-            <p className="pa-status">
-              {t.status} {t.appLanguage}
-            </p>
-          </div>
-          {/* The leaf behind it is the photo, these are the app's words about it. */}
-          <div className="pa-found" role="img" aria-label={t.heroAlt}>
-            <Image src="/plantai/piece-tag.webp" alt="" width={210} height={108} loading="eager" sizes="180px" />
-            <Image src="/plantai/piece-matches.webp" alt="" width={750} height={400} preload sizes="(max-width: 760px) 342px, 440px" />
-          </div>
+      <Chapter shot="leaf" ground="light" length={1.3} className="pa-first">
+        <div className="side">
+          <Image className="pa-logo" src="/plantai/plant-ai-name-beside-on-light.svg" alt="Plant AI" width={2098} height={790} unoptimized />
+          <h1>{t.headline}</h1>
+          <p className="lead">{t.intro}</p>
+          <p className="keys">
+            <JoinLink lang={lang} className="button key" />
+          </p>
+          <p className="pa-status slip">
+            {t.status} {t.appLanguage}
+          </p>
         </div>
-      </section>
+        {/* The plant stands in the sea, these are the app's words about it. */}
+        <div className="floats">
+          <Pieces name="name" alt={t.heroAlt} eager style={during(0, 1)} />
+        </div>
+      </Chapter>
 
       <section className="pa-free" data-ground="light" aria-labelledby="free">
         <Edge />
@@ -119,10 +114,10 @@ export default async function PlantAiPage({ params }: PageProps<"/[lang]/plantai
           <Features list={t.free.features} />
           <p className="pa-limits">{t.free.limits}</p>
         </div>
+        <LandFoot />
       </section>
 
-      <section className="pa-premium" data-ground="dark" aria-labelledby="premium">
-        <Edge />
+      <section className="pa-premium" data-shot="grove" data-ground="dark" aria-labelledby="premium">
         <div className="pa-in">
           <h2 id="premium">{t.premium.title}</h2>
           <Features list={t.premium.features} />
@@ -162,16 +157,12 @@ export default async function PlantAiPage({ params }: PageProps<"/[lang]/plantai
             {t.honest.policy}
           </Link>
         </div>
+        <LandFoot />
       </section>
 
-      <section className="pa-end" data-ground="dark" aria-labelledby="test">
-        <Wave kind="calm" tone="leaf" className="pa-end-wave" />
-        <div className="pa-end-text">
-          <h2 id="test">{t.end.title}</h2>
-          <p>{t.end.text}</p>
-          <JoinLink lang={lang} className="button pa-button" />
-        </div>
-      </section>
+      <End lang={lang} id="test" title={t.end.title} text={t.end.text}>
+        <JoinLink lang={lang} className="button key" onEnter />
+      </End>
     </>
   );
 }

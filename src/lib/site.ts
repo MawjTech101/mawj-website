@@ -8,6 +8,7 @@ export const EMAIL = "support@mawjtech.com";
 export const NAV: { path: string; name: keyof SharedContent["menu"] }[] = [
   { path: "/plantai", name: "plantai" },
   { path: "/native", name: "native" },
+  { path: "/services", name: "services" },
   { path: "/about", name: "about" },
   { path: "/contact", name: "contact" },
 ];

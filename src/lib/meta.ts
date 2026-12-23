@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { LANGS, to, type Lang } from "./lang";
 
 const SHARE = {
-  mawj: { url: "/share/mawj.jpg", alt: "We make our own apps, above a purple wave" },
-  "plant-ai": { url: "/share/plant-ai.jpg", alt: "Plant AI: Find out what it is, then keep it alive" },
-  native: { url: "/share/native.jpg", alt: "Native: Meals from the food sold where you live" },
+  mawj: { url: "/share/mawj.jpg", alt: "We make our own apps, next to a breaking wave of purple keys" },
+  "plant-ai": { url: "/share/plant-ai.jpg", alt: "Plant AI: Find out what it is, then keep it alive, next to a plant made of keys" },
+  native: { url: "/share/native.jpg", alt: "Native: Meals from the food sold where you live, next to a pan of shakshuka made of keys" },
 } as const;
 
 interface PageMeta {

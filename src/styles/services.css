@@ -1,0 +1,186 @@
+/* What we build for others. The keyboard behind it types what the text says. */
+
+.site .ways h1 {
+  font-size: clamp(40px, 5.1vw, 78px);
+}
+
+.ways-list {
+  margin-top: 28px;
+  font-size: clamp(24px, 2.5vw, 36px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+html:lang(ar) .ways-list {
+  letter-spacing: 0;
+}
+
+.ways-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  text-decoration: none;
+  transition: opacity 200ms var(--ease);
+}
+
+.motion .ways-list li {
+  --in: clamp(0, (var(--p) - var(--from) + 0.02) / 0.04, 1);
+  --out: clamp(0, (var(--p) - var(--until) + 0.02) / 0.04, 1);
+}
+
+.motion .ways-list li:last-child {
+  --out: 0;
+}
+
+.motion .ways-list li:first-child {
+  --in: 1;
+}
+
+.motion .ways-list a {
+  opacity: calc(0.58 + 0.42 * var(--in) * (1 - var(--out)));
+}
+
+.ways-list a:is(:hover, :focus-visible) {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- The three offers ---------- */
+
+.offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 40px clamp(40px, 7vw, 110px);
+  scroll-margin-top: 120px;
+}
+
+.offer + .offer,
+.unsure {
+  margin-top: clamp(88px, 11vw, 150px);
+}
+
+.spelled {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 36px;
+}
+
+.spelled span {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 5.2vw, 76px);
+  height: clamp(42px, 5vw, 72px);
+  border-radius: 14px;
+  background: #e3d2ff;
+  box-shadow: 0 9px 0 #b594e2;
+  font-size: clamp(21px, 2.3vw, 34px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.spelled span:first-child {
+  background: var(--enter);
+  box-shadow: 0 9px 0 var(--enter-side);
+  color: #fff;
+}
+
+.offer-text,
+.unsure p {
+  max-width: 38ch;
+  margin-top: 20px;
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+
+.offer h3 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+html:lang(ar) .offer h3 {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.offer ul {
+  margin-block: 8px 36px;
+}
+
+.offer li {
+  padding-block: 14px;
+  border-bottom: 2px solid #dccbf5;
+  font-size: 18px;
+}
+
+.offer h3 + p {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+.unsure .button {
+  margin-top: 28px;
+}
+
+/* ---------- From the first call to the launch ---------- */
+
+.site .process h2 {
+  max-width: 8.2em;
+  font-size: clamp(36px, 4.3vw, 68px);
+}
+
+.rail-f ol {
+  direction: ltr;
+}
+
+[dir="rtl"] .rail-f ol {
+  justify-content: flex-end;
+}
+
+.motion .rail-f {
+  margin-block: 32px 28px;
+}
+
+.rail-f button {
+  width: 58px;
+  height: 52px;
+  background: #c9a2ff;
+  box-shadow: 0 7px 0 #7d45c9;
+  color: var(--deep);
+  font-weight: 600;
+}
+
+.steps-named h3 {
+  margin-bottom: 8px;
+  font-size: clamp(28px, 2.9vw, 42px);
+  font-weight: 600;
+}
+
+.steps-named p {
+  max-width: 32ch;
+  color: #d9c8f5;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+@media (max-width: 760px) {
+  .offer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .spelled {
+    gap: 7px;
+    margin-bottom: 28px;
+  }
+
+  .motion .rail-f {
+    margin-block: 18px;
+  }
+
+  .rail-f button {
+    width: 52px;
+    height: 46px;
+  }
+}

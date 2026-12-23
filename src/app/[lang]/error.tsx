@@ -2,6 +2,7 @@
 
 import { useParams } from "next/navigation";
 import { EMAIL, mailto } from "@/lib/site";
+import "@/styles/failed.css";
 
 const WORDS = {
   en: { title: "This did not load", text: "Please try it again in a minute. If it stays like this, write to", again: "Try again" },
@@ -12,18 +13,16 @@ const WORDS = {
 export default function PageError() {
   const t = useParams<{ lang: string }>()?.lang === "ar" ? WORDS.ar : WORDS.en;
   return (
-    <div className="ct" data-ground="dark">
-      <div className="ct-in">
-        <h1>{t.title}</h1>
-        <p>
-          {t.text} <a href={mailto()}>{EMAIL}</a>
-        </p>
-        <p>
-          <button type="button" className="button" onClick={() => window.location.reload()}>
-            {t.again}
-          </button>
-        </p>
-      </div>
+    <div className="failed" data-ground="dark">
+      <h1>{t.title}</h1>
+      <p>
+        {t.text} <a href={mailto()}>{EMAIL}</a>
+      </p>
+      <p>
+        <button type="button" className="button" onClick={() => window.location.reload()}>
+          {t.again}
+        </button>
+      </p>
     </div>
   );
 }
