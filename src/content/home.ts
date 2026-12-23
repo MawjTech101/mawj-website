@@ -32,6 +32,17 @@ interface HomeContent {
     note: string;
     more: string;
   };
+  /** The glove. A visitor can bend its fingers. */
+  rmts: {
+    steps: { name: string; text: string }[];
+    note: string;
+    /** How to move the glove, with a mouse and on a phone. */
+    hint: { keys: string; touch: string };
+    /** The thumb first. */
+    fingers: string[];
+    photo: string;
+    photoAlt: string;
+  };
   steps: string;
   end: { text: string };
 }
@@ -96,6 +107,19 @@ export const HOME: Both<HomeContent> = {
       note: "An AI for legal research we worked on.",
       more: "Visit snowLEX",
     },
+    rmts: {
+      steps: [
+        { name: "Bend", text: "A glove that feels how far your fingers bend." },
+        { name: "Grip", text: "It measures how strong your grip is, and your pulse." },
+        { name: "Ease", text: "When your joints flare up, it vibrates to ease them." },
+        { name: "Doctor", text: "And your doctor sees the days between two visits." },
+      ],
+      note: "We built it for people with rheumatoid arthritis. It came 8th in health technologies at Teknofest 2025.",
+      hint: { keys: "Push a finger, hold the hand, or type.", touch: "Stroke the fingers, or hold the hand." },
+      fingers: ["Thumb", "Index", "Middle", "Ring", "Little"],
+      photo: "The real one",
+      photoAlt: "The real glove on a hand: black cloth, red sensors along two fingers, and a box with the electronics on the wrist",
+    },
     end: {
       text: "Ours starts with a test. Plant AI is looking for the first people to try it.",
     },
@@ -158,6 +182,19 @@ export const HOME: Both<HomeContent> = {
       ],
       note: "ذكاء اصطناعي للبحث القانوني عملنا عليه.",
       more: "زيارة snowLEX",
+    },
+    rmts: {
+      steps: [
+        { name: "الانثناء", text: "قفاز يشعر بمدى انثناء أصابعك." },
+        { name: "القبضة", text: "يقيس قوة قبضتك، ونبضك أيضًا." },
+        { name: "التخفيف", text: "وحين يشتد ألم مفاصلك، يهتز ليخففه." },
+        { name: "الطبيب", text: "ويرى طبيبك الأيام بين زيارتين." },
+      ],
+      note: "صنعناه لمرضى التهاب المفاصل الروماتويدي. حصل على المركز الثامن في تقنيات الصحة في تكنوفست 2025.",
+      hint: { keys: "ادفع إصبعًا، أو أمسك اليد، أو اكتب.", touch: "مرّر على الأصابع، أو أمسك اليد." },
+      fingers: ["الإبهام", "السبابة", "الوسطى", "البنصر", "الخنصر"],
+      photo: "القفاز الحقيقي",
+      photoAlt: "القفاز الحقيقي على يد: قماش أسود، ومستشعرات حمراء على إصبعين، وعلبة فيها الإلكترونيات على المعصم",
     },
     end: {
       text: "وموجتنا تبدأ باختبار: يبحث Plant AI عن أول من يجربه.",

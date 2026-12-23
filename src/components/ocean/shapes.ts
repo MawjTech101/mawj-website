@@ -1,6 +1,6 @@
 import type { Tones } from "./colour";
 
-export type ShapeName = "mawj" | "plant" | "pan" | "snow";
+export type ShapeName = "mawj" | "plant" | "pan" | "snow" | "glove";
 
 export interface ShapeSpec {
   /** Packed by blender/build_shapes.py. The second file is the pose it bends to. */
@@ -8,6 +8,8 @@ export interface ShapeSpec {
   at: readonly [number, number, number];
   scale: number;
   turn: number;
+  /** How far it turns to the pointer, sideways and up. */
+  follow?: readonly [number, number];
   tones: Tones;
 }
 
@@ -35,9 +37,14 @@ export const FROST: Tones = ["#12bedc", "#e9fdff", "#a6dcee", "#bcd9f4", "#cfd2f
 export const THAW: Tones = ["#12bedc", "#e9fdff", "#2bb4db", "#9cc4f0", "#c3c6f7", "#12bedc"];
 export const SNOWLEX: Tones = ["#12bedc", "#e9fdff", "#2bb4db", "#679ae2", "#8988e3", "#12bedc"];
 
+/** The glove of RMTS: cloth, lit sensors, box, sensors, board and fingertips, motors. While it vibrates the motors are lit. */
+export const GLOVE: Tones = ["#232833", "#ffd84d", "#0e1118", "#ff3b2e", "#2a9de5", "#aab4c4"];
+export const HUMMING: Tones = ["#232833", "#ffd84d", "#0e1118", "#ff3b2e", "#2a9de5", "#ffd84d"];
+
 export const SHAPES: Record<ShapeName, ShapeSpec> = {
   mawj: { files: ["mawj"], at: [0, 0.3, -4], scale: 1.12, turn: 0, tones: ["#9d10ff", "#ffffff", "#5404a8", "#ff5a1c", "#9d10ff", "#ffffff"] },
   plant: { files: ["plant", "thirst"], at: [0, -0.5, -4], scale: 1, turn: 0, tones: HEALTHY },
   pan: { files: ["pan"], at: [-1.2, 0.2, -4], scale: 1.02, turn: 0, tones: SHAKSHUKA },
   snow: { files: ["snow", "snowfall"], at: [0, 0.2, -4], scale: 1, turn: 0, tones: FROST },
+  glove: { files: ["glove"], at: [0, 0.5, -4], scale: 0.92, turn: 0, follow: [0.5, 0.2], tones: GLOVE },
 };

@@ -66,6 +66,30 @@ html:lang(ar) .pieces-swap p {
   font-weight: 600;
 }
 
+.pieces-real figure {
+  width: min(100%, 320px);
+  margin: 0;
+  padding: 9px 9px 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 34px rgb(70 20 50 / 0.3);
+  color: var(--ink);
+}
+
+.pieces-real img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+  filter: none;
+}
+
+.pieces-real figcaption {
+  padding: 7px 4px 9px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
 /* ---------- With motion ---------- */
 
 .motion .floats {
@@ -170,6 +194,17 @@ html:lang(ar) .pieces-swap p {
   --w: clamp(260px, 50cqw, 430px);
 }
 
+/* It has the same corner in every step, so the glove keeps its place. */
+.motion .floats .pieces-real:first-child {
+  --in: clamp(0, (var(--p) - var(--from) - 0.012) / 0.05, 1);
+}
+
+.motion .pieces-real > * {
+  --x: 66cqw;
+  --y: 8cqh;
+  --w: clamp(190px, 30cqw, 290px);
+}
+
 .motion .pieces-swap > p {
   --x: 40cqw;
   --y: 78cqh;
@@ -267,6 +302,22 @@ html:lang(ar) .pieces-swap p {
   .motion .pieces-swap > p {
     --x: 16cqw;
     --y: 78cqh;
+  }
+
+  .motion .pieces-real > * {
+    --x: 64cqw;
+    --y: 1cqh;
+    --w: min(32cqw, 230px);
+  }
+
+  .pieces-real figure {
+    padding: 6px 6px 0;
+    border-radius: 11px;
+  }
+
+  .pieces-real figcaption {
+    padding: 4px 3px 6px;
+    font-size: 13px;
   }
 }
 

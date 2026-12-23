@@ -17,6 +17,7 @@ import sys
 import bmesh
 import bpy
 from mathutils import Matrix, Quaternion, Vector
+from mathutils.bvhtree import BVHTree
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 ARABIC_FONT, OUT = argv[:2]
@@ -85,6 +86,23 @@ def quadflow_islands(obj, faces):
         quadflow(part, round(faces * area / total))
         parts.append(part)
     return join(parts, name)
+
+
+def capsule_chain(points, radii, name, step=0.12):
+    """A fleshy tube through `points`, as overlapping spheres to be fused later."""
+    bm = bmesh.new()
+    for (a, ra), (b, rb) in zip(zip(points, radii), list(zip(points, radii))[1:]):
+        a, b = Vector(a), Vector(b)
+        n = max(2, int((b - a).length / step))
+        for i in range(n + 1):
+            m = Matrix.Translation(a.lerp(b, i / n))
+            bmesh.ops.create_icosphere(bm, subdivisions=2, radius=ra + (rb - ra) * i / n, matrix=m)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    return obj
 
 
 # ------------------------------------------------------------ quad -> keycap
@@ -548,15 +566,215 @@ def build_snow():
     return high, low
 
 
+# --------------------------------------------------------------------- RMTS
+# A right hand in a black sports glove, its back to the camera, like the real one: red sensors along the fingers, wires, and
+# a box with the electronics on the wrist. It is exported open, src/components/ocean/glove.ts bends every finger by itself.
+HAND_AT = Vector((0, 0, 8.0))
+PALM = Vector((0, 1, 0))
+FINGERS = {
+    #         base (x, z)    length  splay  radius(base, tip)
+    "index": ((-2.62, 3.35), 5.9, 10, (0.98, 0.74)),
+    "middle": ((-0.86, 3.8), 6.6, 3, (1.0, 0.76)),
+    "ring": ((0.92, 3.55), 6.1, -4, (0.96, 0.72)),
+    "little": ((2.6, 2.7), 5.0, -14, (0.9, 0.7)),
+}
+PHALANGES = (0.0, 0.44, 0.75, 1.0)
+THUMB = [Vector((-2.3, 0.3, -1.9)), Vector((-4.2, 0.65, 0.2)), Vector((-5.35, 0.8, 2.0)), Vector((-6.05, 0.85, 3.6))]
+THUMB_BENDS_TO = Vector((0.7, 0.72, 0))
+#: Every key of a finger carries ten times the number of the finger on top of its tone: 1 is the thumb, 5 the little finger.
+LIMB_STEP = 10
+
+
+def finger_joints(name):
+    (x, z), length, splay, _ = FINGERS[name]
+    a = math.radians(splay)
+    return [Vector((x, 0, z)) + Vector((-math.sin(a), 0, math.cos(a))) * length * t for t in PHALANGES]
+
+
+def glove_skin():
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=32, radius=1)
+    palm = bpy.context.active_object
+    for v in palm.data.vertices:  # a superellipse: square, but soft
+        x, y, z = (math.copysign(abs(c) ** 0.76, c) for c in v.co)
+        v.co = (0.05 + 3.85 * x, 1.25 * v.co.y, 4.6 * z)
+    parts = [
+        palm,
+        capsule_chain([(-2.0, 0.5, -2.4), (-2.7, 0.6, -0.6)], [1.4, 1.25], "thenar"),
+        capsule_chain([(2.2, 0.4, -2.6), (2.4, 0.3, 0.6)], [1.25, 1.05], "edge"),
+        capsule_chain(THUMB[:3] + [THUMB[3].lerp(THUMB[2], 0.3)], [1.4, 1.18, 1.0, 0.8], "thumb"),
+    ]
+    for name, (_, _, _, (r0, r1)) in FINGERS.items():
+        a, b, c, d = finger_joints(name)
+        points = [a - (b - a) * 0.6, a, b, c, d - (d - c).normalized() * r1]
+        parts.append(capsule_chain(points, [r0, r0 * 1.04, r0 * 0.95, (r0 + r1) / 2, r1], name))
+    arm = capsule_chain([(0.05, 0, -3.2), (0.08, 0, -5.4), (0.1, 0, -11.5)], [2.45, 2.2, 2.5], "arm", 0.3)
+    cuff = capsule_chain([(0.1, 0, -6.9), (0.1, 0, -7.9)], [2.75, 2.8], "cuff", 0.3)
+    for part in (arm, cuff):  # wrists are wider than they are thick
+        for v in part.data.vertices:
+            v.co.y *= 0.72
+    hand = join(parts + [arm, cuff], "glove")
+    fuse(hand, 0.11, 8)
+    quadflow(hand, 2450)
+    return hand
+
+
+def limb_at(c, chains):
+    """The finger that a key belongs to, and 0 for the hand. The knuckles belong to the fingers."""
+    best, limb = 1.0, 0
+    for number, (joints, radius) in enumerate(chains, 1):
+        for i, (a, b) in enumerate(zip(joints, joints[1:])):
+            along = (c - a).dot((b - a).normalized())
+            if i == 0 and along < -0.85:
+                continue
+            # On the outside of a bent joint a key is past the one part and not yet at the next.
+            along = max(-0.85 if i == 0 else 0, min((b - a).length + (1.5 if i == 2 else 0), along))
+            off = (c - a - (b - a).normalized() * along).length / (radius * 1.45)
+            if off < best:
+                best, limb = off, number
+    return limb
+
+
+class Back:
+    """The back of the hand, to lay things on."""
+
+    def __init__(self, obj):
+        self.tree = BVHTree.FromObject(obj, bpy.context.evaluated_depsgraph_get())
+
+    def seat(self, x, z, up, size, tone, lift=0.1):
+        at, normal, _, _ = self.tree.ray_cast(Vector((x, -12, z)), PALM)
+        n = (normal - PALM * 0.8).normalized()
+        y = (up - n * up.dot(n)).normalized()
+        return (at + n * lift, size, Matrix((y.cross(n), y, n)).transposed().to_quaternion(), tone)
+
+
+def sensors(back, chains):
+    """Two rows of red keys down every finger. Bending lights them up one after the other."""
+    seats = []
+    for number, (joints, _) in enumerate(chains, 1):
+        length = sum((b - a).length for a, b in zip(joints, joints[1:]))
+        count = round((length - 0.9) / 0.37)
+        for i in range(count):
+            s = 0.1 + i * 0.37
+            for a, b in zip(joints, joints[1:]):
+                if s <= (b - a).length or b is joints[-1]:
+                    break
+                s -= (b - a).length
+            d = (b - a).normalized()
+            p = a + d * s
+            across = d.cross(PALM).normalized()
+            seats += [back.seat(p.x + across.x * o, p.z + across.z * o, d, 0.36, ACCENT + LIMB_STEP * number) for o in (-0.19, 0.19)]
+    return seats
+
+
+def wires(back, chains):
+    seats = []
+    for number, (joints, _) in enumerate(chains, 1):
+        a = joints[0] + (joints[0] - joints[1]).normalized() * 0.35
+        b = Vector((-0.75 + (number - 1) * 0.42, 0, -3.75))
+        bow = Vector(((a.x + b.x) / 2 + (0.5 if number % 2 else -0.4), 0, (a.z + b.z) / 2 - 0.6))
+        curve = [a.lerp(bow, t).lerp(bow.lerp(b, t), t) for t in (i / 60 for i in range(61))]
+        last = None
+        for p, q in zip(curve, curve[1:]):
+            if last is None or (p - last).length >= 0.25:
+                seats.append(back.seat(p.x, p.z, p - q, 0.22, ACCENT, 0.06))
+                last = p
+    return seats
+
+
+def wrist_box():
+    """The black box with the board in it."""
+    dice = random.Random(3)
+    flat = Matrix((Vector((1, 0, 0)), Vector((0, 0, 1)), -PALM)).transposed().to_quaternion()
+    seats = []
+    cols, rows, pitch = 9, 8, 0.42
+    for i in range(cols):
+        for j in range(rows):
+            x, z = 0.1 + (i - (cols - 1) / 2) * pitch, -5.35 + (j - (rows - 1) / 2) * pitch
+            if i in (0, cols - 1) or j in (0, rows - 1):
+                seats.append((Vector((x, -2.7, z)), 0.45, flat, DEEP))
+                continue
+            part = dice.random()
+            tone = LIGHT if part > 0.93 else EXTRA_2 if part > 0.76 else EXTRA
+            seats.append((Vector((x, -2.4 - (0.16 if tone != EXTRA else 0), z)), 0.4, flat, tone))
+    # The four walls, down to the wrist.
+    for out, along, half, count in (
+        (Vector((1, 0, 0)), Vector((0, 0, 1)), cols * pitch / 2, rows),
+        (Vector((-1, 0, 0)), Vector((0, 0, 1)), cols * pitch / 2, rows),
+        (Vector((0, 0, 1)), Vector((1, 0, 0)), rows * pitch / 2, cols),
+        (Vector((0, 0, -1)), Vector((1, 0, 0)), rows * pitch / 2, cols),
+    ):
+        rot = Matrix((along.cross(out), along, out)).transposed().to_quaternion()
+        for i in range(count):
+            for y in (-2.45, -2.03, -1.61):
+                at = Vector((0.1, y, -5.35)) + out * (half - 0.08) + along * (i - (count - 1) / 2) * pitch
+                seats.append((at, 0.45, rot, DEEP))
+    return seats
+
+
+def filling():
+    """Dark keys inside the hand, so no sky shines through between the ones on its skin."""
+    seats = []
+    for side in (-1, 1):
+        rot = Matrix((Vector((-side, 0, 0)), Vector((0, 0, 1)), PALM * side)).transposed().to_quaternion()
+        for i in range(-3, 4):
+            for j in range(13):
+                x, z = i * 0.85, -6.6 + j * 0.8
+                if abs(x) < (1.8 if z < -4 else 3.0):
+                    seats.append((Vector((x, 0.15 * side, z)), 1.0, rot, DEEP))
+    return seats
+
+
+def motors(back):
+    """Three small motors on the back of the hand: a coin each, as on the real one."""
+    seats = []
+    for x, z in ((-1.75, 1.35), (0.05, 1.75), (1.8, 1.2)):
+        seats.append(back.seat(x, z, Vector((0, 0, 1)), 0.42, EXTRA_2, 0.18))
+        for i in range(8):
+            a = 2 * math.pi * i / 8
+            away = Vector((math.cos(a), 0, math.sin(a)))
+            seats.append(back.seat(x + away.x * 0.42, z + away.z * 0.42, away, 0.32, EXTRA_2, 0.14))
+    return seats
+
+
+def build_glove():
+    """Returns the keys, and the joints that they turn around."""
+    chains = [(THUMB, 1.15)] + [(finger_joints(name), FINGERS[name][3][0]) for name in FINGERS]
+    hand = glove_skin()
+    back = Back(hand)
+    tips = [joints[-1] for joints, _ in chains]
+
+    def tone(i, c, n):
+        if c.z < -6.0:
+            return DEEP
+        if n.y > 0.25 and min((c - tip).length for tip in tips) < 1.55:
+            return EXTRA + LIMB_STEP * limb_at(c, chains)  # what feels the grip, inside the fingertips
+        return BODY + LIMB_STEP * limb_at(c, chains)
+
+    pitch = median_edge(hand.data)
+    splits = {p.index: split_ratio([hand.data.vertices[i].co for i in p.vertices], pitch) for p in hand.data.polygons}
+    # A little larger than their place, so no light shines through the hand.
+    seats = [(c, s * 1.13, q, t) for c, s, q, t in seats_from(hand, tone, splits=splits)]
+    seats += sensors(back, chains) + wires(back, chains) + wrist_box() + motors(back) + filling()
+    rig = []
+    for joints, _ in chains:
+        d = (joints[1] - joints[0]).normalized()
+        axis = d.cross(THUMB_BENDS_TO if joints is THUMB else PALM).normalized()
+        web = lambda v: [round(v.x, 4), round(v.z, 4), round(-v.y, 4)]
+        rig.append({"joints": [web(j + HAND_AT) for j in joints], "axis": web(axis)})
+    return [(c + HAND_AT, s, q, t) for c, s, q, t in seats], rig
+
+
 def wanted(name):
     return ONLY in (None, name)
 
 
 MANIFEST = os.path.join(OUT, "shapes.json")
-manifest = {}
+manifest, rig = {}, None
 if ONLY:
     with open(MANIFEST) as f:
-        manifest = {k: n for k, n in json.load(f)["counts"].items() if os.path.exists(os.path.join(OUT, f"{k}.bin"))}
+        before = json.load(f)
+    rig = before.get("rig")
+    manifest = {k: n for k, n in before["counts"].items() if os.path.exists(os.path.join(OUT, f"{k}.bin"))}
 if wanted("mawj"):
     export("mawj", build_mawj(), manifest)
 if wanted("plant"):
@@ -569,6 +787,9 @@ if wanted("snow"):
     high, low = build_snow()
     order = export("snow", high, manifest)
     export("snowfall", low, manifest, order)
+if wanted("glove"):
+    seats, rig = build_glove()
+    export("glove", seats, manifest)
 with open(MANIFEST, "w") as f:
-    json.dump({"range": POS_RANGE, "scaleRange": SCALE_RANGE, "counts": manifest}, f)
+    json.dump({"range": POS_RANGE, "scaleRange": SCALE_RANGE, "counts": manifest, "rig": rig}, f)
 print("done", manifest)

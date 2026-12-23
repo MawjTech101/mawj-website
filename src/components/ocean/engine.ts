@@ -4,6 +4,7 @@ import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
 import { Board } from "./board";
 import { GiantEnter, SurfingLetters } from "./floaters";
 import { rgb, TONES, type Tones } from "./colour";
+import { Glove } from "./glove";
 import { blend, chase, type Live } from "./live";
 import { Page, type Moment } from "./page";
 import { createSea, LEGENDS_PER_ROW, loadShapes, type ShapeData } from "./sea";
@@ -11,7 +12,7 @@ import { MAX_POPS, MAX_RIPPLES, SKY_GLSL } from "./shaders";
 import { SHAPES, type ShapeName } from "./shapes";
 import { ARABIC, PORTRAIT, SHOTS, type Shot, type Vec3 } from "./shots";
 import type { Uniforms } from "./sky-material";
-import { buildProfile, PROFILE_H, PROFILE_W, ROWS, seatAt, type SeaState } from "./wave";
+import { buildProfile, FRONT_Z, PROFILE_H, PROFILE_W, ROWS, seatAt, type SeaState } from "./wave";
 import { playKey } from "@/lib/sound";
 
 const ASSETS = "/ocean";
@@ -25,6 +26,8 @@ const PRESS_MS = 380;
 const UPRIGHT = 0.85;
 /** The shots are framed for this shape of window. */
 const FRAMED_FOR = 1.6;
+/** The rings on the water around the glove while it vibrates. */
+const HUM_SECONDS = 0.7;
 /** The letters of the two lit keys, as places in the legends: M for Mohammad, S for Sham. */
 const CREW = [3 * LEGENDS_PER_ROW + 7, 2 * LEGENDS_PER_ROW + 1] as const;
 
@@ -86,6 +89,7 @@ export class OceanEngine {
   private board?: Board;
   private letters?: SurfingLetters;
   private enter?: GiantEnter;
+  private glove?: Glove;
   private glyphs?: THREE.InstancedBufferAttribute;
   /** The two lit keys and the letters that they carried before. */
   private crew: { ids: [number, number]; kept: [number, number] } | null = null;
@@ -108,6 +112,7 @@ export class OceanEngine {
   private pop = 0;
   private slow = 0;
   private pinged = 0;
+  private hummed = 0;
   private dpr: number;
   private wasVisible = true;
   private readonly pointer = new THREE.Vector2(0, 0);
@@ -216,7 +221,11 @@ export class OceanEngine {
     this.listen();
     this.collect();
     this.resize();
-    loadShapes(ASSETS, meta, this.abort.signal, (name, data) => this.shapes.set(name, data)).catch((error) => {
+    const onShape = (name: ShapeName, data: ShapeData) => {
+      this.shapes.set(name, data);
+      if (name === "glove") this.glove = new Glove(data, meta.rig, this.abort.signal, () => this.ringGlove(1.4));
+    };
+    loadShapes(ASSETS, meta, this.abort.signal, onShape).catch((error) => {
       // The sea still works without them, so carry on and leave a trace.
       if (!this.disposed) console.error("[ocean]", error);
     });
@@ -427,6 +436,7 @@ export class OceanEngine {
   /** Reads which sections are on the page. Call it after every navigation. */
   collect() {
     this.page.collect();
+    this.glove?.collect();
   }
 
   setLocale(arabic: boolean) {
@@ -512,7 +522,7 @@ export class OceanEngine {
     go(1, 2.6);
   }
 
-  private bindShape(side: "From" | "To", form: Form, { bend, spin }: Live) {
+  private bindShape(side: "From" | "To", form: Form, { bend, spin, hum }: Live) {
     const data = form === "none" ? undefined : this.shapes.get(form);
     this.u[`u${side}N`].value = data?.count ?? 0;
     if (!data || form === "none") return;
@@ -522,13 +532,31 @@ export class OceanEngine {
     this.u[`u${side}Bend`].value = spec.files.length > 1 ? bend : 0;
     const sway = this.still ? 0 : Math.sin(this.time * 0.7) * 0.05;
     const bob = this.still ? 0 : Math.sin(this.time * 0.9) * 0.2;
+    const shake = this.still || form !== "glove" ? 0 : hum * 0.07;
+    const [yaw, pitch] = spec.follow ?? [0.25, 0];
     (this.u[`u${side}M`].value as THREE.Matrix4).compose(
-      new THREE.Vector3(spec.at[0], spec.at[1] + bob, spec.at[2]),
-      new THREE.Quaternion().setFromEuler(new THREE.Euler(sway * 0.4, spec.turn + spin + this.eased.x * 0.25, sway * 0.5)),
+      new THREE.Vector3(spec.at[0] + shake * Math.sin(this.time * 97), spec.at[1] + bob + shake * Math.sin(this.time * 83), spec.at[2]),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(sway * 0.4 - this.eased.y * pitch, spec.turn + spin + this.eased.x * yaw, sway * 0.5)),
       new THREE.Vector3().setScalar(spec.scale),
     );
     const tones = this.tones.get(form) ?? spec.tones.flatMap((colour) => [...rgb(colour)]);
     (this.u[`u${side}Pal`].value as THREE.Color[]).forEach((c, i) => c.setRGB(tones[i * 3], tones[i * 3 + 1], tones[i * 3 + 2], THREE.SRGBColorSpace));
+  }
+
+  /** Bends the fingers of the glove while it is in the picture. */
+  private moveGlove({ hand, hum }: Live, dt: number) {
+    const presence = this.to === "glove" ? this.mix : this.from === "glove" ? 1 - this.mix : 0;
+    if (presence < 0.02) return this.glove?.leave();
+    const matrix = this.u[this.to === "glove" ? "uToM" : "uFromM"].value as THREE.Matrix4;
+    this.glove?.update({ hand, presence, matrix, camera: this.camera, time: this.time, dt, isStill: this.still });
+    if (hum < 0.5 || presence < 0.7 || this.time - this.hummed < HUM_SECONDS) return;
+    this.hummed = this.time;
+    this.ringGlove(0.7);
+  }
+
+  private ringGlove(strength: number) {
+    const [x, , z] = SHAPES.glove.at;
+    this.ring(x, FRONT_Z - z, strength);
   }
 
   // -------------------------------------------------------------------- loop
@@ -545,7 +573,10 @@ export class OceanEngine {
       // Nobody saw the way from the last picture to this one.
       this.live = undefined;
     }
-    if (!plan) return this.markEnter(false);
+    if (!plan) {
+      this.glove?.leave();
+      return this.markEnter(false);
+    }
     const dt = Math.min(raw, 0.05);
     this.watchSpeed(raw);
     this.step(plan, now, dt);
@@ -579,6 +610,7 @@ export class OceanEngine {
     this.tint(plan.tones, dt);
     this.bindShape("From", this.from, live);
     this.bindShape("To", this.to, live);
+    this.moveGlove(live, dt);
 
     this.paint(live);
     this.aim(live, dt);
@@ -715,6 +747,7 @@ export class OceanEngine {
   dispose() {
     this.disposed = true;
     this.markEnter(false);
+    this.glove?.leave();
     cancelAnimationFrame(this.frame);
     this.abort.abort();
     this.scene.traverse((o) => {

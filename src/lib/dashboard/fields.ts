@@ -99,6 +99,17 @@ export const FIELDS = {
         ],
       },
       {
+        title: "RMTS",
+        entries: [
+          { each: "rmts.steps", fields: step },
+          ["rmts.note", "Below the steps"],
+          ["rmts.hint.keys", "Above the fingers, on a computer"],
+          ["rmts.hint.touch", "Above the fingers, on a phone"],
+          { each: "rmts.fingers", fields: [["", "Finger {n}"]] },
+          ["rmts.photo", "Below the photo"],
+        ],
+      },
+      {
         title: "The end",
         entries: [
           ["end.text", "Above the button", "mid"],
@@ -110,6 +121,7 @@ export const FIELDS = {
       ...FOR_GOOGLE,
       { each: "plant.steps", fields: [["alt", "Plant AI, picture {n}"]] },
       { each: "native.steps", fields: [["alt", "Native, picture {n}"]] },
+      ["rmts.photoAlt", "RMTS, photo"],
       ["steps", "Name of the row of steps"],
     ],
   },

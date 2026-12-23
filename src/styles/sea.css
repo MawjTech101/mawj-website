@@ -80,6 +80,10 @@ html:not(.js) .site [data-shot] {
   --without: linear-gradient(#5fb4dc, #dff4fc);
 }
 
+.chapter[data-shot="glove"] {
+  --without: linear-gradient(#e07a92, #ffe6d3);
+}
+
 [data-shot="grove"] {
   --without: linear-gradient(#022a1d, #0a5c40);
 }

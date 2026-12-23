@@ -3,9 +3,9 @@ import type { Shot } from "./shots";
 
 const NUMERIC = [
   "fov", "shift", "rise", "curl", "peel", "peelWidth", "amp", "flow", "night", "fog", "fogStart", "lightPower",
-  "envPower", "board", "boardTilt", "boardTurn", "boardScale", "enter", "letters", "hot", "bend", "spin",
+  "envPower", "board", "boardTilt", "boardTurn", "boardScale", "enter", "letters", "hot", "bend", "spin", "hum",
 ] as const;
-const VECTORS = ["cam", "look", "lightDir", "boardAt", "sun"] as const;
+const VECTORS = ["cam", "look", "lightDir", "boardAt", "sun", "hand"] as const;
 const COLOURS = ["skyTop", "skyLow", "sunColor", "deep", "body", "light", "foam", "accent", "glow", "lightColor"] as const;
 
 export type Live = Record<(typeof NUMERIC)[number], number> &

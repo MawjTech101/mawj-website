@@ -4,6 +4,7 @@ import Link from "next/link";
 import { JoinLink } from "@/components/join/JoinLink";
 import { Chapter, during } from "@/components/site/Chapter";
 import { End } from "@/components/site/End";
+import { Fingers } from "@/components/site/Fingers";
 import { Lit } from "@/components/site/Lit";
 import { Pieces, type PiecesName } from "@/components/site/Pieces";
 import { Rail } from "@/components/site/Rail";
@@ -24,12 +25,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   return pageMeta({ lang, path: "/", title, description, alone: true });
 }
 
-/** One day at sea: dawn, a green morning, noon over grain, snow, night, and the next sunrise. */
+/** One day at sea: dawn, a green morning, noon over grain, snow, dusk, night, and the next sunrise. */
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = (await params) as { lang: Lang };
   const [t, { kinds }] = await Promise.all([contentOf("home", lang), contentOf("services", lang)]);
   const [meaning, ...people] = t.statement;
-  const { plant, native, snowlex } = t;
+  const { plant, native, snowlex, rmts } = t;
 
   return (
     <>
@@ -122,7 +123,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <Chapter shot="snow" ground="light" length={4} id="snowlex" className="snowlex" labelledBy="snowlex-title">
         <div className="side">
-          <h2 id="snowlex-title" className="snowlex-logo" dir="ltr">
+          <h2 id="snowlex-title" className="with-mark" dir="ltr">
             <Image src="/snowlex/mark.webp" alt="" width={160} height={160} />
             snowLEX
           </h2>
@@ -141,6 +142,33 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </a>
           </p>
         </div>
+      </Chapter>
+
+      <Chapter shot="glove" ground="light" length={5} id="rmts" className="rmts" labelledBy="rmts-title">
+        <div className="side">
+          <h2 id="rmts-title" className="with-mark" dir="ltr">
+            <Image src="/rmts/mark.webp" alt="" width={129} height={180} />
+            RMTS
+          </h2>
+          <ol className="steps">
+            {rmts.steps.map((step, i) => (
+              <li key={i} style={during(i, rmts.steps.length)}>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <Rail label={`RMTS: ${t.steps}`} steps={rmts.steps.map(({ name }) => name)} />
+          <p className="slip">{rmts.note}</p>
+        </div>
+        <div className="floats">
+          <div className="pieces pieces-real" style={during(3, 4)}>
+            <figure>
+              <Image src="/rmts/glove.webp" alt={rmts.photoAlt} width={760} height={456} sizes="(max-width: 760px) 50vw, 300px" />
+              <figcaption>{rmts.photo}</figcaption>
+            </figure>
+          </div>
+        </div>
+        <Fingers names={rmts.fingers} hint={rmts.hint} />
       </Chapter>
 
       <Chapter shot="night" ground="dark" length={3.8} id="services" className="kinds" words={KIND_WORDS} labelledBy="kinds-title">

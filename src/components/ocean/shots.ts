@@ -1,13 +1,15 @@
 import { mixColour, mixTones, type Colour, type Tones } from "./colour";
-import { BULGUR, FOODS, FROST, HEALTHY, ILL, QUINOA, SHAKSHUKA, SNOWLEX, THAW, type ShapeName } from "./shapes";
+import { BULGUR, FOODS, FROST, GLOVE, HEALTHY, HUMMING, ILL, QUINOA, SHAKSHUKA, SNOWLEX, THAW, type ShapeName } from "./shapes";
 
 /**
  * The storyboard. A section of a page names a shot with data-shot, and the camera, the light, the colours and the shape
  * of the sea blend from one to the next with the scroll. The home page is one day at sea, from dawn to the next sunrise,
- * with snow in the afternoon.
+ * with snow in the afternoon and a red dusk.
  */
 
 export type Vec3 = readonly [number, number, number];
+
+export type Hand = readonly [number, number, number, number, number];
 
 export interface Shot {
   cam: Vec3;
@@ -56,6 +58,10 @@ export interface Shot {
   /** How far the shape has gone to its second pose. */
   bend: number;
   spin: number;
+  /** How far the fingers of the glove are bent, the thumb first. */
+  hand: Hand;
+  /** How strongly the glove vibrates. */
+  hum: number;
   shape?: ShapeName;
   tones?: Tones;
 }
@@ -98,6 +104,8 @@ const DAWN: Shot = {
   hot: 0,
   bend: 0,
   spin: 0,
+  hand: [0, 0, 0, 0, 0],
+  hum: 0,
 };
 
 const calm: Partial<Shot> = { curl: 0, flow: 0, letters: 0, amp: 0.75 };
@@ -193,6 +201,27 @@ const SNOW = shot(DAWN, calm, SHAPE_STAGE, {
   shape: "snow",
 });
 
+/** The last light before the night, behind a black glove. */
+const DUSK = shot(DAWN, calm, SHAPE_STAGE, {
+  cam: [0, 10.4, 37],
+  look: [0, 8.2, -4],
+  skyTop: "#e07a92",
+  skyLow: "#ffe6d3",
+  sun: [0.74, 0.5, 0.42, 0.85],
+  sunColor: "#fff1da",
+  deep: "#5c2350",
+  body: "#cf6f86",
+  light: "#ffb7a0",
+  foam: "#fff0e6",
+  accent: "#ff3b2e",
+  glow: "#ffb7a0",
+  lightColor: "#fff0df",
+  lightDir: [-0.55, 0.7, 0.85],
+  lightPower: 3,
+  envPower: 0.85,
+  shape: "glove",
+});
+
 const NIGHT = shot(DAWN, calm, {
   cam: [0, 13, 30],
   look: [0, 6.4, 2],
@@ -271,6 +300,20 @@ function foodAt(p: number, steps: number): Tones {
   return i === steps - 1 ? FOODS[i % FOODS.length] : mixTones(FOODS[i % FOODS.length], next, ramp(time - i, 0.82, 1));
 }
 
+const FIST: Hand = [0.9, 1, 1, 1, 1];
+const EASED: Hand = [0.1, 0.2, 0.24, 0.28, 0.32];
+const THUMB_UP: Hand = [-0.25, 1, 1, 1, 1];
+
+/** The glove of the home page: open, closed one finger after the other, at ease while it vibrates, and thumb up. */
+function handAt(p: number): Hand {
+  const close = (finger: number) => ramp(p, 0.2 + (4 - finger) * 0.018, 0.27 + (4 - finger) * 0.018);
+  const [ease1, up] = [ramp(p, 0.47, 0.54), ramp(p, 0.72, 0.79)];
+  return FIST.map((closed, f) => lerp(lerp(closed * close(f), EASED[f], ease1), THUMB_UP[f], up)) as unknown as Hand;
+}
+
+/** The back of the hand has the sensors and the motors, the inside shows the fist and the thumb. */
+const gloveTurn = (p: number): number => lerp(0.45, 0.1, p) + 2.35 * ramp(p, 0.2, 0.36) - 2.3 * ramp(p, 0.45, 0.57) + 2.2 * ramp(p, 0.7, 0.84);
+
 /** `p` runs from 0 to 1 while the section crosses the screen. `steps` is how many steps it has, see page.ts. */
 export const SHOTS: Record<string, (p: number, steps: number) => Shot> = {
   hero: () => DAWN,
@@ -344,6 +387,17 @@ export const SHOTS: Record<string, (p: number, steps: number) => Shot> = {
       tones: p < 0.5 ? mixTones(FROST, THAW, ramp(p, 0.27, 0.4)) : mixTones(THAW, SNOWLEX, ramp(p, 0.6, 0.73)),
     }),
 
+  // The glove of RMTS. What the visitor does with it comes on top, see glove.ts.
+  glove: (p) => {
+    const hum = ramp(p, 0.53, 0.57) - ramp(p, 0.7, 0.74);
+    return shot(DUSK, {
+      spin: gloveTurn(p),
+      hand: handAt(p),
+      hum,
+      tones: mixTones(GLOVE, HUMMING, hum),
+    });
+  },
+
   night: () => NIGHT,
   process: () => NIGHT_CLOSE,
   // One lit Escape key, close enough to press.
@@ -380,6 +434,7 @@ export const PORTRAIT: Record<string, Override> = {
   table: { cam: [0, 12, 66], look: [0, 22.8, -4], shift: 0, rise: 0, fov: 42 },
   foods: { cam: [0, 10.5, 53], look: [0, 15, -4], shift: 0, rise: 0, fov: 42 },
   snow: { cam: [0, 10.5, 56], look: [0, 16, -4], shift: 0, rise: 0, fov: 42 },
+  glove: { cam: [0, 12, 58], look: [0, 16.4, -4], shift: 0, rise: 0, fov: 42 },
   night: TALL_NIGHT,
   process: TALL_NIGHT,
   lost: { cam: [-7.5, 15, 27], look: [-6.4, 10.4, 2], shift: 0, fov: 40, boardTurn: 0.12 },

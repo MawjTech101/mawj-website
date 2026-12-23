@@ -94,19 +94,123 @@ html:lang(ar) :is(.barrel-copy, .who-copy) {
   --key-side: #9cc8de;
 }
 
-.site .snowlex-logo {
+.rmts {
+  --ink: #2b1024;
+  --key-side: #d99aa0;
+}
+
+/* The mark of what we worked on, and its name. */
+.site .with-mark {
   display: flex;
   align-items: center;
   gap: 0.2em;
   width: fit-content;
 }
 
-.snowlex-logo img {
-  width: 1.25em;
+.with-mark img {
+  width: auto;
   height: 1.25em;
 }
 
+/* ---------- The fingers of the glove ---------- */
+
+/* They bend something that only the sea can show, see components/ocean/glove.ts. */
+.fingers {
+  display: none;
+}
+
+.site:has(.ocean[data-state="live"]) .fingers {
+  position: absolute;
+  inset-inline-start: 70%;
+  bottom: 28px;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  transform: translateX(-50%);
+}
+
+[dir="rtl"] .site:has(.ocean[data-state="live"]) .fingers {
+  transform: translateX(50%);
+}
+
+/* The hand is not mirrored in Arabic, so its fingers keep their order. */
+.fingers-row {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(84px, 1fr));
+  gap: 8px;
+}
+
+.fingers button {
+  --down: calc(var(--bend, 0) * 6px);
+  display: grid;
+  gap: 4px;
+  padding: 10px 6px 11px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(to top, #9fd8fa calc(var(--bend, 0) * 100%), #fff 0);
+  box-shadow: 0 calc(7px - var(--down)) 0 var(--key-side);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.1;
+  cursor: pointer;
+  transform: translateY(var(--down));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fingers [data-degrees] {
+  font-size: 21px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A swipe to the side strokes the fingers, up and down it still scrolls. */
+.rmts > .chapter-pin {
+  touch-action: pan-y;
+}
+
+@media (pointer: coarse) {
+  .rmts > .chapter-pin {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+/* Who holds the hand does not want to mark the text next to it. */
+html[data-glove] .rmts {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html[data-glove="over"] body {
+  cursor: grab;
+}
+
+html[data-glove="held"] body {
+  cursor: grabbing;
+}
+
 @media (max-width: 760px), (max-aspect-ratio: 17/20) {
+  .site:has(.ocean[data-state="live"]) .fingers,
+  [dir="rtl"] .site:has(.ocean[data-state="live"]) .fingers {
+    inset-inline: 14px;
+    bottom: 20px;
+    justify-items: stretch;
+    transform: none;
+  }
+
+  .fingers .slip {
+    justify-self: center;
+  }
+
+  .fingers-row {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
   .opening-copy {
     width: auto;
   }
@@ -134,5 +238,32 @@ html:lang(ar) :is(.barrel-copy, .who-copy) {
 
   .plant-logo {
     display: none;
+  }
+}
+
+/* A phone on its side has room for the keys, not for how to use them. */
+@media (max-height: 520px) and (min-aspect-ratio: 17/20) {
+  .fingers .slip,
+  .motion .rmts .floats {
+    display: none;
+  }
+
+  .site:has(.ocean[data-state="live"]) .fingers {
+    bottom: 12px;
+  }
+
+  .fingers-row {
+    grid-template-columns: repeat(5, minmax(58px, 1fr));
+    gap: 6px;
+  }
+
+  .fingers button {
+    gap: 0;
+    padding: 5px 4px 6px;
+    font-size: 13px;
+  }
+
+  .fingers [data-degrees] {
+    font-size: 16px;
   }
 }

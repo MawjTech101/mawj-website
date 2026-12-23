@@ -134,6 +134,8 @@ export interface ShapeData {
   open: THREE.DataTexture;
   bent: THREE.DataTexture;
   count: number;
+  /** The finger that each key belongs to, counted from 1. Only the glove has any. */
+  limbs: Uint8Array;
 }
 
 interface ShapeMeta {
@@ -142,24 +144,28 @@ interface ShapeMeta {
 }
 
 const VALUES_PER_KEY = 9;
+/** The last value of a key is its colour, and ten for every finger. */
+const LIMB_STEP = 10;
 
-async function readShape(url: string, meta: ShapeMeta, signal: AbortSignal): Promise<{ texture: THREE.DataTexture; count: number }> {
+async function readShape(url: string, meta: ShapeMeta, signal: AbortSignal): Promise<{ texture: THREE.DataTexture; count: number; limbs: Uint8Array }> {
   const res = await fetch(url, { signal });
   if (!res.ok) throw new Error(`Could not load ${url}: ${res.status}`);
   const raw = new Int16Array(await res.arrayBuffer());
   const count = raw.length / VALUES_PER_KEY;
   const height = Math.ceil((count * 2) / SHAPE_TEX_W);
   const data = new Float32Array(SHAPE_TEX_W * height * 4);
+  const limbs = new Uint8Array(count);
   const unit = 1 / 32767;
   for (let i = 0; i < count; i++) {
     const o = i * VALUES_PER_KEY;
     for (let c = 0; c < 3; c++) data[i * 8 + c] = raw[o + c] * unit * meta.range;
-    data[i * 8 + 3] = raw[o + 3] * unit * meta.scaleRange + raw[o + 8] * TONE_STEP;
+    data[i * 8 + 3] = raw[o + 3] * unit * meta.scaleRange + (raw[o + 8] % LIMB_STEP) * TONE_STEP;
+    limbs[i] = Math.floor(raw[o + 8] / LIMB_STEP);
     for (let c = 0; c < 4; c++) data[i * 8 + 4 + c] = raw[o + 4 + c] * unit;
   }
   const texture = new THREE.DataTexture(data, SHAPE_TEX_W, height, THREE.RGBAFormat, THREE.FloatType);
   texture.needsUpdate = true;
-  return { texture, count };
+  return { texture, count, limbs };
 }
 
 /** Loads every shape Blender packed for us, in the order they are met. */
@@ -173,7 +179,7 @@ export async function loadShapes(
     (Object.keys(SHAPES) as ShapeName[]).map(async (name) => {
       const files = SHAPES[name].files.filter((f): f is string => !!f);
       const [open, bent = open] = await Promise.all(files.map((f) => readShape(`${base}/${f}.bin`, meta, signal)));
-      onShape(name, { open: open.texture, bent: bent.texture, count: open.count });
+      onShape(name, { open: open.texture, bent: bent.texture, count: open.count, limbs: open.limbs });
     }),
   );
 }
