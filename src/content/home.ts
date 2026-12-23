@@ -26,6 +26,12 @@ interface HomeContent {
     note: string;
     more: string;
   };
+  /** Not an app of ours: something we worked on. */
+  snowlex: {
+    steps: { name: string; text: string }[];
+    note: string;
+    more: string;
+  };
   steps: string;
   end: { text: string };
 }
@@ -81,6 +87,15 @@ export const HOME: Both<HomeContent> = {
       note: "Not out yet. It starts in Türkiye.",
       more: "More about Native",
     },
+    snowlex: {
+      steps: [
+        { name: "Ask", text: "Ask a question about European law." },
+        { name: "Read", text: "It reads the statutes and the case law first." },
+        { name: "Answer", text: "Then it answers, and shows the sections it relied on." },
+      ],
+      note: "An AI for legal research we worked on.",
+      more: "Visit snowLEX",
+    },
     end: {
       text: "Ours starts with a test. Plant AI is looking for the first people to try it.",
     },
@@ -134,6 +149,15 @@ export const HOME: Both<HomeContent> = {
       swap: { from: "الكينوا", to: "البرغل" },
       note: "لم يصدر بعد، ويبدأ من تركيا.",
       more: "المزيد عن Native",
+    },
+    snowlex: {
+      steps: [
+        { name: "السؤال", text: "اسأل سؤالًا عن القانون الأوروبي." },
+        { name: "القراءة", text: "يقرأ القوانين وأحكام المحاكم أولًا." },
+        { name: "الجواب", text: "ثم يجيب، ويعرض المواد التي استند إليها." },
+      ],
+      note: "ذكاء اصطناعي للبحث القانوني عملنا عليه.",
+      more: "زيارة snowLEX",
     },
     end: {
       text: "وموجتنا تبدأ باختبار: يبحث Plant AI عن أول من يجربه.",

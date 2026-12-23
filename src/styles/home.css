@@ -67,7 +67,7 @@ html:lang(ar) :is(.barrel-copy, .who-copy) {
   opacity: clamp(0.16, (var(--p) - var(--at)) / 0.05, 1);
 }
 
-/* ---------- The two apps ---------- */
+/* ---------- The two apps, and what we worked on ---------- */
 
 .plant {
   --ink: #06291c;
@@ -87,6 +87,23 @@ html:lang(ar) :is(.barrel-copy, .who-copy) {
 
 .native-logo img {
   width: 148px;
+}
+
+.snowlex {
+  --ink: #0b2a3c;
+  --key-side: #9cc8de;
+}
+
+.site .snowlex-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  width: fit-content;
+}
+
+.snowlex-logo img {
+  width: 1.25em;
+  height: 1.25em;
 }
 
 @media (max-width: 760px), (max-aspect-ratio: 17/20) {

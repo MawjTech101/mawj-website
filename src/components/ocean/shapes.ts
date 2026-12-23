@@ -1,6 +1,6 @@
 import type { Tones } from "./colour";
 
-export type ShapeName = "mawj" | "plant" | "pan";
+export type ShapeName = "mawj" | "plant" | "pan" | "snow";
 
 export interface ShapeSpec {
   /** Packed by blender/build_shapes.py. The second file is the pose it bends to. */
@@ -30,8 +30,14 @@ export const FOODS: readonly Tones[] = [
 ];
 export const BULGUR: Tones = ["#0f7a52", "#e2a548", "#0a4a34", "#d18f33", "#b87324", "#3f9a35"];
 
+/** The logo of snowLEX: core, falling snow, arms, forks, tips, inner rings. The colour grows from the core to the tips. */
+export const FROST: Tones = ["#12bedc", "#e9fdff", "#a6dcee", "#bcd9f4", "#cfd2f8", "#b4e5f1"];
+export const THAW: Tones = ["#12bedc", "#e9fdff", "#2bb4db", "#9cc4f0", "#c3c6f7", "#12bedc"];
+export const SNOWLEX: Tones = ["#12bedc", "#e9fdff", "#2bb4db", "#679ae2", "#8988e3", "#12bedc"];
+
 export const SHAPES: Record<ShapeName, ShapeSpec> = {
   mawj: { files: ["mawj"], at: [0, 0.3, -4], scale: 1.12, turn: 0, tones: ["#9d10ff", "#ffffff", "#5404a8", "#ff5a1c", "#9d10ff", "#ffffff"] },
   plant: { files: ["plant", "thirst"], at: [0, -0.5, -4], scale: 1, turn: 0, tones: HEALTHY },
   pan: { files: ["pan"], at: [-1.2, 0.2, -4], scale: 1.02, turn: 0, tones: SHAKSHUKA },
+  snow: { files: ["snow", "snowfall"], at: [0, 0.2, -4], scale: 1, turn: 0, tones: FROST },
 };

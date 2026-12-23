@@ -11,7 +11,7 @@ decided by the owner: the cinematic way of codeway.co, with our own identity.
 - **Character.** Proud, plain, alive.
 - **World.** A sea of 13,000 keys. Mawj is Arabic for waves, and keys are what two engineers have under their hands.
 - **Moment.** The keys rise into a wave that breaks next to the headline. With the scroll the camera goes through its
-  barrel, the keys spell the name in Arabic, grow into the plant of Plant AI, become the pan of Native, sink back at night
+  barrel, the keys spell the name in Arabic, grow into the plant of Plant AI, become the pan of Native and the snowflake of snowLEX, sink back at night
   around one lit keyboard for the services, and at the end the sun comes up: it is an Enter key.
 - **Signature.** The sea is a keyboard. Type, and the keys you press jump out of the water. Enter opens what the last part
   asks for, Escape leads home from an address that does not exist.
@@ -21,8 +21,8 @@ decided by the owner: the cinematic way of codeway.co, with our own identity.
 - **The sea carries the page.** Text stands on the sky, never on moving keys. Small words on the water get a slip of
   paper (`.slip`), long parts get solid ground (`.land`).
 - **Buttons are keys.** They have a side, they go down when pressed, and orange is only for Enter: the one thing to do.
-- **Three worlds.** Dawn, night and purple are Mawj. Deep green, off-white and Fraunces are Plant AI. Market paper and emerald
-  are Native. A part has one world, never two.
+- **Four worlds.** Dawn, night and purple are Mawj. Deep green, off-white and Fraunces are Plant AI. Market paper and emerald
+  are Native. Ice blue and snow are snowLEX, which we worked on but is not ours. A part has one world, never two.
 - **No gradient text, no coloured shadows, no glow** except the lit keys at night.
 - **The logo is never drawn again.** The bar hides its wordmark on scroll. Over a light part of the page the word is dark
   and the wave has the deeper purple `#5c00c1`, as in the logo file for white ground.

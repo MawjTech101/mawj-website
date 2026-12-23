@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
       // Both apps have pages of their own.
       { source: "/portfolio/plant-ai", destination: "/plantai", permanent: true },
       { source: "/portfolio/native", destination: "/native", permanent: true },
+      // snowLEX has a part of the home page.
+      { source: "/portfolio/snowlex", destination: "/#snowlex", permanent: false },
 
       // Hidden, see archive/README.md. Not permanent: browsers would remember it after the pages come back.
       { source: "/portfolio/:path*", destination: "/", permanent: false },

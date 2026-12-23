@@ -1,9 +1,10 @@
 import { mixColour, mixTones, type Colour, type Tones } from "./colour";
-import { BULGUR, FOODS, HEALTHY, ILL, QUINOA, SHAKSHUKA, type ShapeName } from "./shapes";
+import { BULGUR, FOODS, FROST, HEALTHY, ILL, QUINOA, SHAKSHUKA, SNOWLEX, THAW, type ShapeName } from "./shapes";
 
 /**
  * The storyboard. A section of a page names a shot with data-shot, and the camera, the light, the colours and the shape
- * of the sea blend from one to the next with the scroll. The home page is one day at sea, from dawn to the next sunrise.
+ * of the sea blend from one to the next with the scroll. The home page is one day at sea, from dawn to the next sunrise,
+ * with snow in the afternoon.
  */
 
 export type Vec3 = readonly [number, number, number];
@@ -170,6 +171,28 @@ const NOON = shot(DAWN, calm, SHAPE_STAGE, GRAIN_PALE, {
   shape: "pan",
 });
 
+/** Fresh snow on every key. */
+const SNOW = shot(DAWN, calm, SHAPE_STAGE, {
+  cam: [0, 9.6, 37],
+  look: [0, 7.8, -4],
+  skyTop: "#5fb4dc",
+  skyLow: "#dff4fc",
+  sun: [0.7, 0.5, 0.5, 0.45],
+  sunColor: "#ffffff",
+  deep: "#3f93b4",
+  body: "#cdeef4",
+  light: "#f3ffff",
+  foam: "#ffffff",
+  accent: "#12bedc",
+  glow: "#8fe0f2",
+  // The studio that the keys reflect is purple, so the snow gets more sun and less of it.
+  lightColor: "#fbffff",
+  lightDir: [-0.45, 0.7, 0.9],
+  lightPower: 3,
+  envPower: 0.5,
+  shape: "snow",
+});
+
 const NIGHT = shot(DAWN, calm, {
   cam: [0, 13, 30],
   look: [0, 6.4, 2],
@@ -313,6 +336,14 @@ export const SHOTS: Record<string, (p: number, steps: number) => Shot> = {
   table: () => shot(NOON, GRAIN_GOLD, { spin: -0.1 }),
   foods: (p, steps) => shot(NOON, GRAIN_GOLD, { spin: lerp(-0.25, 0.25, p), tones: foodAt(p, steps) }),
 
+  // The snowflake of snowLEX turns upright while the snow comes down, and its colour reaches the tips with the answer.
+  snow: (p) =>
+    shot(SNOW, {
+      spin: lerp(-0.34, 0.26, p),
+      bend: ramp(p, 0, 0.9),
+      tones: p < 0.5 ? mixTones(FROST, THAW, ramp(p, 0.27, 0.4)) : mixTones(THAW, SNOWLEX, ramp(p, 0.6, 0.73)),
+    }),
+
   night: () => NIGHT,
   process: () => NIGHT_CLOSE,
   // One lit Escape key, close enough to press.
@@ -348,6 +379,7 @@ export const PORTRAIT: Record<string, Override> = {
   pan: { cam: [0, 10.5, 53], look: [0, 15, -4], shift: 0, rise: 0, fov: 42 },
   table: { cam: [0, 12, 66], look: [0, 22.8, -4], shift: 0, rise: 0, fov: 42 },
   foods: { cam: [0, 10.5, 53], look: [0, 15, -4], shift: 0, rise: 0, fov: 42 },
+  snow: { cam: [0, 10.5, 56], look: [0, 16, -4], shift: 0, rise: 0, fov: 42 },
   night: TALL_NIGHT,
   process: TALL_NIGHT,
   lost: { cam: [-7.5, 15, 27], look: [-6.4, 10.4, 2], shift: 0, fov: 40, boardTurn: 0.12 },

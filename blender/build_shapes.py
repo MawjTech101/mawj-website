@@ -10,6 +10,7 @@ reads the result as int16: x y z scale | qx qy qz qw | tone, 9 values per key.
 import json
 import math
 import os
+import random
 import struct
 import sys
 
@@ -461,6 +462,92 @@ def build_handle(length=6.4, pitch=0.46, angle=math.radians(38)):
     return seats
 
 
+# ------------------------------------------------------------------ snowLEX
+# The mark of snowLEX, measured in the pixels of its own file (522 x 522) from the middle: two squares, and one arm that
+# comes back eight times.
+MARK = 0.043  # one pixel of the mark, in key pitches
+FLAKE_AT = 8.8
+FLAKE_TURN = math.radians(-30)  # how far it still has to turn when it comes in
+SQUARE = [(-43, -43), (43, -43), (43, 43), (-43, 43)]
+ARM = [((0, 60), (0, 137), DEEP), ((0, 137), (0, 157), ACCENT)]
+ARM += [((0, 137), (x * 31, 167), ACCENT) for x in (-1, 1)]
+ARM += [((x * 20.5, 154), (x * 20.5, 107), DEEP) for x in (-1, 1)]
+NODES = [((0, 166), EXTRA), ((-37, 173), EXTRA), ((37, 173), EXTRA), ((-20.5, 97), EXTRA_2), ((20.5, 97), EXTRA_2)]
+BAR_KEY, BAR_PITCH = 0.42, 0.37
+NODE_R, NODE_KEY, NODE_KEYS = 0.41, 0.31, 9
+FLOCKS, FALL = 330, 13.0
+CAMERA_AT = 41  # how far the camera is from the flake, see shots.ts
+
+
+def on_flake(x, y, turn, lift=0.0):
+    a = math.radians(turn)
+    return Vector(((x * math.cos(a) - y * math.sin(a)) * MARK, lift, (x * math.sin(a) + y * math.cos(a)) * MARK))
+
+
+def bar(a, b, tone):
+    """A straight line of the mark: four rows of keys around it."""
+    d = (b - a).normalized()
+    count = max(2, round((b - a).length / BAR_PITCH) + 1)
+    seats = []
+    for i in range(count):
+        for out in (Vector((0, -1, 0)), Vector((0, 1, 0)), d.cross(Vector((0, 1, 0))), Vector((0, 1, 0)).cross(d)):
+            rot = Matrix((d.cross(out).normalized(), d, out)).transposed().to_quaternion()
+            seats.append((a.lerp(b, i / (count - 1)) + out * 0.04, BAR_KEY, rot, tone))
+    return seats
+
+
+def node(at, tone):
+    """The open circle at the end of a line."""
+    seats = []
+    for i in range(NODE_KEYS):
+        a = 2 * math.pi * i / NODE_KEYS
+        away = Vector((math.cos(a), 0, math.sin(a)))
+        for out, r in ((Vector((0, -1, 0)), NODE_R), (Vector((0, 1, 0)), NODE_R), (away, NODE_R + 0.03)):
+            along = Vector((-math.sin(a), 0, math.cos(a)))
+            y = along if out is away else away
+            rot = Matrix((y.cross(out).normalized(), y, out)).transposed().to_quaternion()
+            seats.append((at + away * r + out * (0.0 if out is away else 0.05), NODE_KEY, rot, tone))
+    return seats
+
+
+def build_flake():
+    seats = []
+    for turn in (0, 45):
+        corners = [on_flake(x, y, turn) for x, y in SQUARE]
+        for a, b in zip(corners, corners[1:] + corners[:1]):
+            seats += bar(a, b, BODY)
+    for turn in range(0, 360, 45):
+        for a, b, tone in ARM:
+            seats += bar(on_flake(*a, turn), on_flake(*b, turn), tone)
+        for at, tone in NODES:
+            seats += node(on_flake(*at, turn), tone)
+    return seats
+
+
+def build_snow():
+    """Two poses: the flake turns upright while the snow around it falls into the sea."""
+    dice = random.Random(8)
+    flake = build_flake()
+    spin = Quaternion((0, 1, 0), FLAKE_TURN)
+    middle = Vector((0, 0, FLAKE_AT))
+    high = [(spin @ c + middle, s, spin @ q, tone) for c, s, q, tone in flake]
+    low = [(c + middle, s, q, tone) for c, s, q, tone in flake]
+    while len(high) < len(flake) + FLOCKS:
+        deep = dice.uniform(-9, 12)
+        # What is nearer to the camera looks further out, and no snow may come down behind the text on the left.
+        at = Vector((dice.uniform(-11, 15) * (1 + deep / CAMERA_AT), deep, dice.uniform(1.5, 23.5)))
+        if abs(at.y) < 1.2 and (at - middle).length < 9.5:
+            continue
+        size = dice.uniform(0.16, 0.46)
+        turns = [Quaternion([dice.gauss(0, 1) for _ in range(4)]).normalized() for _ in range(2)]
+        if turns[0].dot(turns[1]) < 0:
+            turns[1].negate()
+        drift = Vector((dice.uniform(-1.6, 1.6), 0, -FALL * dice.uniform(0.75, 1.15)))
+        high.append((at, size, turns[0], LIGHT))
+        low.append((at + drift, size, turns[1], LIGHT))
+    return high, low
+
+
 def wanted(name):
     return ONLY in (None, name)
 
@@ -478,6 +565,10 @@ if wanted("plant"):
     export("thirst", dry, manifest, order)
 if wanted("pan"):
     export("pan", build_pan(), manifest)
+if wanted("snow"):
+    high, low = build_snow()
+    order = export("snow", high, manifest)
+    export("snowfall", low, manifest, order)
 with open(MANIFEST, "w") as f:
     json.dump({"range": POS_RANGE, "scaleRange": SCALE_RANGE, "counts": manifest}, f)
 print("done", manifest)

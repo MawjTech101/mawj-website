@@ -91,6 +91,14 @@ export const FIELDS = {
         ],
       },
       {
+        title: "snowLEX",
+        entries: [
+          { each: "snowlex.steps", fields: step },
+          ["snowlex.note", "Below the steps"],
+          ["snowlex.more", "Link"],
+        ],
+      },
+      {
         title: "The end",
         entries: [
           ["end.text", "Above the button", "mid"],

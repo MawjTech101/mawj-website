@@ -2,6 +2,7 @@ import type { SharedContent } from "@/content/shared";
 
 export const SITE_URL = "https://www.mawjtech.com";
 export const NATIVE_URL = "https://native.mawjtech.com";
+export const SNOWLEX_URL = "https://snowlex.eu";
 export const EMAIL = "support@mawjtech.com";
 
 /** The pages in the menu. Their names are in content/shared.ts. */

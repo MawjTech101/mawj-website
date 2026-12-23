@@ -10,6 +10,7 @@ import { Rail } from "@/components/site/Rail";
 import { to, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
 import { KIND_WORDS } from "@/lib/services";
+import { SNOWLEX_URL } from "@/lib/site";
 import { contentOf } from "@/lib/website";
 import "@/styles/pieces.css";
 import "@/styles/home.css";
@@ -23,12 +24,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   return pageMeta({ lang, path: "/", title, description, alone: true });
 }
 
-/** One day at sea: dawn, a green morning, noon over grain, night, and the next sunrise. */
+/** One day at sea: dawn, a green morning, noon over grain, snow, night, and the next sunrise. */
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = (await params) as { lang: Lang };
   const [t, { kinds }] = await Promise.all([contentOf("home", lang), contentOf("services", lang)]);
   const [meaning, ...people] = t.statement;
-  const { plant, native } = t;
+  const { plant, native, snowlex } = t;
 
   return (
     <>
@@ -116,6 +117,29 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </p>
           </div>
           <Pieces name="log" alt={native.steps[2].alt} style={during(2, 3)} />
+        </div>
+      </Chapter>
+
+      <Chapter shot="snow" ground="light" length={4} id="snowlex" className="snowlex" labelledBy="snowlex-title">
+        <div className="side">
+          <h2 id="snowlex-title" className="snowlex-logo" dir="ltr">
+            <Image src="/snowlex/mark.webp" alt="" width={160} height={160} />
+            snowLEX
+          </h2>
+          <ol className="steps">
+            {snowlex.steps.map((step, i) => (
+              <li key={i} style={during(i, snowlex.steps.length)}>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <Rail label={`snowLEX: ${t.steps}`} steps={snowlex.steps.map(({ name }) => name)} />
+          <p className="slip">
+            {snowlex.note}{" "}
+            <a className="text-link" href={SNOWLEX_URL}>
+              {snowlex.more}
+            </a>
+          </p>
         </div>
       </Chapter>
 

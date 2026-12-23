@@ -76,6 +76,10 @@ html:not(.js) .site [data-shot] {
   --without: linear-gradient(#ffe09a, #fffaf0);
 }
 
+.chapter[data-shot="snow"] {
+  --without: linear-gradient(#5fb4dc, #dff4fc);
+}
+
 [data-shot="grove"] {
   --without: linear-gradient(#022a1d, #0a5c40);
 }
