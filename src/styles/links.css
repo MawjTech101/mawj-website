@@ -1,47 +1,197 @@
-/* The page for the link in a profile: every link is a key. */
+/* The page for the link in a profile. One column, no menu, no footer. */
 
-/* More links than a phone is high: the page scrolls on, it does not cut them off. */
-.motion main .chapter:last-child:has(.lk) {
-  --under: 0px;
-  height: auto;
+.site:has(.lk) > :is(.bar, .foot) {
+  display: none;
 }
 
-.motion .chapter:has(.lk) > .chapter-pin {
+.lk {
   position: relative;
-  height: auto;
-  overflow: visible;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 64px 20px 32px;
+  background: #efe6fb;
+  color: var(--ink);
 }
 
-.lk :is(.lk-apps, .lk-places) {
+/* The sea stays where it is while the links pass over it. The wave breaks next to the name, never behind it. */
+.lk .lk-sea {
+  position: fixed !important;
+  right: auto !important;
+  width: 140% !important;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .lk .lk-sea {
+    width: 100% !important;
+    object-position: 26% 50%;
+  }
+}
+
+.lk-in {
+  position: relative;
   display: grid;
-  gap: 20px 14px;
-  width: min(100%, 440px);
+  justify-items: center;
+  width: min(100%, 460px);
+  margin-inline: auto;
+  text-align: center;
 }
 
-.lk-apps {
-  margin-top: 32px;
+.site .button.key.lk-lang {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  inset-inline-end: 18px;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 17px;
 }
 
-.lk-places {
-  grid-template-columns: 1fr 1fr;
+.lk-mark {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 8px 0 #bfa5e6;
+}
+
+.lk-mark svg {
+  width: 62px;
+}
+
+.lk h1 {
   margin-top: 26px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.site .lk .button.key {
+.lk-in > p {
+  margin-top: 4px;
+  font-size: 18px;
+}
+
+.lk-links {
+  display: grid;
+  gap: 19px;
   width: 100%;
+  margin-top: 28px;
+  list-style: none;
 }
 
-.site .lk-apps .button.key {
-  flex-direction: column;
-  align-items: flex-start;
-  min-height: 84px;
-  padding-block: 12px 14px;
-  font-size: 24px;
+/* The picture at the side, the words in the middle of the key. */
+.site .lk-links .button.key {
+  display: grid;
+  grid-template-columns: 56px 1fr 36px;
+  width: 100%;
+  min-height: 76px;
+  padding: 10px;
+  border-radius: 18px;
+}
+
+.lk-words {
+  display: grid;
   line-height: 1.25;
 }
 
-.lk-apps small {
-  font-size: 16px;
+.lk-words strong {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.lk-words small {
+  font-size: 14.5px;
   font-weight: 500;
   letter-spacing: 0;
+}
+
+.lk-picture {
+  display: flex;
+  place-content: center;
+  align-items: center;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f0e7fb;
+}
+
+.lk-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lk-picture svg {
+  width: 38px;
+}
+
+.lk-picture[data-of="native"] {
+  background: var(--market);
+}
+
+.lk-picture[data-of="native"] img {
+  width: 44px;
+  height: auto;
+}
+
+.lk-picture[data-of="snowlex"] {
+  background: #e4f3fa;
+}
+
+.lk-picture[data-of="snowlex"] img {
+  width: 42px;
+  height: 42px;
+}
+
+.lk-picture[data-of="about"] img {
+  width: 50%;
+}
+
+.lk-places {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 34px;
+  list-style: none;
+}
+
+.lk-places :is(a, span) {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 0 #bfa5e6;
+  color: var(--ink);
+}
+
+/* Not there yet. */
+.lk-places span {
+  background: rgb(255 255 255 / 0.66);
+  box-shadow: none;
+  color: rgb(33 6 71 / 0.6);
+}
+
+.lk-home {
+  margin-top: 26px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.82);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.lk :is(a):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
 }

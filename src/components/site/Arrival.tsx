@@ -11,7 +11,7 @@ let wentToStore = false;
 const wayOfLoading = () => performance.getEntriesByType("navigation").map((entry) => (entry as PerformanceNavigationTiming).type)[0];
 
 function onClick(event: MouseEvent) {
-  const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-store], a.bar-lang");
+  const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-store], a[hreflang]");
   if (!link || !from) return;
   if (!link.matches("[data-store]")) {
     // The other language is a document of its own, which has to learn it again.

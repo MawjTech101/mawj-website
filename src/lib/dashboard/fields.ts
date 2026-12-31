@@ -408,20 +408,20 @@ export const FIELDS = {
         ],
       },
       {
-        title: "Your apps. One shows as soon as its address begins with https:// or /",
+        title: "Your links. One shows as soon as its address begins with https:// or /",
         entries: [
           {
-            each: "apps",
+            each: "links",
             fields: [
-              ["name", "App {n}", "mid"],
-              ["text", "App {n}, below its name"],
-              ["address", "App {n}, address"],
+              ["name", "Link {n}", "mid"],
+              ["text", "Link {n}, below its name"],
+              ["address", "Link {n}, address"],
             ],
           },
         ],
       },
       {
-        title: "Where people find you. The same rule",
+        title: "Where people find you. The icon wakes up as soon as it has an address",
         entries: [
           {
             each: "places",
@@ -430,6 +430,8 @@ export const FIELDS = {
               ["address", "Place {n}, address"],
             ],
           },
+          ["soon", "Read out for an icon that sleeps"],
+          ["home", "The way to the website, at the bottom"],
         ],
       },
     ],

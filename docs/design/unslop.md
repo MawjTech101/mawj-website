@@ -37,6 +37,8 @@ decided by the owner: the cinematic way of codeway.co, with our own identity.
   every bit of scroll, and the end of a part can be seen coming. A step can be tapped.
 - **Pieces, not phones.** An app shows itself in pieces: the photo, the marker, the list, the reminder (`Scene.tsx`), or
   on a plate. A whole screen only where the whole day is the point.
+- **The page for links** (`/links`) is the one link of our profiles: a column of keys over a still picture of the sea, without the
+  menu, the footer and the 3D sea, so that it opens at once inside Instagram. A place without an address is an icon asleep.
 - **Joining the test.** A sheet of cream paper. Two sleeping phones, told apart by their cameras and not by the logos of
   others. The one that is chosen wakes up with the app on it, and only then the address is asked for.
 - **The dashboard** (`/admin`) begins every page in the night, with the first thing to know above the water, said in a
