@@ -11,11 +11,10 @@ import { contentOf } from "@/lib/website";
 import "@/styles/links.css";
 
 /** The picture of a link. One that is new in the dashboard gets our wave. */
-const PICTURES: Record<string, { name: string; src: string[] }> = {
-  "/plantai": { name: "plantai", src: ["/plantai/icon.webp"] },
-  "/native": { name: "native", src: ["/native/logo.webp"] },
-  "https://snowlex.eu": { name: "snowlex", src: ["/snowlex/mark.webp"] },
-  "/about": { name: "about", src: ["/about/mohammad-soqar.webp", "/about/sham-alahmad.webp"] },
+const PICTURES: Record<string, { name: string; src: string }> = {
+  "/plantai": { name: "plantai", src: "/plantai/icon.webp" },
+  "/native": { name: "native", src: "/native/logo.webp" },
+  "https://snowlex.eu": { name: "snowlex", src: "/snowlex/mark.webp" },
 };
 
 const OTHER = { en: { name: "العربية", short: "ع" }, ar: { name: "English", short: "EN" } };
@@ -30,7 +29,7 @@ function Picture({ address }: { address: string }) {
   const picture = PICTURES[address];
   return (
     <span className="lk-picture" data-of={picture?.name}>
-      {picture ? picture.src.map((src) => <Image key={src} src={src} alt="" width={112} height={112} sizes="56px" />) : <LogoWave />}
+      {picture ? <Image src={picture.src} alt="" width={112} height={112} sizes="56px" /> : <LogoWave />}
     </span>
   );
 }

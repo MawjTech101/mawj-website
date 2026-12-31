@@ -13,7 +13,6 @@
 | `public/native/plate-soup` | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Lentil_Soup_-_Schnitzel_%26_Co._2026-05-16.jpg) |
 | `public/native/plate-quinoa` | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Bolivian_tricolor_quinoa_(1).jpg) |
 | `public/native/plate-bulgur` | Public domain, made lighter | [Commons](https://commons.wikimedia.org/wiki/File:Bulgur.JPG) |
-| `public/about` | Mohammad and Sham | Their own photos, cropped. The originals are in `archive` |
 | `public/wave-cut.svg` | The upper line of the Mawj logo, as an edge for pictures | Taken from `public/logo.svg`, see `.wave-cut` in `src/styles/cards.css` |
 
 CC0 and public domain need no credit. This list is there so that nobody has to look for the source again.

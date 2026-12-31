@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Built } from "@/components/site/Built";
 import { Chapter } from "@/components/site/Chapter";
@@ -41,8 +40,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         <div className="land-in">
           <ul className="ab-people">
             {t.people.map((person) => (
-              <li key={person.photo}>
-                <Image className="wave-cut" src={person.photo} alt={person.alt} width={760} height={760} loading="eager" sizes="(max-width: 760px) 100vw, 560px" />
+              <li key={person.name}>
                 <h2>{person.name}</h2>
                 <p className="ab-role">{person.role}</p>
                 <p>{person.text}</p>

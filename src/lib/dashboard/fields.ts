@@ -322,7 +322,7 @@ export const FIELDS = {
         ],
       },
     ],
-    unseen: [...FOR_GOOGLE, { each: "people", fields: [["alt", "Photo of person {n}"]] }],
+    unseen: FOR_GOOGLE,
   },
   contact: {
     name: "Contact",

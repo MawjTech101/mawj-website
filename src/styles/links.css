@@ -149,10 +149,6 @@
   height: 42px;
 }
 
-.lk-picture[data-of="about"] img {
-  width: 50%;
-}
-
 .lk-places {
   display: flex;
   flex-wrap: wrap;
