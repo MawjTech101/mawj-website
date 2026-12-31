@@ -50,7 +50,7 @@ interface HomeContent {
 export const HOME: Both<HomeContent> = {
   en: {
     title: "Mawj, a small studio in Istanbul that makes its own apps",
-    description: "Two engineers and their own apps: Plant AI, which you can test now, and Native. They build for others, too.",
+    description: "Two engineers and their own apps: Plant AI, out now for iPhone, and Native. They build for others, too.",
     opening: "Every wave starts small.",
     headline: { before: "We make", accent: "our own", after: "apps" },
     below: "Two people in Istanbul. Two apps, and room for yours.",
@@ -74,7 +74,7 @@ export const HOME: Both<HomeContent> = {
       ],
       premium: "Part of Premium",
       more: "More about Plant AI",
-      status: "The app is finished, and its test on Android is running.",
+      status: "Plant AI is out now for iPhone. On Android its test is running.",
     },
     native: {
       steps: [
@@ -121,12 +121,12 @@ export const HOME: Both<HomeContent> = {
       photoAlt: "The real glove on a hand: black cloth, red sensors along two fingers, and a box with the electronics on the wrist",
     },
     end: {
-      text: "Ours starts with a test. Plant AI is looking for the first people to try it.",
+      text: "Ours starts with a plant. Take a photo of yours.",
     },
   },
   ar: {
     title: "موج، استوديو صغير في إسطنبول يصنع تطبيقاته بنفسه",
-    description: "مهندسان وتطبيقاتهما: Plant AI الذي يمكنك اختباره الآن، وNative. ويبنيان للآخرين أيضًا.",
+    description: "مهندسان وتطبيقاتهما: Plant AI المتاح الآن على iPhone، وNative. ويبنيان للآخرين أيضًا.",
     opening: "كل موجة تبدأ صغيرة.",
     headline: { before: "نصنع", accent: "تطبيقاتنا", after: "بأنفسنا" },
     below: "شخصان في إسطنبول. تطبيقان، ومكان لتطبيقك.",
@@ -150,7 +150,7 @@ export const HOME: Both<HomeContent> = {
       ],
       premium: "ضمن Premium",
       more: "المزيد عن Plant AI",
-      status: "التطبيق جاهز، واختباره على أندرويد جارٍ الآن.",
+      status: "Plant AI متاح الآن على iPhone، واختباره على أندرويد جارٍ.",
     },
     native: {
       steps: [
@@ -197,7 +197,7 @@ export const HOME: Both<HomeContent> = {
       photoAlt: "القفاز الحقيقي على يد: قماش أسود، ومستشعرات حمراء على إصبعين، وعلبة فيها الإلكترونيات على المعصم",
     },
     end: {
-      text: "وموجتنا تبدأ باختبار: يبحث Plant AI عن أول من يجربه.",
+      text: "وموجتنا تبدأ بنبتة. التقط صورة لنبتتك.",
     },
   },
 };

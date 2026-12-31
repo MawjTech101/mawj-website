@@ -6,6 +6,7 @@ import type { JoinContent } from "@/content/join";
 import { to, type Lang } from "@/lib/lang";
 import { joinTest } from "@/lib/plantai";
 import { EMAIL, mailto } from "@/lib/site";
+import { APP_STORE_URL } from "@/lib/source";
 import { PLATFORMS, isAddress, type Platform } from "@/lib/testers";
 
 type Problem = "empty" | "invalid" | "busy" | "failed";
@@ -25,6 +26,8 @@ export const SUBJECT = "Join the test";
 interface JoinFormProps {
   lang: Lang;
   t: JoinContent;
+  /** The words on the button to the App Store. */
+  store: string;
   /** Not on a page that has its own headline. */
   title?: string;
   onDone?: () => void;
@@ -33,7 +36,7 @@ interface JoinFormProps {
 }
 
 /** First the phone, then the address. The same form is in the panel and on /plantai/test. */
-export function JoinForm({ lang, t, title, onDone, children }: JoinFormProps) {
+export function JoinForm({ lang, t, store, title, onDone, children }: JoinFormProps) {
   const id = useId();
   const [platform, setPlatform] = useState<Platform>();
   const [email, setEmail] = useState("");
@@ -54,7 +57,7 @@ export function JoinForm({ lang, t, title, onDone, children }: JoinFormProps) {
 
   const send = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!platform || isSending) return;
+    if (platform !== "android" || isSending) return;
     const address = email.trim();
     if (!address) return refuse("empty");
     if (!isAddress(address)) return refuse("invalid");
@@ -71,7 +74,7 @@ export function JoinForm({ lang, t, title, onDone, children }: JoinFormProps) {
   };
 
   if (isDone && platform) {
-    const words = t.phones[platform].thanks;
+    const words = t.thanks;
     return (
       <div className="jn jn-thanks">
         <Phone platform={platform} />
@@ -104,7 +107,13 @@ export function JoinForm({ lang, t, title, onDone, children }: JoinFormProps) {
       </fieldset>
 
       <div className="jn-fold" data-open={platform ? "" : undefined} inert={!platform}>
-        <div className="jn-rest">
+        <div className="jn-rest" hidden={platform !== "iphone"}>
+          <p className="jn-hint">{t.phones.iphone.hint}</p>
+          <a className="button" href={APP_STORE_URL} data-store="">
+            {store}
+          </a>
+        </div>
+        <div className="jn-rest" hidden={platform === "iphone"}>
           <label className="jn-label" htmlFor={`${id}-email`}>
             {t.email}
           </label>
@@ -128,7 +137,7 @@ export function JoinForm({ lang, t, title, onDone, children }: JoinFormProps) {
             aria-describedby={`${id}-hint ${id}-problem`}
           />
           <p id={`${id}-hint`} className="jn-hint">
-            {t.phones[platform ?? "android"].hint}
+            {t.phones.android.hint}
           </p>
           <p id={`${id}-problem`} className="jn-problem" role="alert">
             {problem && t.problems[problem]}

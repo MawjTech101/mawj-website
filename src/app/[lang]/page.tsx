@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { JoinLink } from "@/components/join/JoinLink";
 import { Chapter, during } from "@/components/site/Chapter";
 import { End } from "@/components/site/End";
 import { Fingers } from "@/components/site/Fingers";
 import { Lit } from "@/components/site/Lit";
 import { Pieces, type PiecesName } from "@/components/site/Pieces";
 import { Rail } from "@/components/site/Rail";
+import { StoreLink } from "@/components/site/StoreLink";
 import { to, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/meta";
 import { KIND_WORDS } from "@/lib/services";
@@ -191,7 +191,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       </Chapter>
 
       <End lang={lang} id="test" title={t.opening} text={t.end.text} status={plant.status}>
-        <JoinLink lang={lang} className="button key" onEnter />
+        <StoreLink lang={lang} className="button key" onEnter />
       </End>
     </>
   );

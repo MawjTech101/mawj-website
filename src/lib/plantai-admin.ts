@@ -1,4 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { readArrivals, type Arrivals } from "./dashboard/overview/arrivals";
+import { ServerError } from "./dashboard/server";
 import { PLANTAI_KEY, PLANTAI_URL } from "./plantai";
 import { readTesters, type Status, type Tester } from "./testers";
 
@@ -53,6 +55,13 @@ export async function loadTesters(): Promise<Result<Tester[]>> {
       return { ok: false, trouble: "failed" };
     }
   }
+}
+
+/** Where people come from. Throws, as every other number of the overview does. */
+export async function loadArrivals(): Promise<{ answer: Arrivals[]; readAt: Date }> {
+  const { data, error, status } = await plantAi().rpc("website_arrivals");
+  if (error) throw new ServerError(status === 401 ? "unauthenticated" : `http_${status}`);
+  return { answer: readArrivals(data), readAt: new Date() };
 }
 
 /** The value is false when somebody else has deleted the entry in the meantime. */

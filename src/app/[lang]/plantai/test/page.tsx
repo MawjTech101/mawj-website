@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/plantai/te
 /** The sign-up for the test with an address of its own, for links from elsewhere. */
 export default async function JoinPage({ params }: PageProps<"/[lang]/plantai/test">) {
   const { lang } = (await params) as { lang: Lang };
-  const t = await contentOf("join", lang);
+  const [t, { store }] = await Promise.all([contentOf("join", lang), contentOf("plantai", lang)]);
 
   return (
     <section className="pa-hero" data-ground="dark">
@@ -33,7 +33,7 @@ export default async function JoinPage({ params }: PageProps<"/[lang]/plantai/te
               {t.page.noScript} <a href={mailto("Join the test")}>{EMAIL}</a>
             </p>
           </noscript>
-          <JoinForm lang={lang} t={t}>
+          <JoinForm lang={lang} t={t} store={store}>
             <Link className="button" href={to(lang, "/plantai")}>
               {t.back}
             </Link>

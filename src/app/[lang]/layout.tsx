@@ -3,6 +3,7 @@ import { Space_Grotesk, Tajawal } from "next/font/google";
 import { notFound } from "next/navigation";
 import { JoinDialog } from "@/components/join/JoinDialog";
 import { OceanCanvas } from "@/components/ocean/OceanCanvas";
+import { Arrival } from "@/components/site/Arrival";
 import { Bar } from "@/components/site/Bar";
 import { BEFORE_PAINT, Follow } from "@/components/site/Follow";
 import { Footer } from "@/components/site/Footer";
@@ -53,7 +54,7 @@ const SKIP = { en: "Skip to the content", ar: "انتقل إلى المحتوى"
 export default async function SiteLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
-  const [shared, join] = await Promise.all([contentOf("shared", lang), contentOf("join", lang)]);
+  const [shared, join, { store }] = await Promise.all([contentOf("shared", lang), contentOf("join", lang), contentOf("plantai", lang)]);
   const nav = (await sitePosts()).length > 0 ? [...NAV, BLOG_NAV] : NAV;
 
   return (
@@ -67,8 +68,9 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
         <Bar lang={lang} nav={nav} t={shared} />
         <main id="main">{children}</main>
         <Footer lang={lang} nav={nav} t={shared} />
-        <JoinDialog lang={lang} t={join} />
+        <JoinDialog lang={lang} t={join} store={store} />
         <Follow />
+        <Arrival />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ORGANIZATION }} />
       </body>
     </html>

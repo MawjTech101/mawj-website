@@ -11,7 +11,7 @@ const isPlain = (event: MouseEvent) =>
   event.button === 0 && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
 
 /** One panel for the whole website. Every link with data-join opens it. */
-export function JoinDialog({ lang, t }: { lang: Lang; t: JoinContent }) {
+export function JoinDialog({ lang, t, store }: { lang: Lang; t: JoinContent; store: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const isDone = useRef(false);
   const [round, setRound] = useState(0);
@@ -47,7 +47,7 @@ export function JoinDialog({ lang, t }: { lang: Lang; t: JoinContent }) {
       }}
     >
       <div className="join-in">
-        <JoinForm key={round} lang={lang} t={t} title={t.title} onDone={() => (isDone.current = true)}>
+        <JoinForm key={round} lang={lang} t={t} store={store} title={t.title} onDone={() => (isDone.current = true)}>
           <button type="button" className="button" onClick={close}>
             {t.close}
           </button>

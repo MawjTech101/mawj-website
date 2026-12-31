@@ -134,8 +134,8 @@ export const FIELDS = {
         entries: [
           ["headline", "Headline", "big"],
           ["intro", "Below it", "mid"],
+          ["store", "Button to the App Store, on every page"],
           ["status", "Below the button"],
-          ["appLanguage", "About the language of the app"],
         ],
       },
       {
@@ -355,7 +355,7 @@ export const FIELDS = {
           ["phones.iphone.when", "Second phone, since when"],
           ["email", "Above the address"],
           ["phones.android.hint", "Below the address, Android"],
-          ["phones.iphone.hint", "Below the address, iPhone"],
+          ["phones.iphone.hint", "Above the button to the App Store"],
           ["send", "Button"],
           ["sending", "Button while it sends"],
           ["use", "Below the button"],
@@ -366,10 +366,8 @@ export const FIELDS = {
         title: "The thank-you",
         entries: [
           ["done", "Headline", "big"],
-          ["phones.android.thanks.before", "Android, before their address"],
-          ["phones.android.thanks.after", "Android, after it"],
-          ["phones.iphone.thanks.before", "iPhone, before their address"],
-          ["phones.iphone.thanks.after", "iPhone, after it"],
+          ["thanks.before", "Before their address"],
+          ["thanks.after", "After it"],
           ["close", "Button"],
           ["back", "Button on the page"],
         ],
@@ -397,6 +395,45 @@ export const FIELDS = {
       ["page.description", "Description for Google"],
       ["page.noScript", "For browsers without JavaScript"],
     ],
+  },
+  links: {
+    name: "Links",
+    path: "/links",
+    groups: [
+      {
+        title: "First screen",
+        entries: [
+          ["headline", "Headline", "big"],
+          ["text", "Below it", "mid"],
+        ],
+      },
+      {
+        title: "Your apps. One shows as soon as its address begins with https:// or /",
+        entries: [
+          {
+            each: "apps",
+            fields: [
+              ["name", "App {n}", "mid"],
+              ["text", "App {n}, below its name"],
+              ["address", "App {n}, address"],
+            ],
+          },
+        ],
+      },
+      {
+        title: "Where people find you. The same rule",
+        entries: [
+          {
+            each: "places",
+            fields: [
+              ["name", "Place {n}", "mid"],
+              ["address", "Place {n}, address"],
+            ],
+          },
+        ],
+      },
+    ],
+    unseen: FOR_GOOGLE,
   },
   blog: {
     name: "Blog",

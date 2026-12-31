@@ -3,7 +3,7 @@ import { LANGS, to, type Lang } from "@/lib/lang";
 import { LEGAL_NAV, NAV, SITE_URL } from "@/lib/site";
 import { sitePosts } from "@/lib/website";
 
-const PATHS = ["/", ...NAV.map((item) => item.path), "/plantai/test", ...LEGAL_NAV.map((item) => item.path)];
+const PATHS = ["/", ...NAV.map((item) => item.path), "/plantai/test", "/links", ...LEGAL_NAV.map((item) => item.path)];
 
 const address = (path: string) => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
 

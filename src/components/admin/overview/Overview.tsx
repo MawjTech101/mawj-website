@@ -6,6 +6,8 @@ import { Head } from "@/components/admin/Head";
 import { SecondStep } from "@/components/admin/SecondStep";
 import { Edge } from "@/components/site/Edge";
 import { createStatsApi } from "@/lib/dashboard/overview/stats-api";
+import { loadArrivals } from "@/lib/plantai-admin";
+import { From } from "./From";
 import { Milestones } from "./Milestones";
 import { Now } from "./Now";
 import { Problems } from "./Problems";
@@ -38,6 +40,7 @@ function Numbers({ onLook }: { onLook: (toLook: ToLook) => void }) {
   const numbers = useReading("numbers", api.numbers);
   const subscriptions = useReading("subscriptions", api.subscriptions);
   const problems = useReading("problems", api.problems);
+  const arrivals = useReading("arrivals", loadArrivals);
 
   const now = isConnected(numbers.reading) ? numbers.reading.answer : undefined;
   const open = isConnected(problems.reading) ? problems.reading.answer.length : 0;
@@ -50,6 +53,7 @@ function Numbers({ onLook }: { onLook: (toLook: ToLook) => void }) {
       <div className="ad-in ad-parts">
         <Milestones loaded={milestones} onShow={api.show} />
         <Now loaded={numbers} />
+        <From loaded={arrivals} />
       </div>
       <div className="ad-deep" data-ground="dark">
         <Edge />
