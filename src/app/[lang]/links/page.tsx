@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Chapter } from "@/components/site/Chapter";
-import { LANGS, to, type Lang } from "@/lib/lang";
+import { LINKS } from "@/content/links";
+import { LANGS, to, withoutLang, type Lang } from "@/lib/lang";
 import { readyLinks } from "@/lib/links";
 import { pageMeta } from "@/lib/meta";
 import { contentOf } from "@/lib/website";
@@ -17,9 +18,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/links">): 
 export default async function LinksPage({ params }: PageProps<"/[lang]/links">) {
   const { lang } = (await params) as { lang: Lang };
   const [t, other] = await Promise.all([lang, LANGS.find((one) => one !== lang)!].map((one) => contentOf("links", one)));
-  const apps = readyLinks(t.apps, other.apps);
-  const places = readyLinks(t.places, other.places);
-  const inside = (address: string) => (address.startsWith("/") ? to(lang, address) : address);
+  const apps = readyLinks(t.apps, other.apps, LINKS[lang].apps);
+  const places = readyLinks(t.places, other.places, LINKS[lang].places);
+  const inside = (address: string) => (address.startsWith("/") ? to(lang, withoutLang(address)) : address);
 
   return (
     <Chapter shot="contact" ground="dark" words={["MAWJ", "HELLO"]}>

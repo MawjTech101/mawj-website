@@ -1,5 +1,17 @@
 /* The page for the link in a profile: every link is a key. */
 
+/* More links than a phone is high: the page scrolls on, it does not cut them off. */
+.motion main .chapter:last-child:has(.lk) {
+  --under: 0px;
+  height: auto;
+}
+
+.motion .chapter:has(.lk) > .chapter-pin {
+  position: relative;
+  height: auto;
+  overflow: visible;
+}
+
 .lk :is(.lk-apps, .lk-places) {
   display: grid;
   gap: 20px 14px;

@@ -27,6 +27,19 @@ export function sourceOf(search: string): Source | null {
   return source ? { source, campaign: nameIn(params, "utm_campaign") } : null;
 }
 
+/** The mark of a way inside the website, from one language to the other. */
+const INSIDE = "inside";
+
+/** A page of ours that still knows where somebody came from. */
+export function withSource(path: string, { source, campaign }: Source): string {
+  return `${path}?${new URLSearchParams({ utm_source: source, utm_medium: INSIDE, ...(campaign && { utm_campaign: campaign }) })}`;
+}
+
+/** False for a page that was loaded again, for the way back, and for the way from one language to the other. */
+export function isNewVisit(search: string, wayOfLoading: string | undefined): boolean {
+  return wayOfLoading !== "reload" && wayOfLoading !== "back_forward" && new URLSearchParams(search).get("utm_medium") !== INSIDE;
+}
+
 /** The address of the store that tells Apple which of our links somebody came by. Apple allows 40 signs. */
 export function storeAddress(from: Source | null, provider = APPLE_PROVIDER): string {
   if (!from || !provider) return APP_STORE_URL;
