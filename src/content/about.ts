@@ -5,7 +5,7 @@ interface AboutContent {
   description: string;
   headline: { before: string; accent: string };
   intro: string;
-  people: { name: string; role: string; text: string; photo: string; alt: string }[];
+  people: { name: string; role: string; text: string }[];
   facts: { title: string; text: string }[];
   built: string;
   end: { title: string; text: string; action: string };
@@ -22,15 +22,11 @@ export const ABOUT: Both<AboutContent> = {
         name: "Mohammad Soqar",
         role: "Co-founder and lead engineer",
         text: "Builds the apps, for phones and for the web, and designs how they look and work.",
-        photo: "/about/mohammad-soqar.webp",
-        alt: "Mohammad Soqar, smiling, in front of a window with a pattern of sky",
       },
       {
         name: "Sham Alahmad",
         role: "Co-founder and AI engineer",
         text: "A computer engineer. Takes care of everything in our apps that has to do with AI.",
-        photo: "/about/sham-alahmad.webp",
-        alt: "Sham Alahmad, smiling, in a bright hall",
       },
     ],
     facts: [
@@ -51,15 +47,11 @@ export const ABOUT: Both<AboutContent> = {
         name: "محمد صقر",
         role: "شريك مؤسس ومهندس رئيسي",
         text: "يبني التطبيقات للهاتف والويب، ويصمم شكلها وطريقة عملها.",
-        photo: "/about/mohammad-soqar.webp",
-        alt: "محمد صقر مبتسمًا أمام نافذة عليها رسم للسماء",
       },
       {
         name: "شام الأحمد",
         role: "شريكة مؤسسة ومهندسة ذكاء اصطناعي",
         text: "مهندسة حاسوب، تتولى كل ما يتعلق بالذكاء الاصطناعي في تطبيقاتنا.",
-        photo: "/about/sham-alahmad.webp",
-        alt: "شام الأحمد مبتسمة في بهو مضيء",
       },
     ],
     facts: [

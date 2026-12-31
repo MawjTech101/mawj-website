@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LINKS } from "../src/content/links.ts";
-import { isLink, readyLinks } from "../src/lib/links.ts";
+import { isLink, placesOf, readyLinks } from "../src/lib/links.ts";
 
 test("links: a page of ours and an https address are links, nothing else is", () => {
   for (const address of ["/plantai", "/", "https://www.instagram.com/x/", "https://apps.apple.com/app/id1?ct=a&mt=8"]) assert.ok(isLink(address), address);
@@ -25,9 +25,15 @@ test("links: a link of the beginning keeps its own words", () => {
   assert.deepEqual(readyLinks(start, [{ name: "Plants", address: "/plantai" }], start), start);
 });
 
-test("links: at the beginning there is only Plant AI, and both languages have the same places", () => {
-  assert.deepEqual(readyLinks(LINKS.en.apps, LINKS.ar.apps, LINKS.en.apps).map(({ name }) => name), ["Plant AI"]);
-  assert.deepEqual(readyLinks(LINKS.en.places, LINKS.ar.places, LINKS.en.places), []);
-  assert.equal(LINKS.en.apps.length, LINKS.ar.apps.length);
+test("links: a place without an address stays, asleep", () => {
+  const own = [{ name: "Instagram", address: "Not yet" }, { name: "TikTok", address: "Not yet" }];
+  assert.deepEqual(placesOf(own, [{ address: "https://www.instagram.com/x" }]), [{ name: "Instagram", address: "https://www.instagram.com/x" }, { name: "TikTok", address: undefined }]);
+});
+
+test("links: both languages begin with the same links and places", () => {
+  const { en, ar } = LINKS;
+  assert.deepEqual(readyLinks(en.links, ar.links, en.links).map(({ address }) => address), ["/plantai", "/native", "https://snowlex.eu", "/about"]);
+  assert.deepEqual(readyLinks(ar.links, en.links, ar.links).map(({ address }) => address), ["/plantai", "/native", "https://snowlex.eu", "/about"]);
+  assert.equal(en.links.length, ar.links.length);
   assert.deepEqual(LINKS.en.places.map(({ name }) => name), LINKS.ar.places.map(({ name }) => name));
 });
