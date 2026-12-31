@@ -14,7 +14,7 @@ npm run build && npm test && npm run lint
 | `src/content` | All texts, in both languages, as they were made. `src/lib/dashboard/fields.ts` names them for the dashboard |
 | `content/plantai` | Privacy, terms and help of Plant AI, the same files as in the app |
 | `src/lib/website.ts` | What the owner writes in the dashboard, read from the database once a minute |
-| `src/app/[lang]` | The pages. English has no prefix, see `next.config.ts` |
+| `src/app/[lang]` | The pages. English has no prefix, see `src/lib/english.ts` |
 | `src/styles`, `src/components/site` | The design, see `docs/design/unslop.md` |
 | `src/components/ocean`, `public/ocean`, `blender` | The sea of keys behind the pages, what it loads, and the Blender scripts that make it |
 | `archive` | Hidden pages, see its README |
