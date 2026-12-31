@@ -9,6 +9,7 @@ import { End } from "@/components/site/End";
 import { LandFoot } from "@/components/site/LandFoot";
 import { Pieces } from "@/components/site/Pieces";
 import { Scene } from "@/components/site/Scene";
+import { StoreLink } from "@/components/site/StoreLink";
 import { TurnCard } from "@/components/site/TurnCard";
 import type { Feature } from "@/content/plantai";
 import { to, type Lang } from "@/lib/lang";
@@ -95,10 +96,11 @@ export default async function PlantAiPage({ params }: PageProps<"/[lang]/plantai
           <h1>{t.headline}</h1>
           <p className="lead">{t.intro}</p>
           <p className="keys">
-            <JoinLink lang={lang} className="button key" />
+            <StoreLink lang={lang} className="button key" />
+            <JoinLink lang={lang} className="button key key-paper" />
           </p>
           <p className="pa-status slip">
-            {t.status} {t.appLanguage}
+            {t.status}
           </p>
         </div>
         {/* The plant stands in the sea, these are the app's words about it. */}
@@ -161,7 +163,7 @@ export default async function PlantAiPage({ params }: PageProps<"/[lang]/plantai
       </section>
 
       <End lang={lang} id="test" title={t.end.title} text={t.end.text}>
-        <JoinLink lang={lang} className="button key" onEnter />
+        <StoreLink lang={lang} className="button key" onEnter />
       </End>
     </>
   );

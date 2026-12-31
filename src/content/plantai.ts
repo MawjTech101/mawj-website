@@ -13,6 +13,8 @@ interface PlantAiContent {
   description: string;
   headline: string;
   intro: string;
+  /** The button to the App Store, wherever it stands. */
+  store: string;
   status: string;
   heroAlt: string;
   free: { title: string; features: Feature[]; limits: string };
@@ -26,18 +28,17 @@ interface PlantAiContent {
     policy: string;
   };
   end: { title: string; text: string };
-  /** Only where the page is not in the language of the app. */
-  appLanguage?: string;
 }
 
 export const PLANT_AI: Both<PlantAiContent> = {
   en: {
     title: "Plant AI, the app that names your plant and reminds you to water it",
     description:
-      "Plant AI names a plant from a photo, plans its watering and reminds you. Its test on Android is running.",
+      "Plant AI names a plant from a photo, plans its watering and reminds you. Out now for iPhone.",
     headline: "Find out what it is, then keep it alive",
     intro: "Plant AI names a plant from a photo, plans its watering and reminds you.",
-    status: "The test on Android is running. The app is not in the stores for everybody yet.",
+    store: "Get it for iPhone",
+    status: "Free to start. On iPhone in English and Arabic.",
     heroAlt: "The marker 94% match, and the list of plants it could be: peacock plant, rattlesnake plant, zebra plant",
     free: {
       title: "What is free",
@@ -101,7 +102,7 @@ export const PLANT_AI: Both<PlantAiContent> = {
         data: {
           name: "Your data",
           title: "It doesn't sell your data",
-          text: "There are no ads either. You can use Plant AI as a guest, without a name and without an email address.",
+          text: "There are no ads either. You can delete your account and everything in it, right in the app.",
         },
         plants: {
           name: "Your plants",
@@ -112,16 +113,17 @@ export const PLANT_AI: Both<PlantAiContent> = {
       policy: "Read the Privacy Policy",
     },
     end: {
-      title: "Try it before everyone else",
+      title: "Go and ask yours",
       text: "All you need is a phone and a plant.",
     },
   },
   ar: {
     title: "Plant AI، تطبيق يسمّي نبتتك ويذكّرك بسقيها",
-    description: "يتعرف Plant AI على النبتة من صورة، ويضع خطة لسقيها ويذكّرك بها. اختباره على أندرويد جارٍ الآن.",
+    description: "يتعرف Plant AI على النبتة من صورة، ويضع خطة لسقيها ويذكّرك بها. متاح الآن على iPhone.",
     headline: "اعرف ما هي، ثم أبقِها حيّة",
     intro: "يتعرف Plant AI على النبتة من صورة، ويضع خطة لسقيها ويذكّرك بها.",
-    status: "الاختبار على أندرويد جارٍ الآن، والتطبيق ليس متاحًا للجميع في المتاجر بعد.",
+    store: "حمّله على iPhone",
+    status: "البداية مجانية. وعلى iPhone بالعربية والإنجليزية.",
     heroAlt: "علامة تطابق 94%، وقائمة النباتات المحتملة",
     free: {
       title: "المجاني",
@@ -180,7 +182,7 @@ export const PLANT_AI: Both<PlantAiContent> = {
         data: {
           name: "بياناتك",
           title: "لا يبيع بياناتك",
-          text: "ولا إعلانات فيه أيضًا. يمكنك استخدام Plant AI ضيفًا، بلا اسم وبلا بريد إلكتروني.",
+          text: "ولا إعلانات فيه أيضًا. ويمكنك حذف حسابك وكل ما فيه من داخل التطبيق.",
         },
         plants: {
           name: "نباتاتك",
@@ -191,9 +193,8 @@ export const PLANT_AI: Both<PlantAiContent> = {
       policy: "اقرأ سياسة الخصوصية",
     },
     end: {
-      title: "جرّبه قبل الجميع",
+      title: "اسأل نبتتك",
       text: "كل ما تحتاجه هاتف ونبتة.",
     },
-    appLanguage: "واجهة التطبيق بالإنجليزية.",
   },
 };

@@ -8,7 +8,8 @@ export interface JoinContent {
   title: string;
   page: { title: string; description: string; headline: string; text: string; noScript: string };
   phone: string;
-  phones: Record<Platform, { name: string; when: string; hint: string; thanks: { before: string; after: string } }>;
+  phones: Record<Platform, { name: string; when: string; hint: string }>;
+  thanks: { before: string; after: string };
   email: string;
   use: string;
   privacy: string;
@@ -23,7 +24,7 @@ export interface JoinContent {
 
 export const JOIN: Both<JoinContent> = {
   en: {
-    action: "Join the test",
+    action: "Join the Android test",
     title: "Test Plant AI",
     page: {
       title: "Join the test of Plant AI",
@@ -38,15 +39,14 @@ export const JOIN: Both<JoinContent> = {
         name: "Android",
         when: "Open now",
         hint: "Use the address of the Google account on your phone. The store needs it to let you in.",
-        thanks: { before: "Thank you. We add", after: "to the test and send you the link." },
       },
       iphone: {
         name: "iPhone",
-        when: "Soon",
-        hint: "The iPhone test is about to start. We write to you as soon as you can join.",
-        thanks: { before: "Thank you. We write to", after: "when the iPhone test is open." },
+        when: "Out now",
+        hint: "No test needed. Plant AI is in the App Store.",
       },
     },
+    thanks: { before: "Thank you. We add", after: "to the test and send you the link." },
     email: "Your email address",
     use: "We write to you about the test and use your address only for that.",
     privacy: "Privacy Policy",
@@ -64,7 +64,7 @@ export const JOIN: Both<JoinContent> = {
     back: "Back to Plant AI",
   },
   ar: {
-    action: "انضم إلى الاختبار",
+    action: "انضم إلى اختبار أندرويد",
     title: "جرّب Plant AI",
     page: {
       title: "انضم إلى اختبار Plant AI",
@@ -79,15 +79,14 @@ export const JOIN: Both<JoinContent> = {
         name: "أندرويد",
         when: "متاح الآن",
         hint: "استخدم عنوان حساب Google الموجود على هاتفك، فالمتجر يحتاجه ليسمح لك بالدخول.",
-        thanks: { before: "شكرًا لك. نضيف", after: "إلى الاختبار ونرسل إليك الرابط." },
       },
       iphone: {
         name: "iPhone",
-        when: "قريبًا",
-        hint: "يبدأ اختبار iPhone قريبًا. نكتب إليك حالما تستطيع الانضمام.",
-        thanks: { before: "شكرًا لك. نكتب إلى", after: "حين يبدأ اختبار iPhone." },
+        when: "متاح للجميع",
+        hint: "لا حاجة إلى اختبار، فـ Plant AI موجود في App Store.",
       },
     },
+    thanks: { before: "شكرًا لك. نضيف", after: "إلى الاختبار ونرسل إليك الرابط." },
     email: "بريدك الإلكتروني",
     use: "نكتب إليك بشأن الاختبار، ولا نستخدم عنوانك إلا لذلك.",
     privacy: "سياسة الخصوصية",

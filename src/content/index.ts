@@ -3,6 +3,7 @@ import { BLOG } from "./blog.ts";
 import { CONTACT } from "./contact.ts";
 import { HOME } from "./home.ts";
 import { JOIN } from "./join.ts";
+import { LINKS } from "./links.ts";
 import { NATIVE } from "./native.ts";
 import { PLANT_AI } from "./plantai.ts";
 import { SERVICES } from "./services.ts";
@@ -17,6 +18,7 @@ export const CONTENT = {
   about: ABOUT,
   contact: CONTACT,
   join: JOIN,
+  links: LINKS,
   blog: BLOG,
   shared: SHARED,
 };
