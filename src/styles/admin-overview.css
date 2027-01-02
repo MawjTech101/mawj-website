@@ -449,6 +449,10 @@
   font-size: 13.5px;
 }
 
+.ad-problems-more {
+  align-self: start;
+}
+
 /* ---------- Since the first day ---------- */
 
 .ad-totals tr > * {
