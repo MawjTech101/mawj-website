@@ -1,4 +1,3 @@
-import { dayText } from "../offers/texts.ts";
 import { ServerError } from "../server.ts";
 import { unreachableText } from "../words.ts";
 import type { Milestone, Problem } from "./stats-api.ts";
@@ -66,14 +65,18 @@ export const switchProblem = (error: unknown): string =>
     ? "No clear answer from the server. Reload the page to see whether it is on."
     : "Could not change it. Try again.";
 
-/** What is known about a problem, in up to three lines. */
+const DAY = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
+
+/** `2.0.1 (21)` from `com.mawjtech.plantai@2.0.1+21`, as the two stores write it. */
+const versionText = (version: string): string => version.replace(/^.*@/, "").replace(/\+(.+)$/, " ($1)");
+
+/** What is known about a problem, in up to three short sentences. */
 export function problemFacts({ count, users, firstSeen, lastSeen, version }: Problem): string[] {
   const often = count === null ? null : count === 1 ? "Once" : `${numberText(count)} times`;
   // Our reports name nobody. Then Sentry counts no users, which is not "none".
   const whom = users ? `${numberText(users)} ${users === 1 ? "user" : "users"}` : null;
-  const first = firstSeen && `first ${dayText(firstSeen)}`;
-  const last = lastSeen && `last ${dayText(lastSeen)}`;
-  return [[often, whom], [first, last], [version && `version ${version}`]]
+  const day = lastSeen ? `last on ${DAY.format(lastSeen)}` : firstSeen && `first on ${DAY.format(firstSeen)}`;
+  return [[often, whom], [day], [version && `version ${versionText(version)}`]]
     .map((parts) => parts.filter((part) => part !== null).join(", "))
     .filter((line) => line !== "")
     .map((line) => line[0].toUpperCase() + line.slice(1));

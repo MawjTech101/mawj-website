@@ -66,22 +66,24 @@ test("texts: what is known about a problem", () => {
     users: 12,
     firstSeen: new Date(2026, 11, 10),
     lastSeen: new Date(2026, 11, 18),
-    version: "plantai@2.0.0",
+    version: "com.mawjtech.plantai@2.0.1+21",
     url: null,
   };
   assert.deepEqual(problemFacts(problem), [
     "Once, 12 users",
-    "First December 10, 2026, last December 18, 2026",
-    "Version plantai@2.0.0",
+    "Last on 18 Dec",
+    "Version 2.0.1 (21)",
   ]);
   assert.deepEqual(problemFacts({ ...problem, count: 1500, users: 1, lastSeen: null }), [
     "1,500 times, 1 user",
-    "First December 10, 2026",
-    "Version plantai@2.0.0",
+    "First on 10 Dec",
+    "Version 2.0.1 (21)",
   ]);
+  // A name that is not built like ours stays as it is.
+  assert.deepEqual(problemFacts({ ...problem, version: "2.0.0" })[2], "Version 2.0.0");
   // The reports of the app name nobody, so Sentry mostly counts no users.
   const little = { ...problem, users: 0, firstSeen: null, version: null };
-  assert.deepEqual(problemFacts(little), ["Once", "Last December 18, 2026"]);
+  assert.deepEqual(problemFacts(little), ["Once", "Last on 18 Dec"]);
   const nothing = { ...little, count: null, lastSeen: null };
   assert.deepEqual(problemFacts(nothing), []);
 });
