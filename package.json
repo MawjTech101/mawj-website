@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@floating-ui/dom": "1.8.1",
+    "@modelcontextprotocol/server": "2.6.0",
     "@supabase/supabase-js": "^2.100.0",
     "@tiptap/core": "3.35.3",
     "@tiptap/extension-bubble-menu": "3.35.3",
@@ -23,7 +24,8 @@
     "next": "16.5.3",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "three": "^0.188.0"
+    "three": "^0.188.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20",

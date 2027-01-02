@@ -53,3 +53,17 @@ The logic lies in `src/lib/dashboard`, its tests in `tests/dashboard`. The logic
 `dashboard` of the app's repository. Another project can be set with
 `NEXT_PUBLIC_PLANTAI_SUPABASE_URL` and `NEXT_PUBLIC_PLANTAI_SUPABASE_ANON_KEY`. Both are public values. A secret key
 never belongs on this website.
+
+## The MCP
+
+`https://www.mawjtech.com/api/mcp` lets Claude read the numbers of the dashboard and write the blog and the texts
+(`src/lib/mcp`, `src/app/api/mcp`). It knows no key. It passes on the one it is given to the function `owner-access` of
+Plant AI, which checks it (`MCP_KEY` there) and allows only a few things: no Premium codes, no addresses of testers, no
+deleting. What Claude changes is marked `by_claude` in the log of the database.
+
+```bash
+claude mcp add --scope user --transport http mawj https://www.mawjtech.com/api/mcp --header "Authorization: Bearer <MCP_KEY>"
+```
+
+Whoever has the key can read the numbers and put something online here. Seen by somebody else? Make a new one
+(`openssl rand -hex 32`) and replace the secret at Supabase: the old one ends at once.
