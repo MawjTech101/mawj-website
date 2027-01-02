@@ -21,6 +21,6 @@ test("english: every page is served from the English folder, before Vercel adds 
 });
 
 test("english: files, Arabic and the dashboard keep their address", () => {
-  for (const address of ["/robots.txt", "/sitemap.xml", "/icon.svg", "/plantai/icon.webp", "/_next/static/a", "/ar", "/ar/about", "/en", "/en/about", "/admin", "/admin/texts", "/reset-password"])
+  for (const address of ["/robots.txt", "/sitemap.xml", "/icon.svg", "/plantai/icon.webp", "/_next/static/a", "/ar", "/ar/about", "/en", "/en/about", "/admin", "/admin/texts", "/api/mcp", "/reset-password"])
     assert.equal(servedFrom(address), address);
 });

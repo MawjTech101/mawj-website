@@ -1,5 +1,5 @@
 /** The public site lives under app/[lang]. English has no prefix, so "/about" is served from "/en/about". */
-const WITHOUT_PREFIX = "/:path((?!en$|en/|ar$|ar/|admin$|admin/|reset-password$|reset-password/|_next/|.*\\.[a-z0-9]+$).+)";
+const WITHOUT_PREFIX = "/:path((?!en$|en/|ar$|ar/|admin$|admin/|api/|reset-password$|reset-password/|_next/|.*\\.[a-z0-9]+$).+)";
 
 /**
  * These have to run first ("beforeFiles"). For a click Vercel turns "/about" into "/about.rsc", and a rule that comes
