@@ -11,7 +11,7 @@ interface OfferTicketProps {
   onRevoke: () => void;
 }
 
-/** One code or gift as a ticket: what it gives, who has used it, and who still may. */
+/** One code or gift in the list: what it gives, who has used it, and who still may. */
 export function OfferTicket({ offer, now, search, isOpen, onOpen, onRevoke }: OfferTicketProps) {
   const status = offerStatus(offer, now);
   const action = offerAction(offer, now);

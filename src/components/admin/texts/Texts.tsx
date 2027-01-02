@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAccess } from "@/components/admin/access";
-import { Count } from "@/components/admin/Count";
 import { Dock } from "@/components/admin/Dock";
 import { Failed } from "@/components/admin/Failed";
 import { Head } from "@/components/admin/Head";
@@ -11,6 +10,7 @@ import { Waiting } from "@/components/admin/Waiting";
 import { CONTENT, type ContentName } from "@/content";
 import { changesOf, withDraft, type Drafts } from "@/lib/dashboard/drafts";
 import { FIELDS } from "@/lib/dashboard/fields";
+import { several } from "@/lib/dashboard/people";
 import { refresh } from "@/lib/dashboard/refresh";
 import { loadTexts, saveTexts } from "@/lib/dashboard/texts-api";
 import { LANGS, to, type Lang } from "@/lib/lang";
@@ -94,21 +94,12 @@ export function Texts() {
   return (
     <>
       <Head>
-        <h1>
-          {!saved || yours === 0 ? (
-            "Every word on the website"
-          ) : (
-            <>
-              <Count name="texts" value={yours} /> {yours === 1 ? "text is" : "texts are"} yours
-            </>
-          )}
-        </h1>
+        <h1>Texts</h1>
         <p>
-          {saved && yours > 0
-            ? "The others are as they were made. A change is on the website in about a minute."
-            : "Choose a page and write into it. A change is on the website in about a minute."}
+          {yours > 0 && `${several(yours, "text is", "texts are")} yours. `}
+          Choose a page and write into it. A change is on the website in about a minute.
         </p>
-        <nav className="ad-pages" aria-label="Pages">
+        <nav className="ad-tabs ad-pages" aria-label="Pages">
           {PAGES.map((one) => (
             <button key={one} type="button" aria-pressed={one === page} onClick={() => choose({ page: one })}>
               {FIELDS[one].name}
@@ -132,7 +123,7 @@ export function Texts() {
       {saved && (
         <div className="ad-in ad-texts">
           <div className="ad-texts-tools">
-            <div role="group" aria-label="Language" className="ad-langs">
+            <div role="group" aria-label="Language" className="ad-segments">
               {LANGS.map((one) => (
                 <button key={one} type="button" lang={one} aria-pressed={one === lang} onClick={() => choose({ lang: one })}>
                   {LANGUAGES[one]}

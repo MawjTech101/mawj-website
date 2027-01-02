@@ -1,25 +1,27 @@
 /* Writing a post: the page of the post itself, with a few quiet tools that come when they are needed. */
 
-.ad-head:has(.ad-write-title) {
-  padding-bottom: 150px;
-}
-
-.ad-night:has(.ad-write-title) {
-  min-height: 0;
-}
-
-.ad-head h1.ad-write-title {
-  max-width: 28ch;
-  margin-top: 14px;
-  font-size: clamp(26px, 2.6vw, 36px);
-  line-height: 1.15;
-}
-
 .ad-page {
-  width: min(1080px, 100vw - 48px);
-  margin-inline: auto;
-  padding-block: 32px 200px;
+  width: min(1080px, 100% - 64px);
+  /* Its left edge is that of the headline. */
+  margin-left: max(32px, 50% - 600px);
+  padding-block: 8px 160px;
   background: none;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* As wide as the page, which is smaller here by the pages at the side. */
+.ad-page .bl-figure[data-wide] {
+  --page-wide: min(1080px, 100vw - var(--side) - 64px);
+  width: var(--page-wide);
+  margin-inline-start: calc(680px - var(--page-wide));
+}
+
+@media (max-width: 860px) {
+  .ad-page .bl-figure[data-wide] {
+    width: auto;
+    margin-inline: 0;
+  }
 }
 
 /* ---------- The cover ---------- */
@@ -31,14 +33,12 @@
 .ad-cover-empty {
   display: grid;
   place-items: center;
-  aspect-ratio: 2 / 1;
-  border-radius: 28px;
-  background:
-    radial-gradient(120% 90% at 20% 110%, #7428dc, transparent 60%),
-    linear-gradient(160deg, #1c0a38, #3b1180);
-  color: #dccbf8;
-  font-size: clamp(20px, 2.2vw, 28px);
-  font-weight: 500;
+  aspect-ratio: 3 / 1;
+  border: 1.5px dashed #b9adc7;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink-2);
+  font-size: 17px;
 }
 
 .ad-cover-frame .ad-picture-tools {
@@ -53,20 +53,23 @@
 .ad-cover-field[data-empty] .ad-cover-frame .ad-picture-tools {
   inset-block-end: 28px;
   inset-inline-start: 50%;
+  justify-content: center;
+  width: max-content;
+  max-width: 100%;
   translate: -50% 0;
 }
 
 .admin .ad-cover-field .ad-quiet {
   display: inline-flex;
   align-items: center;
-  background: rgb(255 255 255 / 0.92);
+  background: #fff;
   color: var(--ink);
-  font-size: 16px;
+  font-size: 15px;
   cursor: pointer;
 }
 
 .admin .ad-cover-field .ad-quiet:hover {
-  background: #fff;
+  background: var(--tint);
 }
 
 .ad-cover-field input[type="file"] {
@@ -124,8 +127,8 @@
   width: min(680px, 100%);
   margin-top: 6px;
   padding: 10px 14px;
-  border: 1.5px solid #c9bdd8;
-  border-radius: 14px;
+  border: 1px solid #94869f;
+  border-radius: 10px;
   background: #fff;
 }
 
@@ -587,27 +590,27 @@ body:has(.ad-phone-bar) .ad-dock {
 }
 
 .ad-sheet h2 {
-  font-size: 32px;
-  letter-spacing: -0.03em;
+  font-size: 22px;
+  letter-spacing: -0.02em;
 }
 
 .ad-sheet .ad-details {
-  padding-top: 0;
-  border-top: 0;
+  display: grid;
+  gap: 24px;
 }
 
 .ad-sheet .ad-field > label:first-child {
   display: block;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 500;
 }
 
 .admin .ad-sheet .ad-field input[type="text"] {
   width: 100%;
   margin-block: 10px 6px;
-  padding: 12px 16px;
-  border: 1.5px solid #94869f;
-  border-radius: 16px;
+  padding: 10px 14px;
+  border: 1px solid #94869f;
+  border-radius: 10px;
   background: #fff;
 }
 
@@ -645,13 +648,12 @@ body:has(.ad-phone-bar) .ad-dock {
 
 @media (max-width: 760px) {
   .ad-page {
-    width: calc(100vw - 40px);
-    padding-top: 16px;
+    width: calc(100% - 40px);
+    margin-left: 20px;
   }
 
   .ad-cover-empty {
     aspect-ratio: 4 / 3;
-    border-radius: 22px;
     place-items: start center;
     padding-top: 22%;
   }

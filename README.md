@@ -35,7 +35,7 @@ database decides who is an admin (table `premium_admins`). Nobody else gets past
 
 | Page | Where its data comes from |
 |---|---|
-| Overview | The function `dashboard-stats` of Plant AI. It wants a second step: six digits from an authenticator app |
+| Overview | The function `dashboard-stats` of Plant AI, which wants a second step: six digits from an authenticator app. The chart reads `overview_days`, the links `website_arrivals` |
 | Testers | `test_signups` and the functions next to it |
 | Codes | The function `promo-admin`, with the same second step |
 | Texts | `site_texts` and `save_site_texts`. The originals stay in `src/content`; the database holds only what was changed |

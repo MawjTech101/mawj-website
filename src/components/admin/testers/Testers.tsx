@@ -13,9 +13,8 @@ import { PLATFORMS, toCsv, type Status, type Tester } from "@/lib/testers";
 import { Path } from "./Path";
 import { Person } from "./Person";
 import { TestersHead } from "./TestersHead";
-import { Twelve } from "./Twelve";
 
-/** As long as the row in admin.css takes to leave. */
+/** As long as the row in admin-testers.css takes to leave. */
 const LEAVE_MS = 420;
 /** With more people than this, looking for one takes longer than typing. */
 const ENOUGH_TO_SEARCH = 12;
@@ -101,18 +100,19 @@ function Board({ all }: { all: Tester[] }) {
   return (
     <div className="ad-in ad-testers">
       <TestersHead all={all} onInvite={(people) => move(people, "invited")} />
-      <Path all={all} station={station} onStation={setStation} />
-
-      {all.length > ENOUGH_TO_SEARCH && (
-        <input
-          className="ad-search"
-          type="search"
-          aria-label="Find an address"
-          placeholder="Find an address"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-        />
-      )}
+      <div className="ad-sift">
+        <Path all={all} station={station} onStation={setStation} />
+        {all.length > ENOUGH_TO_SEARCH && (
+          <input
+            className="ad-search"
+            type="search"
+            aria-label="Find an address"
+            placeholder="Find an address"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+        )}
+      </div>
 
       <div ref={list} className="ad-people" tabIndex={-1} aria-label={STATIONS[order(station)].name} role="region">
         {groups.length === 0 && <p className="ad-empty">{search.trim() ? "No such address here." : EMPTY[station]}</p>}
@@ -147,9 +147,12 @@ function Board({ all }: { all: Tester[] }) {
 function Nobody() {
   return (
     <div className="ad-in ad-testers">
-      <Head inWater={<Twelve joined={0} invited={0} />}>
-        <h1>Nobody has signed up yet</h1>
-        <p>Google wants {GOAL} testers on Android for {GOAL_DAYS} days before the app can go public. Send this page to people who like plants.</p>
+      <Head>
+        <h1>Testers</h1>
+        <p>
+          Nobody has signed up yet. Google wants {GOAL} testers on Android for {GOAL_DAYS} days before the app can go public. Send this page to
+          people who like plants.
+        </p>
       </Head>
       <Line text={JOIN_PAGE.replace("https://www.", "")} copies={JOIN_PAGE} action="Copy the address">
         <a href="/plantai/test" target="_blank">
@@ -164,7 +167,7 @@ function Nobody() {
           <b>You invite them</b> in the Play Console or TestFlight, with one copied list.
         </li>
         <li>
-          <b>They join</b> with that invitation. Mark them here, and a phone wakes up.
+          <b>They join</b> with that invitation. Mark them here as joined.
         </li>
       </ol>
     </div>

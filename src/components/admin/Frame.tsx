@@ -2,15 +2,14 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
-import { Edge } from "@/components/site/Edge";
-import { Wave } from "@/components/site/Wave";
 import { isLockedOut, stepNow, type Step } from "@/lib/dashboard/access";
+import { at } from "@/lib/dashboard/people";
 import { auth, functions } from "@/lib/dashboard/second-step";
 import { nextVisits, readVisits } from "@/lib/dashboard/visits";
 import type { Trouble } from "@/lib/plantai-admin";
 import { AccessProvider, type Access } from "./access";
-import { AdminBar } from "./AdminBar";
 import { Said, useSaid } from "./Said";
+import { Side } from "./Side";
 import { useTesters } from "./testers/use-testers";
 
 const VISITS = "mawj-dashboard-visits";
@@ -27,10 +26,7 @@ interface FrameProps {
   children: ReactNode;
 }
 
-/**
- * The inside: the bar of the website, the night with the wave and the headline of the page in it, and below it the paper
- * with the work. The wave stays when the page changes.
- */
+/** The inside: the pages at the side, and the chosen one with its headline above its work. */
 export function Frame({ leave, children }: FrameProps) {
   const path = usePathname();
   const [before] = useState(visit);
@@ -75,17 +71,13 @@ export function Frame({ leave, children }: FrameProps) {
 
   return (
     <AccessProvider value={access}>
-      <AdminBar onSignOut={() => leave("signed-out")} />
-      <main>
-        <div className="ad-night" data-ground="dark">
-          <Wave kind="rest" className="ad-wave" />
+      <div className="ad-shell">
+        <Side waiting={testers.all ? at(testers.all, "new").length : 0} onSignOut={() => leave("signed-out")} />
+        <main className="ad-main">
           <div ref={setHeadPlace} className="ad-in ad-head" />
-        </div>
-        <div className="ad-paper" data-ground="light">
-          <Edge />
           {children}
-        </div>
-      </main>
+        </main>
+      </div>
       <Said said={said} hush={hush} />
     </AccessProvider>
   );
