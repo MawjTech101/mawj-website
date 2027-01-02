@@ -1,6 +1,7 @@
 import { Failed } from "@/components/admin/Failed";
 import type { Problem } from "@/lib/dashboard/overview/stats-api";
 import { problemFacts, statsProblem } from "@/lib/dashboard/overview/texts";
+import { Card } from "./Card";
 import { Connect } from "./Connect";
 import { isConnected, type Loaded } from "./use-reading";
 
@@ -10,14 +11,13 @@ const STEPS = [
 ];
 
 /** The errors that Sentry has seen in the last 14 days. */
-export function Problems({ loaded }: { loaded: Loaded<Problem[]> }) {
+export function Errors({ loaded }: { loaded: Loaded<Problem[]> }) {
   const { reading, error, load } = loaded;
   return (
-    <section id="problems" aria-labelledby="problems-title">
-      <h2 id="problems-title">Errors in the app</h2>
+    <Card id="errors" title="Errors in the app" note="Last 14 days" width={4}>
       {error !== undefined && !reading && <Failed text={statsProblem(error, "Sentry")} onRetry={load} />}
-      {reading && !isConnected(reading) && <Connect text="Connect Sentry, and what went wrong in the app stands here." steps={STEPS} />}
-      {isConnected(reading) && reading.answer.length === 0 && <p>None in the last 14 days.</p>}
+      {reading && !isConnected(reading) && <Connect service="Sentry" steps={STEPS} />}
+      {isConnected(reading) && reading.answer.length === 0 && <p className="ad-none">None.</p>}
       {isConnected(reading) && reading.answer.length > 0 && (
         <ul className="ad-problems">
           {reading.answer.map((problem) => (
@@ -34,6 +34,6 @@ export function Problems({ loaded }: { loaded: Loaded<Problem[]> }) {
           ))}
         </ul>
       )}
-    </section>
+    </Card>
   );
 }

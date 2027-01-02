@@ -41,12 +41,12 @@ decided by the owner: the cinematic way of codeway.co, with our own identity.
   menu, the footer and the 3D sea, so that it opens at once inside Instagram. A place without an address is an icon asleep.
 - **Joining the test.** A sheet of cream paper. Two sleeping phones, told apart by their cameras and not by the logos of
   others. The one that is chosen wakes up with the app on it, and only then the address is asked for.
-- **The dashboard** (`/admin`) begins every page in the night, with the first thing to know above the water, said in a
-  sentence with real numbers. The work lies on the paper below. Twelve phones stand in the water, because Google wants
-  twelve testers: lit for who is in, half out of the water for who is invited. What can be taken along, such as a line for
-  Instagram or a new code, stands on a piece of purple water. Codes are tickets. A post is written on the page itself, in the look of the website, with tools that only come
-  when they are needed. No boxes with icons, no decoration
-  charts, and an empty page says what to do next.
+- **The dashboard** (`/admin`) is a tool and looks like one: the pages stand on the night at the side, the work lies in white
+  cards on light paper beside them. Each page has its plain name, one line about how things stand, and its buttons on
+  the other side. The overview has one chart. The numbers above it choose what it shows, with the change against the same
+  time before. Below it are lists with bars, as in Plausible. Purple is what is chosen or measured; red and green only say
+  worse and better, with an arrow or a word. A post is written on the page itself, in the look of the website, with tools
+  that only come when they are needed. An empty page says what to do next.
 - **The line of the logo** cuts the upper edge of a few pictures with people or stories behind them (`.wave-cut`).
 - **Real pictures.** Their sources are in `pictures.md`. Preview pictures say so.
 - **Words.** What it does, in short sentences. No numbers that we cannot show, no quotes, no prices.

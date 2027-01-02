@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { Admin } from "@/components/admin/Admin";
 import { BEFORE_PAINT } from "@/components/site/Follow";
 import "@/styles/base.css";
-import "@/styles/bar.css";
 import "@/styles/admin.css";
 import "@/styles/admin-overview.css";
 import "@/styles/admin-testers.css";

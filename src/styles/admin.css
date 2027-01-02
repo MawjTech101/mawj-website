@@ -1,26 +1,34 @@
 /*
- * The dashboard. Every page begins in the night, with the first thing to know above the water, and the work lies on the
- * paper below it. Purple leads: what is chosen, what is new, what can be taken along.
+ * The dashboard: the pages on the night at the side, the work in white cards on light paper beside them. Purple marks
+ * what is chosen, what is new and what is measured.
  */
 
 .admin {
   --ink: #17111f;
-  --ink-2: #5d5468;
-  --line: #ddd6e6;
-  --paper: #f7f5fb;
+  --ink-2: #645a70;
+  --line: #e7e1ee;
+  --line-strong: #cfc5da;
+  --paper: #f6f4f9;
   --sea: #5418a8;
   --sea-light: #7b2ae6;
-  --deep: #1c0a38;
+  --tint: #f1eafc;
+  --good: #14704a;
   --alarm: #b3261e;
-  background: var(--night);
+  --shade: 0 1px 2px rgb(40 16 72 / 0.06);
+  --shade-high: 0 2px 6px rgb(40 16 72 / 0.08), 0 12px 32px rgb(40 16 72 / 0.14);
+  --side: 232px;
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+  scroll-padding-top: 24px;
 }
 
 .admin :focus-visible {
   outline-color: var(--sea-light);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
-.admin :is(.ad-night, .ad-deep, .ad-line, .ad-said, .bar) :focus-visible {
+.admin :is(.ad-side, .ad-said, .ad-door) :focus-visible {
   outline-color: #fff;
 }
 
@@ -38,15 +46,21 @@
   font-family: var(--font-arabic), var(--font-latin), sans-serif;
 }
 
+/* ---------- Buttons ---------- */
+
 .admin .button {
+  min-height: 40px;
+  padding: 0 16px;
   border: 0;
-  background: var(--ink);
+  border-radius: 10px;
+  background: var(--sea-light);
   color: #fff;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .admin .button:hover {
-  background: #37274e;
+  background: var(--sea);
 }
 
 .admin .button[aria-disabled] {
@@ -54,33 +68,35 @@
   opacity: 0.7;
 }
 
-.admin :is(.ad-night, .ad-line, .ad-deep, .ad-door) .button {
+.admin .ad-quiet,
+.admin .ad-small {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
   background: #fff;
-  color: var(--night);
-}
-
-.admin :is(.ad-night, .ad-line, .ad-deep, .ad-door) .button:hover {
-  background: #e6d6fb;
-}
-
-.admin .ad-quiet {
-  min-height: 44px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 22px;
-  background: rgb(84 24 168 / 0.08);
   font-weight: 500;
-  transition: background-color 160ms var(--ease);
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
 }
 
-.admin .ad-quiet:hover {
-  background: rgb(84 24 168 / 0.15);
+.admin .ad-small {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.admin :is(.ad-quiet, .ad-small):hover {
+  border-color: #b3a5c4;
+  background: var(--tint);
 }
 
 /* ---------- The door ---------- */
 
 .admin:has(.ad-door) {
   background: var(--night);
+  color: var(--text);
   color-scheme: dark;
 }
 
@@ -135,174 +151,190 @@
   color: #ffb4ab;
 }
 
-.ad-door-retry {
+.admin .ad-door-retry {
   justify-self: center;
   margin-top: 20px;
+  background: #fff;
+  color: var(--night);
 }
 
-/* ---------- The bar: that of the website, with two groups of pages ---------- */
-
-.ad-bar .bar-menu {
-  gap: 6px;
-  padding-inline-end: 6px;
+.admin .ad-door-retry:hover {
+  background: #e6d6fb;
 }
 
-.ad-bar-group {
-  padding-inline: 10px 4px;
-  opacity: 0.66;
-  white-space: nowrap;
-}
+/* ---------- The shell: the pages at the side ---------- */
 
-.ad-bar-out {
-  height: 44px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 22px;
-  background: none;
-  white-space: nowrap;
-  transition: background-color 160ms var(--ease);
-}
-
-.ad-bar-out:hover {
-  background: var(--glass-2);
-}
-
-@media (max-width: 980px) {
-  .ad-bar-group {
-    display: none;
-  }
-}
-
-@media (max-width: 760px) {
-  .ad-bar .bar-nav + .bar-nav {
-    margin-top: 12px;
-  }
-
-  .ad-bar-group {
-    display: block;
-    padding: 8px 14px 2px;
-    font-size: 15px;
-  }
-
-  .ad-bar-out {
-    width: 100%;
-    height: 52px;
-    margin-top: 12px;
-    padding-inline: 14px;
-    text-align: start;
-  }
-}
-
-/* ---------- The night and the paper ---------- */
-
-/* The paper reaches the lower edge of the window, however little lies on it. */
-.admin main:has(.ad-paper) {
+.ad-shell {
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-columns: var(--side) minmax(0, 1fr);
   min-height: 100svh;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ad-side {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  overflow-y: auto;
+  background: var(--night);
+  color: #cfc4dc;
+  color-scheme: dark;
+}
+
+.ad-side-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 22px 20px;
+}
+
+.ad-side-top svg[role="img"] {
+  width: 92px;
+}
+
+.ad-side-top button {
+  display: none;
+}
+
+.ad-side-in {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  padding: 4px 12px 16px;
+}
+
+.ad-side-in p {
+  padding: 0 10px 6px;
+  color: #9c90ab;
+  font-size: 13px;
+}
+
+.ad-side-in :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font-weight: 500;
+  text-align: start;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.ad-side-in :is(a, button) + :is(a, button) {
+  margin-top: 2px;
+}
+
+.ad-side-in :is(a, button):hover {
+  background: rgb(200 170 255 / 0.1);
+  color: #fff;
+}
+
+.ad-side-in a[aria-current] {
+  background: rgb(168 85 247 / 0.24);
+  color: #fff;
+}
+
+.ad-side-in a svg,
+.ad-side-in button svg {
+  flex: none;
+  opacity: 0.85;
+}
+
+.ad-side-count {
+  min-width: 22px;
+  margin-inline-start: auto;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: var(--sea-light);
+  color: #fff;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 22px;
+  text-align: center;
+}
+
+.ad-side-end {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgb(200 170 255 / 0.14);
+}
+
+/* ---------- The work ---------- */
+
+.ad-main {
+  min-width: 0;
+  padding-bottom: 96px;
 }
 
 .ad-in {
   position: relative;
-  width: min(1120px, 100vw - 48px);
-  margin-inline: auto;
-}
-
-.ad-night {
-  position: relative;
-  min-height: 460px;
-  overflow: hidden;
-  background: var(--night);
-  color: var(--text);
-}
-
-.ad-wave {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: 1;
   width: 100%;
-  height: 460px;
-  pointer-events: none;
+  max-width: 1264px;
+  margin-inline: auto;
+  padding-inline: 32px;
 }
 
+/* The name of the page and one line about it, and what can be done here on the other side. */
 .ad-head {
-  padding-block: 136px 220px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  column-gap: 32px;
+  min-height: 112px;
+  padding-block: 28px 24px;
 }
 
-.ad-arrive {
-  position: relative;
-  z-index: 2;
+.ad-head > * {
+  grid-column: 1;
 }
 
 .ad-head h1 {
-  max-width: 20ch;
-  font-size: clamp(36px, 5vw, 68px);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
 }
 
 .ad-head h1 + p {
-  max-width: 56ch;
-  margin-top: 18px;
-  color: #d3cadf;
-  font-size: clamp(17px, 1.4vw, 20px);
-  line-height: 1.5;
+  max-width: 72ch;
+  margin-top: 4px;
+  color: var(--ink-2);
 }
 
 .ad-head-tools {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 24px;
-  margin-top: 26px;
+  justify-content: flex-end;
+  gap: 8px 16px;
 }
 
-.admin .ad-night .ad-glass {
-  border: 1px solid rgb(255 255 255 / 0.3);
-  background: rgb(255 255 255 / 0.08);
-  color: #fff;
+.ad-head > .ad-head-tools {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
 }
 
-.admin .ad-night .ad-glass:hover {
-  background: rgb(255 255 255 / 0.2);
-}
-
-.ad-count {
-  font-variant-numeric: tabular-nums;
-}
-
-.ad-night .ad-count {
-  color: var(--purple-text);
-}
-
-.ad-paper {
-  position: relative;
-  z-index: 2;
-  min-height: 46svh;
-  background: var(--paper);
-  color: var(--ink);
-  color-scheme: light;
-}
-
-.ad-paper > .edge {
-  color: var(--paper);
+.ad-head > .ad-pages {
+  grid-column: 1 / -1;
 }
 
 .ad-parts {
   display: grid;
-  gap: 88px;
-  padding-block: 40px 160px;
-}
-
-.ad-paper h2 {
-  font-size: clamp(26px, 2.4vw, 34px);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  gap: 24px;
 }
 
 .ad-waiting {
-  padding-block: 40px;
+  padding-block: 8px;
   color: var(--ink-2);
 }
 
@@ -310,31 +342,19 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 20px;
-  margin-top: 20px;
+  gap: 10px 16px;
+  color: var(--ink-2);
 }
 
 .ad-aside {
-  max-width: 60ch;
+  max-width: 64ch;
   color: var(--ink-2);
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 14px;
 }
 
 .ad-problem {
   color: var(--alarm);
   font-weight: 500;
-}
-
-.motion .ad-arrive {
-  animation: ad-arrive 620ms var(--ease);
-}
-
-@keyframes ad-arrive {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
 }
 
 .motion .ad-waiting {
@@ -347,63 +367,172 @@
   }
 }
 
-/* ---------- Something to take along: it stands on water ---------- */
+@keyframes ad-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
 
-.ad-line {
-  position: relative;
+/* ---------- One of several: a switch with its choices side by side, and tabs over a list ---------- */
+
+.ad-segments {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 48px;
-  min-height: 300px;
-  padding: 32px;
-  overflow: hidden;
-  border-radius: 32px;
-  background: #3b1180;
-  color: #fff;
+  flex-wrap: nowrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: #e9e3f1;
 }
 
-.ad-line-swell {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.ad-line-swell path:first-child {
-  fill: #4d179e;
-}
-
-.ad-line-swell path:last-child {
-  fill: #6420c2;
-}
-
-.ad-line-text {
-  position: relative;
-  max-width: 18ch;
-  font-size: clamp(28px, 3vw, 42px);
+.ad-segments button {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
   font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 
-.ad-line[data-empty] .ad-line-text {
-  color: #dccbf8;
-  font-size: clamp(22px, 2.2vw, 30px);
-  line-height: 1.2;
+.admin .ad-segments button {
+  color: var(--ink-2);
 }
 
-.motion .ad-line-text {
-  animation: ad-arrive 420ms var(--ease);
+.admin .ad-segments button:hover {
+  color: var(--ink);
 }
 
-.ad-line-tools {
+.admin .ad-segments button[aria-pressed="true"] {
+  background: #fff;
+  box-shadow: var(--shade);
+  color: var(--ink);
+}
+
+.ad-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
+
+.ad-tabs button {
   position: relative;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 500;
+}
+
+.admin .ad-tabs button {
+  color: var(--ink-2);
+}
+
+.admin .ad-tabs button:hover,
+.admin .ad-tabs button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.ad-tabs button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--sea-light);
+}
+
+.ad-tabs button > span:not([class]) {
+  margin-inline-start: 4px;
+  padding: 1px 7px;
+  border-radius: 9px;
+  background: #e9e3f1;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ad-tabs button[aria-pressed="true"] > span:not([class]) {
+  background: var(--tint);
+  color: var(--sea);
+}
+
+.ad-sift {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 24px;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ad-search {
+  width: min(260px, 100%);
+  height: 36px;
+  margin-block: 4px;
+  padding-inline: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: #fff;
+}
+
+/* ---------- Nothing here yet ---------- */
+
+.ad-empty {
+  max-width: 60ch;
+  padding-block: 20px;
+  color: var(--ink-2);
+}
+
+.ad-to-come {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  color: var(--ink-2);
+}
+
+.ad-to-come li {
+  padding: 18px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.ad-to-come b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ---------- Something to take along: an address, a new code ---------- */
+
+.ad-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 16px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.ad-line-text {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.ad-line-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
 }
 
 /* ---------- The second step ---------- */
@@ -412,32 +541,43 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
-  gap: 40px 72px;
+  gap: 24px 56px;
+  max-width: 920px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.ad-step h2 {
+  font-size: 19px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 
 .ad-step h2 + p {
   max-width: 44ch;
-  margin-top: 14px;
+  margin-top: 6px;
   color: var(--ink-2);
 }
 
 .ad-code {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .ad-code input {
-  width: 232px;
-  height: 64px;
-  padding-inline: 22px;
-  border: 2px solid #94869f;
-  border-radius: 20px;
+  width: 168px;
+  height: 48px;
+  padding-inline: 16px;
+  border: 1px solid #94869f;
+  border-radius: 10px;
   background: #fff;
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
 }
 
 .ad-code input::placeholder {
@@ -448,34 +588,35 @@
   border-color: var(--alarm);
 }
 
-.ad-code .button {
-  min-height: 64px;
-  border-radius: 20px;
+.admin .ad-code .button {
+  min-height: 48px;
+  padding-inline: 22px;
 }
 
 .ad-code .ad-problem {
   flex-basis: 100%;
-  min-height: 1.6em;
+  min-height: 1.5em;
 }
 
 .ad-set-up ol {
   display: grid;
   gap: 4px;
-  margin-block: 20px 24px;
-  padding-inline-start: 22px;
+  margin-block: 16px 20px;
+  padding-inline-start: 20px;
   list-style: decimal;
 }
 
 .ad-qr {
   display: grid;
   justify-items: start;
-  gap: 14px;
+  gap: 12px;
   color: var(--ink-2);
 }
 
 .ad-qr img {
-  padding: 18px;
-  border-radius: 28px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
   background: #fff;
 }
 
@@ -485,7 +626,7 @@
   margin-top: 4px;
   color: var(--ink);
   font-family: inherit;
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 500;
   letter-spacing: 0.04em;
 }
@@ -495,10 +636,12 @@
 .ad-said {
   position: fixed;
   inset-block-end: max(20px, env(safe-area-inset-bottom));
-  inset-inline: 16px;
+  inset-inline: calc(var(--side) + 16px) 16px;
   z-index: 40;
   display: grid;
   justify-items: center;
+  font-size: 15px;
+  line-height: 1.5;
   pointer-events: none;
 }
 
@@ -506,25 +649,26 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 52px;
-  padding: 8px 24px;
-  border-radius: 26px;
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: 12px;
   background: var(--ink);
+  box-shadow: var(--shade-high);
   color: #fff;
   overflow-wrap: anywhere;
   pointer-events: auto;
 }
 
 .ad-said p:has(button) {
-  padding-inline-end: 8px;
+  padding-inline-end: 6px;
 }
 
 .ad-said button {
   flex: none;
-  min-height: 36px;
-  padding: 0 16px;
+  min-height: 32px;
+  padding: 0 14px;
   border: 0;
-  border-radius: 18px;
+  border-radius: 8px;
   background: rgb(255 255 255 / 0.16);
   font-weight: 500;
 }
@@ -534,26 +678,29 @@
 }
 
 .ad-dialog {
-  width: min(460px, 100vw - 32px);
-  padding: 28px;
+  width: min(440px, 100vw - 32px);
+  padding: 24px;
   border: 0;
-  border-radius: 28px;
+  border-radius: 16px;
   background: #fff;
+  box-shadow: var(--shade-high);
   color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .ad-dialog::backdrop {
-  background: rgb(10 7 16 / 0.6);
+  background: rgb(10 7 16 / 0.5);
 }
 
 .ad-dialog h2 {
-  font-size: 28px;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  font-size: 19px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 
 .ad-dialog h2 + p {
-  margin-top: 10px;
+  margin-top: 6px;
   color: var(--ink-2);
   overflow-wrap: anywhere;
 }
@@ -561,39 +708,34 @@
 .ad-option {
   display: flex;
   gap: 12px;
-  margin-top: 20px;
+  margin-top: 18px;
   font-weight: 500;
 }
 
 .ad-option input {
   flex: none;
-  width: 22px;
-  height: 22px;
-  margin: 3px 0 0;
-  accent-color: var(--sea);
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--sea-light);
 }
 
 .ad-option small {
   display: block;
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 400;
 }
 
 .ad-dialog .ad-problem:not(:empty) {
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .ad-dialog-tools {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-  margin-top: 28px;
-}
-
-.admin .ad-dialog-tools :is(.button, .ad-quiet) {
-  min-height: 48px;
-  border-radius: 24px;
+  margin-top: 24px;
 }
 
 .admin .ad-danger {
@@ -604,40 +746,115 @@
   background: #8c1d17;
 }
 
-@media (max-width: 760px) {
+/* Several buttons would leave no room for the words beside them. */
+@media (max-width: 1080px) {
+  .ad-head > .ad-head-tools:not(.ad-segments):has(> :nth-child(2)) {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    margin-top: 14px;
+  }
+}
+
+/* ---------- Smaller windows: the pages fold into a bar above the work ---------- */
+
+@media (max-width: 900px) {
+  .admin {
+    --side: 0px;
+    scroll-padding-top: 72px;
+  }
+
+  .ad-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .ad-side {
+    height: auto;
+    max-height: 100dvh;
+  }
+
+  .ad-side-top {
+    padding: 8px 10px 8px 20px;
+  }
+
+  .ad-side-top svg[role="img"] {
+    width: 84px;
+  }
+
+  .ad-side-top button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: #fff;
+  }
+
+  .ad-side-in {
+    display: none;
+  }
+
+  .ad-side[data-open] .ad-side-in {
+    display: flex;
+    padding-bottom: 20px;
+  }
+
+  .ad-side-in :is(a, button) {
+    min-height: 46px;
+    font-size: 16px;
+  }
+
   .ad-in {
-    width: calc(100vw - 40px);
-  }
-
-  .ad-night {
-    min-height: 400px;
-  }
-
-  .ad-wave {
-    height: 380px;
+    padding-inline: 20px;
   }
 
   .ad-head {
-    padding-block: 112px 168px;
-  }
-
-  .ad-parts {
-    gap: 64px;
-    padding-block: 24px 120px;
+    min-height: 0;
+    padding-block: 22px 18px;
   }
 
   .ad-step {
     grid-template-columns: minmax(0, 1fr);
+    padding: 22px 20px;
   }
 
-  .ad-line {
-    gap: 36px;
-    min-height: 240px;
-    padding: 24px;
-    border-radius: 26px;
+  .ad-to-come {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+@media (max-width: 620px) {
+  .ad-head {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .ad-code :is(label, input, .button) {
+  .ad-head > .ad-head-tools {
+    grid-row: auto;
+    grid-column: 1;
+    justify-content: flex-start;
+    justify-self: start;
+    margin-top: 14px;
+  }
+
+  .ad-sift .ad-search {
     width: 100%;
+    margin-bottom: 12px;
+  }
+
+  /* Safari zooms into a field with smaller letters. */
+  .admin :is(input, textarea, select) {
+    font-size: 16px;
+  }
+}
+
+/* A finger needs more room than a mouse. */
+@media (pointer: coarse) {
+  .admin :is(.button, .ad-quiet, .ad-small, .ad-search, .ad-segments button) {
+    min-height: 44px;
   }
 }

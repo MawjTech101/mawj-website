@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Count } from "@/components/admin/Count";
 import { Failed } from "@/components/admin/Failed";
 import { Head } from "@/components/admin/Head";
 import { Waiting } from "@/components/admin/Waiting";
@@ -24,11 +23,7 @@ export function Posts() {
     <>
       {(posts || hasFailed) && (
         <Head>
-          <h1>
-            {!posts && "Blog"}
-            {posts?.length === 0 && "The first post is yours"}
-            {posts && posts.length > 0 && <Headline online={online.length} drafts={drafts.length} />}
-          </h1>
+          <h1>Blog</h1>
           <p>
             {online.length === 0
               ? "The blog is not on the website yet. It appears in the menu with the first post that you publish."
@@ -52,7 +47,7 @@ export function Posts() {
         {posts?.length === 0 && (
           <ol className="ad-to-come">
             <li>
-              <b>A title</b> Write it large into the night. The address of the post comes from it.
+              <b>A title</b> The address of the post comes from it.
             </li>
             <li>
               <b>Text and a picture</b> Next to it you see the post as the website shows it.
@@ -65,21 +60,6 @@ export function Posts() {
         <Shelf title="Drafts" posts={drafts} />
         <Shelf title="On the website" posts={online} />
       </div>
-    </>
-  );
-}
-
-function Headline({ online, drafts }: { online: number; drafts: number }) {
-  if (drafts === 0) {
-    return (
-      <>
-        <Count name="online" value={online} /> {online === 1 ? "post is" : "posts are"} online
-      </>
-    );
-  }
-  return (
-    <>
-      <Count name="drafts" value={drafts} /> {drafts === 1 ? "draft waits" : "drafts wait"} for you
     </>
   );
 }

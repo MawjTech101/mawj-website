@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { readArrivals, type Arrivals } from "./dashboard/overview/arrivals";
+import { ASKED_DAYS, readDays, type Days } from "./dashboard/overview/days";
 import { ServerError } from "./dashboard/server";
 import { PLANTAI_KEY, PLANTAI_URL } from "./plantai";
 import { readTesters, type Status, type Tester } from "./testers";
@@ -57,12 +58,22 @@ export async function loadTesters(): Promise<Result<Tester[]>> {
   }
 }
 
-/** Where people come from. Throws, as every other number of the overview does. */
-export async function loadArrivals(): Promise<{ answer: Arrivals[]; readAt: Date }> {
-  const { data, error, status } = await plantAi().rpc("website_arrivals");
-  if (error) throw new ServerError(status === 401 ? "unauthenticated" : `http_${status}`);
-  return { answer: readArrivals(data), readAt: new Date() };
+/** What PostgREST answers when the database does not have this function yet. */
+const NO_SUCH_FUNCTION = "PGRST202";
+
+/** Numbers of the overview that the database gives by itself. Throws, as the others do. */
+async function numbersOf<T>(name: string, args: Record<string, number>, read: (data: unknown) => T): Promise<{ answer: T; readAt: Date }> {
+  const { data, error, status } = await plantAi().rpc(name, args);
+  if (error) throw new ServerError(status === 401 ? "unauthenticated" : error.code === NO_SUCH_FUNCTION ? "not_online" : `http_${status}`);
+  return { answer: read(data), readAt: new Date() };
 }
+
+/** What happened on each day. */
+export const loadDays = (): Promise<{ answer: Days; readAt: Date }> => numbersOf("overview_days", { p_days: ASKED_DAYS }, readDays);
+
+/** Which of our links people came by in the last days. */
+export const loadArrivals = (days: number): Promise<{ answer: Arrivals[]; readAt: Date }> =>
+  numbersOf("website_arrivals", { p_days: days }, readArrivals);
 
 /** The value is false when somebody else has deleted the entry in the meantime. */
 async function change(name: string, args: Record<string, string>): Promise<Result<boolean>> {

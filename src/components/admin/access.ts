@@ -19,7 +19,7 @@ export interface Access {
   before: Date | null;
   /** Says at the lower edge what was done, for a moment. Some things can be undone. */
   say: (text: string, undo?: () => void) => void;
-  /** The place in the night for the headline of a page. */
+  /** The place for the headline of a page. */
   headPlace: HTMLElement | null;
 }
 

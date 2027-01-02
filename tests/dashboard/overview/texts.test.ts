@@ -10,7 +10,6 @@ import {
   numberText,
   problemFacts,
   statsProblem,
-  switchNote,
   switchProblem,
 } from "../../../src/lib/dashboard/overview/texts.ts";
 
@@ -39,13 +38,6 @@ test("texts: the ready line, rounded down by the server", () => {
   assert.deepEqual(milestoneLabel("people"), "People");
   assert.deepEqual(milestoneNote("people"), "Somebody who installs the app again as a guest counts again.");
   assert.deepEqual(milestoneNote("plants_identified"), null);
-});
-
-test("texts: the warning next to the switch", () => {
-  const note = (total: number, shownAs: number) => switchNote(milestone({ total, shownAs }));
-  assert.deepEqual(note(1000, 1000), null);
-  assert.deepEqual(note(999, 990), "Small numbers can look weak.");
-  assert.deepEqual(note(9, 0), "The app shows it from 10 on.");
 });
 
 test("texts: a switch that did not turn, or maybe did", () => {
@@ -112,6 +104,7 @@ test("texts: why a card has no numbers", () => {
     assert.deepEqual(says(code, "Sentry"), "Sentry gave no answer that helps.");
   }
   assert.deepEqual(says("internal"), "Could not load these numbers.");
+  assert.deepEqual(says("not_online"), "These numbers are not switched on in the database yet.");
   assert.deepEqual(
     says("unreachable", "Sentry"),
     "The server could not be reached. Check your connection, or try again in a few minutes.",

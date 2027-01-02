@@ -3,9 +3,6 @@ import { ServerError } from "../server.ts";
 import { unreachableText } from "../words.ts";
 import type { Milestone, Problem } from "./stats-api.ts";
 
-/** Below this a number can do more harm than good. */
-const SMALL = 1000;
-
 const NUMBER = new Intl.NumberFormat("en-US");
 
 /** `12,437` */
@@ -63,12 +60,6 @@ export const milestoneNote = (what: string): string | null => MILESTONES[what]?.
 export const copyLine = ({ what, shownAs }: Milestone, appName: string): string | null =>
   shownAs === 0 ? null : (MILESTONES[what]?.line(numberText(shownAs), appName) ?? null);
 
-/** What to think of before the number is switched on. */
-export function switchNote({ total, shownAs }: Milestone): string | null {
-  if (shownAs === 0) return "The app shows it from 10 on.";
-  return total < SMALL ? "Small numbers can look weak." : null;
-}
-
 /** A switch that did not turn. Without a clear answer it may have. */
 export const switchProblem = (error: unknown): string =>
   error instanceof ServerError && error.mayHaveWorked
@@ -103,6 +94,7 @@ const NOT_FOUND: Record<Service, string> = {
 export function statsProblem(error: unknown, service?: Service): string {
   const code = error instanceof ServerError ? error.code : "";
   if (code === "unreachable") return unreachableText;
+  if (code === "not_online") return "These numbers are not switched on in the database yet.";
   if (!service) return "Could not load these numbers.";
   if (code === "key_refused") return KEY_REFUSED[service];
   if (code === "upstream_not_found") return NOT_FOUND[service];

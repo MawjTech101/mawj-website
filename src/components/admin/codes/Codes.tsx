@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { useAccess } from "@/components/admin/access";
-import { Count } from "@/components/admin/Count";
 import { Failed } from "@/components/admin/Failed";
 import { Head } from "@/components/admin/Head";
 import { SecondStep } from "@/components/admin/SecondStep";
@@ -12,6 +11,7 @@ import { Waiting } from "@/components/admin/Waiting";
 import { matches, openPlaces, type Filter, type Offer } from "@/lib/dashboard/offers/offer";
 import { OfferList } from "@/lib/dashboard/offers/offer-list";
 import { createOffersApi } from "@/lib/dashboard/offers/offers-api";
+import { several } from "@/lib/dashboard/people";
 import { OfferTicket } from "./OfferTicket";
 import { revokeQuestion } from "./revoke-question";
 
@@ -93,16 +93,9 @@ function List() {
   return (
     <>
       <Head>
-        <h1>
-          {offers.length === 0 && "Give somebody Premium"}
-          {offers.length > 0 && (list.hasMore || active === 0) && (active === 0 ? "No code is open" : "Codes")}
-          {offers.length > 0 && !list.hasMore && active > 0 && (
-            <>
-              <Count name="codes" value={active} /> {active === 1 ? "code is" : "codes are"} still open
-            </>
-          )}
-        </h1>
+        <h1>Codes</h1>
         <p>
+          {!list.hasMore && active > 0 && `${several(active, "code is", "codes are")} still open. `}
           {offers.length === 0
             ? "A code for a friend, for people you choose, or a gift to an email address."
             : "A code or a gift gives somebody Premium: a month, a year or forever."}
@@ -117,7 +110,7 @@ function List() {
       <div className="ad-in ad-codes">
         {offers.length > 0 && (
           <div className="ad-sift">
-            <div role="group" aria-label="Show">
+            <div className="ad-tabs" role="group" aria-label="Show">
               {(Object.keys(FILTERS) as Filter[]).map((name) => (
                 <button key={name} type="button" aria-pressed={name === filter} onClick={() => setFilter(name)}>
                   {FILTERS[name]}
